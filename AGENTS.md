@@ -62,3 +62,17 @@ python3 scripts/run_cross_gates.py --check-only --elements Si C
 | Agent rules | This file canonical; `CLAUDE.md` = short + `@AGENTS.md` |
 | Knowledge data | regenerate scripts ↔ `vasp_query/data/` / `openmx.db` |
 | Human README | install + quick start ↔ real entry points |
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for `duguex/vasp_incar`, driven via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `CONTEXT.md` at the repo root; ADRs live in `docs/adr/` when they exist. See `docs/agents/domain.md`.
