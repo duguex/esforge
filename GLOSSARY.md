@@ -1,4 +1,4 @@
-# Context (domain + architecture)
+# Glossary (domain + architecture)
 
 > Machine- and human-readable record of the project's domain vocabulary and the
 > load-bearing architecture decisions. Architecture reviews should use this

@@ -5,7 +5,7 @@
   "tol_band_rms_eV": 0.2,
   "ecoh": [
     {
-      "path": "/home/duguex/vasp_wiki/work/benchmarks/cross_delta_ecoh_si/report.json",
+      "path": "/home/duguex/agent_tools/vasp_wiki/work/benchmarks/cross_delta_ecoh_si/report.json",
       "element": "Si",
       "ok": true,
       "issues": [],
@@ -16,7 +16,7 @@
       "experiment": 4.63
     },
     {
-      "path": "/home/duguex/vasp_wiki/work/benchmarks/cross_delta_ecoh_c/report.json",
+      "path": "/home/duguex/agent_tools/vasp_wiki/work/benchmarks/cross_delta_ecoh_c/report.json",
       "element": "C",
       "ok": true,
       "issues": [],
@@ -30,13 +30,13 @@
     }
   ],
   "cross_engine": {
-    "path": "/home/duguex/vasp_wiki/work/benchmarks/cross_engine/report.json",
+    "path": "/home/duguex/agent_tools/vasp_wiki/work/benchmarks/cross_engine/report.json",
     "ok": true,
     "issues": [],
     "n_cases": 4
   },
   "band_si": {
-    "path": "/home/duguex/vasp_wiki/work/benchmarks/cross_band_si/report.json",
+    "path": "/home/duguex/agent_tools/vasp_wiki/work/benchmarks/cross_band_si/report.json",
     "ok": true,
     "issues": [],
     "gap_abs_diff_eV": 0.1213558591328856,
@@ -45,7 +45,7 @@
     "gap_openmx_eV": 0.7757988591328853
   },
   "band_c": {
-    "path": "/home/duguex/vasp_wiki/work/benchmarks/cross_band_c/report.json",
+    "path": "/home/duguex/agent_tools/vasp_wiki/work/benchmarks/cross_band_c/report.json",
     "ok": true,
     "issues": [],
     "gap_abs_diff_eV": 0.18666902196249513,
@@ -54,7 +54,7 @@
     "gap_openmx_eV": 4.554947021962495
   },
   "aeq_si": {
-    "path": "/home/duguex/vasp_wiki/work/benchmarks/cross_aeq_si/report.json",
+    "path": "/home/duguex/agent_tools/vasp_wiki/work/benchmarks/cross_aeq_si/report.json",
     "ok": true,
     "issues": [],
     "rel_abs_delta_aeq": 0.004872303281867063,
@@ -62,7 +62,7 @@
     "a_eq_openmx_A": 5.498883102046109
   },
   "force_crystal": {
-    "path": "/home/duguex/vasp_wiki/work/benchmarks/cross_engine/report.json",
+    "path": "/home/duguex/agent_tools/vasp_wiki/work/benchmarks/cross_engine/report.json",
     "ok": true,
     "issues": [],
     "warns": [],

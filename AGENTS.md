@@ -45,7 +45,7 @@ python3 scripts/run_cross_gates.py --check-only --elements Si C
 
 | When | Read first |
 |------|------------|
-| Domain vocabulary + settled architecture decisions | [`CONTEXT.md`](CONTEXT.md) |
+| Domain vocabulary + settled architecture decisions | [`GLOSSARY.md`](GLOSSARY.md) |
 | Architecture, conventions, files | [`docs/agent-conventions.md`](docs/agent-conventions.md) |
 | CLI detail / gotchas (ex-CLAUDE) | [`docs/agent-lessons.md`](docs/agent-lessons.md) |
 | Adding a DFT code | [`docs/ADDING_A_CODE.md`](docs/ADDING_A_CODE.md) |
@@ -75,4 +75,4 @@ Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 
 ### Domain docs
 
-Single-context: one `CONTEXT.md` at the repo root; ADRs live in `docs/adr/` when they exist. See `docs/agents/domain.md`.
+Single-context: one `GLOSSARY.md` at the repo root; ADRs live in `docs/adr/` when they exist. See `docs/agents/domain.md`.
