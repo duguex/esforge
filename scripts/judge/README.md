@@ -20,7 +20,10 @@ behind [`docs/adr/0001-judge-authority-boundary.md`](../../docs/adr/0001-judge-a
 - The OpenMX 2019 pseudopotential database; the builder sets
   `OPENMX_DFT_DATA_PATH=/mnt/shared/DFT_DATA19`.
 - A `/v1/systemone` endpoint (Ollama) with the decision models
-  (`clef-flash-4k`, `clef-27b-4k`, …).
+  (`clef-flash-4k`, `clef-27b-4k`; these are the shipped hot path and arbiter).
+  The bake-off also compared `d3:9b` and `nimble:9b`; they are not used by the
+  judge and were removed locally. To reproduce the four-model comparison, pull
+  them again and pass `OOS_MODELS="clef-flash-4k,clef-27b-4k,d3:9b,nimble:9b"`.
 
 ## Environment
 

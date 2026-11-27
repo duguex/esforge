@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 BASE = Path(os.environ.get("JUDGE_WORK", Path.home() / "clef-work"))
 URL = os.environ.get("BAKEOFF_URL", "http://127.0.0.1:11434/v1/systemone")
-MODELS = [m for m in os.environ.get("OOS_MODELS", "clef-flash-4k,clef-27b-4k,d3:9b,nimble:9b").split(",")]
+MODELS = [m for m in os.environ.get("OOS_MODELS", "clef-flash-4k,clef-27b-4k").split(",")]
 CLASSES = ["exact_match", "within_tolerance", "out_of_tolerance", "insufficient_evidence"]
 RUBRIC = (
     "Judge the equivalence class of the converted value against the source value, using only "

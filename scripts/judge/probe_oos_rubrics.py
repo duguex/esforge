@@ -17,7 +17,7 @@ from run_oos import CASES, CONTROLS  # noqa: E402
 
 URL = os.environ.get("BAKEOFF_URL", "http://127.0.0.1:11434/v1/systemone")
 MODELS = os.environ.get(
-    "OOS_MODELS", "clef-flash-4k,clef-27b-4k,d3:9b,nimble:9b"
+    "OOS_MODELS", "clef-flash-4k,clef-27b-4k"
 ).split(",")
 CLASSES = ["exact_match", "within_tolerance", "out_of_tolerance", "insufficient_evidence"]
 
