@@ -95,3 +95,17 @@ omp2vasp input.dat -o INCAR            # OpenMX → VASP
 | `geom_opt` | Geometry optimization | ✅ |
 | `band_dispersion` | Post-SCF band structure | ❌ |
 
+
+### Semantic judge (`dft semantic judge`)
+
+```bash
+dft semantic judge INCAR input.dat            # adjudicate a converted pair
+dft semantic judge INCAR input.dat --no-model # states + structural status only
+dft semantic judge INCAR input.dat --model clef-27b-4k --calibration calib.json
+```
+
+Rules that matter:
+- Structural completeness is code's job. A missing or unparsable fact yields `unresolved` and the model is **not** asked. (A rubric that said "use only comparison_precomputed" while also asking the model to notice missing fields made 9B models answer confidently on corrupted states.)
+- Crisp presence questions (spin on/off) are code-decided; the model only adjudicates equivalence classes.
+- `p_equivalent` selects accept/reject/abstain bands from `omx_tools/judge/calibration.json` (hot path, clef-flash-4k) or `omx_tools/judge/calibration_clef-27b-4k.json` (arbiter); it never enters a fitness score. Calibration fitted for one model is refused for another.
+- GGA=PS is PBEsol and OpenMX `scf.XcType` offers only LDA|LSDA-CA|LSDA-PW|GGA-PBE, so a PS→GGA-PBE conversion is a real functional mismatch. The judge flags it `out_of_tolerance`; the converter fix is a warning, not a PS→PBE mapping.

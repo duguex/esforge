@@ -12,10 +12,11 @@
 
 ## Always-on
 
-- **What this is**: multi-code DFT **knowledge + input generation + conversion + advice on existing inputs** — `vasp_query/`, `omx_tools/`, `dft_utils/`, `omx_tools/semantic/`. Product CLIs are **not** a DFT engine or an integration dependency. Production verification is delegated through the CRISP Python facade; optional `scripts/*` may drive local container OpenMX/VASP for compatibility/testing only.
+- **What this is**: multi-code DFT **knowledge + input generation + conversion + advice on existing inputs** — `vasp_query/`, `omx_tools/`, `dft_utils/`, `omx_tools/semantic/`, `omx_tools/judge/`. Product CLIs are **not** a DFT engine or an integration dependency. Production verification is delegated through the CRISP Python facade; optional `scripts/*` may drive local container OpenMX/VASP for compatibility/testing only.
 - **Goals**: (1) query docs/tags, (2) generate inputs, (3) convert via semantic IR, (4) **advise existing inputs** (`lint` + knowledge attach + optional safe fix loop), (5) round-trip self-consistency. GT: pymatgen / vaspkit / pydefect boundary.  
 - **Install extras**: `pip install -e ".[vasp]"` | `".[omx]"` | `".[all]"`.  
-- **CLIs**: `vasp-query`; `vasp-gen`; `omx-db`; `omx-gen`; converters; `dft semantic {show,lint,advise,gen-advise,advise-omx,roundtrip,cross,show-omx}`.  
+- **CLIs**: `vasp-query`; `vasp-gen`; `omx-db`; `omx-gen`; converters; `dft semantic {show,lint,advise,gen-advise,advise-omx,roundtrip,cross,show-omx,judge}`.  
+- **Judge**: `dft semantic judge INCAR input.dat` adjudicates preservation of each parameter on a converted pair. Code builds the facts and owns structural veto/bands; a local System One model only adjudicates equivalence; probabilities never enter a fitness score. `--no-model` shows states only.
 - **Data**: version envelope via `load_data()`; mismatch warns.  
 - **Search**: VASP cascade + hybrid/rag; OpenMX FTS5/hybrid/rag/related/example.  
 - **Tests**: real data preferred — `python3 -m vasp_query.test_cli`; `pytest tests/` (needs `openmx.db`). Physics gates (when reports present): `python3 scripts/run_cross_gates.py --check-only`.  
@@ -46,6 +47,7 @@ python3 scripts/run_cross_gates.py --check-only --elements Si C
 | When | Read first |
 |------|------------|
 | Domain vocabulary + settled architecture decisions | [`GLOSSARY.md`](GLOSSARY.md) |
+| Judge authority / calibration / state rules | [`docs/adr/0001-judge-authority-boundary.md`](docs/adr/0001-judge-authority-boundary.md), `omx_tools/judge/` |
 | Architecture, conventions, files | [`docs/agent-conventions.md`](docs/agent-conventions.md) |
 | CLI detail / gotchas (ex-CLAUDE) | [`docs/agent-lessons.md`](docs/agent-lessons.md) |
 | Adding a DFT code | [`docs/ADDING_A_CODE.md`](docs/ADDING_A_CODE.md) |

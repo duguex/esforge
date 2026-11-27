@@ -1,0 +1,56 @@
+{
+ "model": "clef-27b-4k",
+ "created": "2026-11-27",
+ "corpus": "corpus_v2.jsonl",
+ "anchored_at": 0.5,
+ "tau_hi": 0.95,
+ "tau_lo": 0.05,
+ "questions": {
+  "ediff_preserved": {
+   "a": 8.517574,
+   "b": 0.0,
+   "n_train": 438,
+   "n_test": 198,
+   "ece_test": 0.0,
+   "auc_test": 1.0
+  },
+  "functional_preserved": {
+   "a": 10.437669,
+   "b": 0.0,
+   "n_train": 572,
+   "n_test": 237,
+   "ece_test": 0.0,
+   "auc_test": 1.0
+  },
+  "ldau_preserved": {
+   "a": 15.839853,
+   "b": 0.0,
+   "n_train": 263,
+   "n_test": 93,
+   "ece_test": 0.0,
+   "auc_test": 1.0
+  },
+  "magmom_preserved": {
+   "a": 7.712317,
+   "b": 0.0,
+   "n_train": 539,
+   "n_test": 182,
+   "ece_test": 0.0,
+   "auc_test": 1.0
+  },
+  "sigma_equivalent": {
+   "a": 9.161487,
+   "b": 0.0,
+   "n_train": 409,
+   "n_test": 197,
+   "ece_test": 0.0,
+   "auc_test": 1.0
+  }
+ },
+ "pooled": {
+  "a": 15.833923,
+  "b": 0.0,
+  "n_train": 2221,
+  "n_test": 907
+ }
+}

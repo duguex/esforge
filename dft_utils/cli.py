@@ -12,6 +12,7 @@ Usage::
     dft semantic advise INCAR
     dft semantic gen-advise -t scf
     dft semantic roundtrip INCAR
+    dft semantic judge INCAR input.dat
     dft --list-codes
     dft --version
 """

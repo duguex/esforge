@@ -173,6 +173,7 @@ Module-level lazy caches (`_INDEX_CACHE`, `_MODEL_CACHE`, `_ALIASES_CACHE`) set 
 | `omx_tools/vasp2omx.py` | VASP→OpenMX converter CLI |
 | `omx_tools/omp2vasp.py` | OpenMX→VASP converter CLI |
 | `omx_tools/mapping/__init__.py` | Bidirectional VASP↔ASE parameter mapping (12 conversion rules) |
+| `omx_tools/judge/` | System One adjudicator for converted pairs: states (code), rubrics, `/v1/systemone` client, calibration, fail-closed adapter |
 | `omx_tools/schemas/vasp_to_ase.json` | 27 VASP→ASE mapping entries |
 | `omx_tools/schemas/templates.json` | 5 calculation templates |
 | `omx_tools/schemas/keywords.json` | 304+ OpenMX keyword entries (3781 lines) |

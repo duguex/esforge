@@ -35,6 +35,22 @@ dependency**.
 - **VerificationRunner** — the seam `dft_utils.verify` uses to hand engine runs
   to an executing backend. **CRISP** is the production backend.
 
+### Verification / judge
+
+- **Judge** — the fast instrument that adjudicates whether a converted pair
+  preserved each source parameter's meaning. A System One decision model over
+  normalized states, distinct from the **slow judge** (engine echo, physics
+  gates, manual citations), which holds final authority.
+- **State** — the normalized fact pair for one adjudication: the source fact,
+  the target fact reduced to the same shape, and the precomputed difference and
+  tolerance. Not a file dump and not documentation.
+- **Disposition** — the adapter's per-parameter output: `accept`, `reject`,
+  `abstain` (middle band, escalate), or `unresolved` (structurally incomplete;
+  the model was not asked).
+- **Calibration band** — the τ_hi/τ_lo thresholds applied to the calibrated
+  probability. They select a disposition and allocate slow-judge budget; they
+  are never a score.
+
 ## Architecture decisions
 
 ### 1. Calculation execution is delegated to CRISP  *(settled)*
@@ -73,6 +89,20 @@ dependency**.
   helpers live in the neutral `dft_utils.equiv`.
 - The VASP-side enum vocabulary (ISPIN, GGA) has a **single source of truth**:
   `dft_utils.ir`; `mapping` composes it and keeps only OpenMX literal wording.
+
+### 6. The judge is an instrument, not the verdict  *(settled)*
+- The **Judge** (`omx_tools/judge`) adjudicates per-parameter equivalence from
+  **normalized states**; it never issues the overall verdict.
+- **Code owns structural completeness and the no-silent-change veto**: a state
+  with a missing or unparsable fact is `unresolved` and the model is not asked.
+  (Measured 2026-11-27: on six deliberately corrupted states the 9B models
+  abandoned 0–2, the 27B 5/6 only with an explicit completeness rubric — a model
+  cannot be the structural guard.)
+- Probabilities select **calibration bands** and allocate slow-judge audit
+  budget; they **never enter the fitness score**. The band transform is
+  slope-only, anchored at 0.5, so an undecided model stays in the abstain band.
+- Final authority stays with the **slow judge** / engine gates. A calibration
+  fitted for one decision model is refused for another.
 
 ## Deferred / open (worth exploring, not settled)
 

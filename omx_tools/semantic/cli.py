@@ -1,4 +1,4 @@
-"""CLI for semantic IR: show / roundtrip / cross / lint / advise.
+"""CLI for semantic IR: show / roundtrip / cross / lint / advise / judge.
 
 Usage::
 
@@ -9,6 +9,7 @@ Usage::
     dft semantic gen-advise -t scf_metal
     dft semantic advise-omx input.dat
     dft semantic roundtrip INCAR
+    dft semantic judge INCAR input.dat
 """
 
 from __future__ import annotations
@@ -237,6 +238,66 @@ def cmd_gen_advise(template: str, as_json: bool = True, auto_fix: bool = False,
     return 0 if rep.get("ok") else 1
 
 
+def cmd_judge(incar: Path, dat: Path, as_json: bool = True,
+              url: str | None = None, model: str | None = None,
+              calibration_path: Path | None = None,
+              no_model: bool = False,
+              tau_hi: float | None = None, tau_lo: float | None = None) -> int:
+    """Adjudicate a VASP->OpenMX conversion (dispositions, not a score)."""
+    from omx_tools.judge import judge_pair
+    from omx_tools.judge import calibration as calib_mod
+    from omx_tools.judge.client import SystemOneClient
+
+    for path, what in ((incar, "INCAR"), (dat, "OpenMX .dat")):
+        if not path.is_file():
+            print(json.dumps({"error": f"{what} not found: {path}",
+                              "suggestion": "Pass both an INCAR and its converted .dat"}))
+            return 1
+
+    cal = calib_mod.load(calibration_path)
+    client = None
+    if not no_model:
+        if cal is None:
+            print(json.dumps({
+                "error": "no calibration file found",
+                "suggestion": "Pass --calibration, or use --no-model to only show states/structure",
+            }))
+            return 1
+        client = SystemOneClient(
+            url=url or "http://127.0.0.1:11434/v1/systemone",
+            model=model or cal.model or "clef-flash-4k",
+        )
+
+    try:
+        rep = judge_pair(incar, dat, client=client, calibration=cal,
+                         tau_hi=tau_hi, tau_lo=tau_lo)
+    except ValueError as exc:
+        print(json.dumps({"error": str(exc),
+                          "suggestion": "Fit calibration for this model or pass the matching one"}))
+        return 1
+    if as_json:
+        print(json.dumps(rep, indent=2, ensure_ascii=False, default=str))
+    else:
+        print(f"incar={rep['incar']} dat={rep['dat']} model={rep['model']} "
+              f"calibrated={rep['calibrated']}")
+        for row in rep["questions"]:
+            p = row.get("p_equivalent_calibrated")
+            ptxt = f" p={p:.3f}" if isinstance(p, float) else ""
+            print(f"  [{row['disposition']:10s}] {row['question']:22s}{ptxt}  "
+                  f"reference={row['reference']}")
+            for issue in row["structural_issues"]:
+                print(f"              structural: {issue}")
+        s = rep["summary"]
+        print(f"summary: accept={s['accept']} reject={s['reject']} "
+              f"abstain={s['abstain']} unresolved={s['unresolved']}")
+    summary = rep["summary"]
+    if summary["reject"]:
+        return 1
+    if summary["abstain"] or summary["unresolved"]:
+        return 2
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="dft semantic",
@@ -276,6 +337,20 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--no-knowledge", action="store_true")
     sp.add_argument("-H", "--human", action="store_true")
 
+    sp = sub.add_parser(
+        "judge", help="System One adjudication of an INCAR → .dat conversion")
+    sp.add_argument("incar", type=Path, help="Source VASP INCAR")
+    sp.add_argument("dat", type=Path, help="Converted OpenMX .dat")
+    sp.add_argument("--url", default=None, help="System One endpoint")
+    sp.add_argument("--model", default=None, help="Decision model name")
+    sp.add_argument("--calibration", type=Path, default=None,
+                    help="Calibration JSON (default: packaged calibration.json)")
+    sp.add_argument("--tau-hi", type=float, default=None, help="Accept band")
+    sp.add_argument("--tau-lo", type=float, default=None, help="Reject band")
+    sp.add_argument("--no-model", action="store_true",
+                    help="Do not call the model; show states and structural status only")
+    sp.add_argument("-H", "--human", action="store_true")
+
     return p
 
 
@@ -291,6 +366,19 @@ def main(argv: list[str] | None = None) -> int:
             auto_fix=args.fix,
             no_knowledge=args.no_knowledge,
             sets=args.sets,
+        )
+
+    if args.cmd == "judge":
+        return cmd_judge(
+            args.incar,
+            args.dat,
+            as_json=as_json,
+            url=args.url,
+            model=args.model,
+            calibration_path=args.calibration,
+            no_model=args.no_model,
+            tau_hi=args.tau_hi,
+            tau_lo=args.tau_lo,
         )
 
     path: Path = args.path
