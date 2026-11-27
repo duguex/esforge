@@ -41,13 +41,32 @@ def _ollama_available() -> bool:
 
 
 def _embed_ollama(texts: list[str]) -> list[list[float]]:
-    """Embed via local Ollama instance."""
-    import ollama
+    """Embed via the local Ollama HTTP API.
+
+    The Ollama server is a system service, independent of the Python
+    environment; ``POST /api/embeddings`` is its stable interface. Importing the
+    ``ollama`` pip package made backend selection depend on an undeclared
+    optional dependency rather than on the server being reachable.
+    """
+    import json
+    import urllib.error
+    import urllib.request
 
     results: list[list[float]] = []
     for text in texts:
-        r = ollama.embeddings(model=OLLAMA_MODEL, prompt=text)
-        results.append(r["embedding"])
+        body = json.dumps({"model": OLLAMA_MODEL, "prompt": text}).encode()
+        req = urllib.request.Request(
+            f"{OLLAMA_URL}/api/embeddings", data=body,
+            headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                payload = json.loads(resp.read())
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            raise RuntimeError(f"Ollama embeddings request failed: {exc}") from exc
+        vector = payload.get("embedding")
+        if not isinstance(vector, list) or not vector:
+            raise RuntimeError("Ollama embeddings response has no 'embedding' vector")
+        results.append([float(x) for x in vector])
     return results
 
 
