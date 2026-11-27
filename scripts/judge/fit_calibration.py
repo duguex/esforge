@@ -10,7 +10,7 @@ Per question type and pooled:
   - operating-point table: false-accept rate (negatives with p' >= tau_hi) and coverage
     for p' >= tau_hi (accept) / p' <= tau_lo (reject) / middle = abstain
 
-Usage: python3 fit_calibration.py results_clef-flash-4k.jsonl [more.jsonl ...]
+Usage: python3 fit_calibration.py results_clef-27b.jsonl [more.jsonl ...]
 Writes calibration.json next to the first results file.
 """
 import hashlib

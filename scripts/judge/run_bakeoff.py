@@ -21,7 +21,7 @@ from omx_tools.judge.rubrics import CLASSES, QUESTION_RUBRIC, RUBRICS  # noqa: E
 
 BASE = Path(os.environ.get("JUDGE_WORK", Path.home() / "clef-work"))
 URL = os.environ.get("BAKEOFF_URL", "http://127.0.0.1:11434/v1/systemone")
-MODEL = os.environ.get("BAKEOFF_MODEL", "clef-flash:9b")
+MODEL = os.environ.get("BAKEOFF_MODEL", "clef-27b")
 LIMIT = int(os.environ.get("BAKEOFF_LIMIT", "0"))
 CORPUS = os.environ.get("CORPUS_PATH", str(BASE / "corpus_bakeoff.jsonl"))
 QUESTIONS = [q for q in os.environ.get("BAKEOFF_QUESTIONS", "").split(",") if q]

@@ -7,7 +7,7 @@ band with a measured false-accept rate, not a claim of correctness.
 Schema of a calibration file (produced by the bake-off harness)::
 
     {
-      "model": "clef-flash-4k",
+      "model": "clef-27b",
       "created": "2026-11-27",
       "corpus": "corpus_v2.jsonl",
       "anchored_at": 0.5,

@@ -19,8 +19,9 @@ cross physics gates (P0/P1) are **done**.
 - Si8 E2E + OpenMX Si Ecoh demo; official OpenMX `-runtest` + VASP container suite harness  
 - **True cross-engine** (`cross_engine_examples.py`) + **ΔE Ecoh Si/C** + **gates** (`run_cross_gates.py`)  
 - **`dft semantic judge`** — System One judge for converted pairs: normalized states,
-  calibrated bands, structural fail-closed; `clef-flash-4k` hot path + `clef-27b-4k`
-  arbiter (`docs/adr/0001-judge-authority-boundary.md`)  
+  calibrated bands, structural fail-closed; single `clef-27b` model (Q4_K_M, 10K
+  context), 9B hot path retired 2026-11-27
+  (`docs/adr/0001-judge-authority-boundary.md`)  
 
 **Next stage:** wire the judge into the RSI verifier loop (propose → convert → judge →
 slow gates), and fix the four audited converter silent bugs

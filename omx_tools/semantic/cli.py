@@ -265,7 +265,7 @@ def cmd_judge(incar: Path, dat: Path, as_json: bool = True,
             return 1
         client = SystemOneClient(
             url=url or "http://127.0.0.1:11434/v1/systemone",
-            model=model or cal.model or "clef-flash-4k",
+            model=model or cal.model or "clef-27b",
         )
 
     try:

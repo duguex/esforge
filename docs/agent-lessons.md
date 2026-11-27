@@ -101,11 +101,12 @@ omp2vasp input.dat -o INCAR            # OpenMX → VASP
 ```bash
 dft semantic judge INCAR input.dat            # adjudicate a converted pair
 dft semantic judge INCAR input.dat --no-model # states + structural status only
-dft semantic judge INCAR input.dat --model clef-27b-4k --calibration calib.json
+dft semantic judge INCAR input.dat --model clef-27b --calibration calib.json
 ```
 
 Rules that matter:
 - Structural completeness is code's job. A missing or unparsable fact yields `unresolved` and the model is **not** asked. (A rubric that said "use only comparison_precomputed" while also asking the model to notice missing fields made 9B models answer confidently on corrupted states.)
 - Crisp presence questions (spin on/off) are code-decided; the model only adjudicates equivalence classes.
-- `p_equivalent` selects accept/reject/abstain bands from `omx_tools/judge/calibration.json` (hot path, clef-flash-4k) or `omx_tools/judge/calibration_clef-27b-4k.json` (arbiter); it never enters a fitness score. Calibration fitted for one model is refused for another.
+- `p_equivalent` selects accept/reject/abstain bands from `omx_tools/judge/calibration.json` (shipped default, `clef-27b`); `calibration_clef-flash-4k.json` is historical evidence for the retired 9B. It never enters a fitness score. Calibration fitted for one model is refused for another.
+- The served tag pins `num_ctx 10240`; `/v1/systemone` rejects text+schema over 64 KiB and never truncates. A state that does not fit fails closed to `unresolved` (HTTP 400), it is not silently cut.
 - GGA=PS is PBEsol and OpenMX `scf.XcType` offers only LDA|LSDA-CA|LSDA-PW|GGA-PBE, so a PS→GGA-PBE conversion is a real functional mismatch. The judge flags it `out_of_tolerance`; the converter fix is a warning, not a PS→PBE mapping.

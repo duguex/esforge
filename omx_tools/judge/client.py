@@ -41,7 +41,7 @@ class SystemOneClient:
     """Ask a single decision model one choice question at a time."""
 
     def __init__(self, url: str = "http://127.0.0.1:11434/v1/systemone",
-                 model: str = "clef-flash-4k", timeout: float = 120.0):
+                 model: str = "clef-27b", timeout: float = 120.0):
         self.url = url
         self.model = model
         self.timeout = timeout

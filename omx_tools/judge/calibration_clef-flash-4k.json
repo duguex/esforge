@@ -1,5 +1,5 @@
 {
- "model": "clef-27b-4k",
+ "model": "clef-flash-4k",
  "created": "2026-11-27",
  "corpus": "corpus_v2.jsonl",
  "anchored_at": 0.5,
@@ -7,7 +7,7 @@
  "tau_lo": 0.05,
  "questions": {
   "ediff_preserved": {
-   "a": 8.517574,
+   "a": 19.412686,
    "b": 0.0,
    "n_train": 438,
    "n_test": 198,
@@ -15,7 +15,7 @@
    "auc_test": 1.0
   },
   "functional_preserved": {
-   "a": 10.437669,
+   "a": 15.852229,
    "b": 0.0,
    "n_train": 572,
    "n_test": 237,
@@ -23,7 +23,7 @@
    "auc_test": 1.0
   },
   "ldau_preserved": {
-   "a": 15.839853,
+   "a": 33.940895,
    "b": 0.0,
    "n_train": 263,
    "n_test": 93,
@@ -31,7 +31,7 @@
    "auc_test": 1.0
   },
   "magmom_preserved": {
-   "a": 7.712317,
+   "a": 28.392093,
    "b": 0.0,
    "n_train": 539,
    "n_test": 182,
@@ -39,7 +39,7 @@
    "auc_test": 1.0
   },
   "sigma_equivalent": {
-   "a": 9.161487,
+   "a": 13.180584,
    "b": 0.0,
    "n_train": 409,
    "n_test": 197,
@@ -48,9 +48,10 @@
   }
  },
  "pooled": {
-  "a": 15.833923,
+  "a": 33.9311,
   "b": 0.0,
   "n_train": 2221,
   "n_test": 907
- }
+ },
+ "status": "historical: 9B retired 2026-11-27"
 }

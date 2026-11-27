@@ -11,7 +11,7 @@ behind [`docs/adr/0001-judge-authority-boundary.md`](../../docs/adr/0001-judge-a
 | `refresh_corpus.py` | Re-derive labels/states from the saved INCAR/.dat files (no converter run) after a state-builder change |
 | `run_bakeoff.py` | Ask any `/v1/systemone` model the four-class choice questions (`BAKEOFF_MODEL`, `BAKEOFF_QUESTIONS`, `BAKEOFF_OUT`) |
 | `fit_calibration.py` | Split by base record, fit the 0.5-anchored slope, report held-out ECE/AUC/false-accept, write `calibration_v2_<model>.json` |
-| `run_acceptance.py` | Silent-bug acceptance on the production path (real converter output plus a corrected file), four models by default |
+| `run_acceptance.py` | Silent-bug acceptance on the production path (real converter output plus a corrected file), `clef-27b` by default |
 | `run_oos.py`, `probe_oos_rubrics.py` | The corrupted-state tests behind ADR-0001's rejected "model owns structure" option |
 
 ## Requirements
@@ -19,11 +19,11 @@ behind [`docs/adr/0001-judge-authority-boundary.md`](../../docs/adr/0001-judge-a
 - Python with pymatgen (the repo's test env, e.g. `~/.conda/envs/pydefect`).
 - The OpenMX 2019 pseudopotential database; the builder sets
   `OPENMX_DFT_DATA_PATH=/mnt/shared/DFT_DATA19`.
-- A `/v1/systemone` endpoint (Ollama) with the decision models
-  (`clef-flash-4k`, `clef-27b-4k`; these are the shipped hot path and arbiter).
-  The bake-off also compared `d3:9b` and `nimble:9b`; they are not used by the
-  judge and were removed locally. To reproduce the four-model comparison, pull
-  them again and pass `OOS_MODELS="clef-flash-4k,clef-27b-4k,d3:9b,nimble:9b"`.
+- A `/v1/systemone` endpoint (Ollama) with the shipped decision model
+  (`clef-27b`, Q4_K_M, `num_ctx 10240`). The bake-off that produced the shipped
+  coefficients also compared the 9B `clef-flash-4k` (retired 2026-11-27),
+  `d3:9b` and `nimble:9b`; to reproduce that historical four-model comparison,
+  pull them again and pass `OOS_MODELS="clef-flash-4k,clef-27b,d3:9b,nimble:9b"`.
 
 ## Environment
 
@@ -38,11 +38,12 @@ behind [`docs/adr/0001-judge-authority-boundary.md`](../../docs/adr/0001-judge-a
 cd path/to/vasp_wiki/scripts/judge
 PY=/path/to/python-with-pymatgen
 $PY build_corpus.py 200                      # 989 records, 3128 questions
-CORPUS_PATH=$JUDGE_WORK/corpus_v2.jsonl BAKEOFF_MODEL=clef-flash-4k \
+CORPUS_PATH=$JUDGE_WORK/corpus_v2.jsonl BAKEOFF_MODEL=clef-27b \
     python3 run_bakeoff.py
-python3 fit_calibration.py $JUDGE_WORK/bakeoff_v2_clef-flash-4k.jsonl
-# copy the result over omx_tools/judge/calibration.json (hot path) or
-# calibration_clef-27b-4k.json (arbiter)
+python3 fit_calibration.py $JUDGE_WORK/bakeoff_v2_clef-27b.jsonl
+# copy the result over omx_tools/judge/calibration.json
+# The shipped coefficients were fitted on the clef-27b-4k tag; clef-27b is the
+# same Q4_K_M weights at 10K context, so the relabel needs no refit.
 ```
 
 ## Rules the calibration encodes
