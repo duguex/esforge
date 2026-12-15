@@ -50,6 +50,14 @@ class CodePlugin:
         Modules imported to register this plugin's converters.
     semantic_module:
         Optional module exposing the shared semantic CLI ``main()`` entry point.
+    compiler_module:
+        Optional deterministic module exposing ``compile(ir, calc_dir, ...)``.
+    decompiler_module:
+        Optional deterministic module exposing ``decompile(calc_dir, ...)``.
+    preflight_module:
+        Optional module exposing ``run_preflight(calc_dir, ...)``.
+    verify_module:
+        Optional module exposing ``verify_output(calc_dir, ...)``.
     """
 
     name: str
@@ -65,6 +73,10 @@ class CodePlugin:
     generator_module: str | None = None
     converter_modules: list[str] = field(default_factory=list)
     semantic_module: str | None = None
+    compiler_module: str | None = None
+    decompiler_module: str | None = None
+    preflight_module: str | None = None
+    verify_module: str | None = None
 
 
 # ── Registry ───────────────────────────────────────────────────────────
@@ -91,6 +103,7 @@ def list_all() -> dict[str, CodePlugin]:
 _FALLBACK_PACKAGES = (
     "vasp_query.plugin",
     "omx_tools.plugin",
+    "orca_qc.plugin",
 )
 
 

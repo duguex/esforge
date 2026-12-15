@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dft-tools"
-version = "0.3.0"
+version = "0.4.0"
 description = "DFT knowledge, input generation, conversion, and advice on existing inputs (VASP + OpenMX)"
 requires-python = ">=3.10"
 dependencies = ["pydantic"]
@@ -13,15 +13,14 @@ dependencies = ["pydantic"]
 # Shared
 semantic = ["sentence-transformers"]
 # vasp-query
-search = ["tantivy"]
 fetch = ["requests", "beautifulsoup4", "tqdm"]
 # omx-tools
 gen = ["ase>=3.22"]
 vasp2omx = ["pymatgen"]
 # Convenience combos
-vasp = ["sentence-transformers", "tantivy"]
+vasp = ["sentence-transformers"]
 omx = ["ase>=3.22", "pymatgen", "beautifulsoup4"]
-all = ["sentence-transformers", "tantivy", "requests", "beautifulsoup4",
+all = ["sentence-transformers", "requests", "beautifulsoup4",
        "tqdm", "ase>=3.22", "pymatgen"]
 
 [project.scripts]
@@ -37,14 +36,22 @@ vasp2omx = "omx_tools.vasp2omx:cli"
 omp2vasp = "omx_tools.omp2vasp:cli"
 # unified CLI
 dft = "dft_utils.cli:main"
+vasp-guard = "vasp_guard.cli:main"
 
 [project.entry-points."dft_tools.plugins"]
 vasp = "vasp_query.plugin:plugin"
 omx = "omx_tools.plugin:plugin"
+orca_qc = "orca_qc.plugin:plugin"
 
 [tool.setuptools.packages.find]
-include = ["vasp_query*", "omx_tools*", "dft_utils*"]
+include = ["vasp_query*", "vasp_guard*", "omx_tools*", "dft_utils*", "orca_qc*"]
 
 [tool.setuptools.package-data]
 vasp_query = ["data/**/*", "schemas/*.json"]
 omx_tools = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+markers = [
+    "requires_potcar: integration test requiring licensed POTCAR files on disk",
+    "slow: long-running integration or end-to-end test",
+]
