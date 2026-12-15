@@ -37,3 +37,7 @@ openmx.db
 vasp_query/data/search.db
 vasp_query/data/doc_vectors.npy
 vasp_query/data/tag_vectors.npy
+
+# Regenerable ORCA 7 manual DB (rebuild: esforge orca_qc build-kb <manual.md>)
+orca_qc/data/*.db
+orca_qc/data/*.db.tmp-*
