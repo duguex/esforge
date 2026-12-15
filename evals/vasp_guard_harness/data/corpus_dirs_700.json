@@ -1,0 +1,6982 @@
+[
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/0910",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.60",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.61",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.62",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.63",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.64",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.65",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.66",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.67",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.68",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.69",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.70",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.71",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.72",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.73",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.74",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.75",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.76",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.77",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.78",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.79",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.80",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.81",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.82",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.83",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.84",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.85",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.86",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.87",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.88",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.89",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.90",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.91",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.92",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.93",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.94",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.95",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.96",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.97",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Jyl/V_0.98",
+    "user": "c606",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Zlj/01_defect_calculate/charge_states/Cs_In/q+1",
+    "user": "c606",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 176
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Zlj/01_defect_calculate/charge_states/Cs_In/q-1",
+    "user": "c606",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 176
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Zlj/01_defect_calculate/charge_states/Cs_In/q-2",
+    "user": "c606",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 176
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Zlj/01_defect_calculate/charge_states/In_Cs/q+1",
+    "user": "c606",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 176
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Zlj/01_defect_calculate/charge_states/In_Cs/q+2",
+    "user": "c606",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 176
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Zlj/01_defect_calculate/charge_states/In_Cs/q+2_rerun",
+    "user": "c606",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 176
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Zlj/01_defect_calculate/charge_states/In_Cs/q-1",
+    "user": "c606",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 176
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Zlj/01_defect_calculate/charge_states/V_Br5a/q+1",
+    "user": "c606",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 175
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Zlj/01_defect_calculate/charge_states/V_Br5a/q-1",
+    "user": "c606",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 175
+  },
+  {
+    "dir": "/mnt/shared/home/c606/Zlj/01_defect_calculate/charge_states/V_Br5b/q+1",
+    "user": "c606",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 175
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/CSGG/400",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/Si/11",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/Si/14",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/Si/16",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/Si/7",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/Si/9",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-400-1",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-400-1/ela",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-400-1/ela/test",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-400-2",
+    "user": "caf",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-400-2/ela",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-520-1",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-520-1/ela",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-520-1/ela/400",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-600-520/520",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-600-600/600",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-paper",
+    "user": "caf",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-paper/Normal",
+    "user": "caf",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-paper/Normal/ela",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/ela-paper/ela",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/form/222",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/form/nfree2",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/form/nfree4",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/form/nfree6",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/re",
+    "user": "caf",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG/re/ela",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Freq"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Debye/YAG-Debye/ela-test2",
+    "user": "caf",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/Ga2O3/form/substitution_Ni_in_site1_Ga",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 120
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/Ga2O3/form/substitution_Ni_in_site1_Ga/3T2",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 120
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/Ga2O3/relax",
+    "user": "caf",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 20
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LaGaO3/3T2",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LaGaO3/3T2/HSE",
+    "user": "caf",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LaGaO3/3T2/U",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LaGaO3/3T2/U/HSE",
+    "user": "caf",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LaGaO3/3T2/U/relax",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LaGaO3/3T2/relax",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiAlGa4O8/form/Al",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 112
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiAlGa4O8/form/Al/3T2",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 112
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiAlGa4O8/form/Al/HSE",
+    "user": "caf",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 112
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiAlGa4O8/form/Ga",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 112
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiAlGa4O8/form/Ga/3T2",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 112
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiAlGa4O8/form/Ga/HSE",
+    "user": "caf",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 112
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiAlGa4O8/relax",
+    "user": "caf",
+    "combo": "DFT+U + Relax",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiMgPO4/form/re-Mg",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN"
+    ],
+    "n_atoms": 112
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiMgPO4/form/re-Mg/3T2",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN"
+    ],
+    "n_atoms": 112
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiMgPO4/form/re-Mg/HSE",
+    "user": "caf",
+    "combo": "HSE + ISPIN=2 + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN"
+    ],
+    "n_atoms": 112
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiMgPO4/form/substitution_Ni_in_site1_Li",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 168
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiMgPO4/form/substitution_Ni_in_site1_Li/3T2",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 168
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiMgPO4/form/substitution_Ni_in_site1_Li/HSE",
+    "user": "caf",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 168
+  },
+  {
+    "dir": "/mnt/shared/home/caf/Ni/others/LiMgPO4/form/substitution_Ni_in_site1_Li/lf",
+    "user": "caf",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 168
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/460",
+    "user": "cejiang",
+    "combo": "vdW + Relax",
+    "features": [
+      "vdW"
+    ],
+    "n_atoms": 24
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/460/band",
+    "user": "cejiang",
+    "combo": "vdW + Static",
+    "features": [
+      "vdW"
+    ],
+    "n_atoms": 24
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/520",
+    "user": "cejiang",
+    "combo": "vdW + Static",
+    "features": [
+      "vdW"
+    ],
+    "n_atoms": 24
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/520/band",
+    "user": "cejiang",
+    "combo": "vdW + Relax",
+    "features": [
+      "vdW"
+    ],
+    "n_atoms": 24
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/O2",
+    "user": "cejiang",
+    "combo": "vdW + Relax",
+    "features": [
+      "vdW"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Sb_Ta/Sb_Ta_-1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Sb_Ta/Sb_Ta_-2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Sb_Ta/Sb_Ta_-3",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Sb_Ta/Sb_Ta_-4",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Sb_Ta/Sb_Ta_-5",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Sb_Ta/Sb_Ta_0",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Sb_Ta/Sb_Ta_1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Sb_Ta/Sb_Ta_2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Sb_Ta/Sb_Ta_3",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Ta_Sb/Ta_Sb_-1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Ta_Sb/Ta_Sb_-2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Ta_Sb/Ta_Sb_-3",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Ta_Sb/Ta_Sb_0_upd_0",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Ta_Sb/Ta_Sb_0_upd_2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Ta_Sb/Ta_Sb_1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Ta_Sb/Ta_Sb_2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Ta_Sb/Ta_Sb_3",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Ta_Sb/Ta_Sb_4",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/Ta_Sb/Ta_Sb_5",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 144
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_O/S1_V0",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_O/S1_V1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_O/S1_V2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_O/S2_V0",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_O/S2_V1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_O/S2_V2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_Sb/V_Sb_-1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_Sb/V_Sb_-2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_Sb/V_Sb_-3",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_Sb/V_Sb_0",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_Ta/V_Ta_-1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_Ta/V_Ta_-2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_Ta/V_Ta_-3",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_Ta/V_Ta_-4",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_Ta/V_Ta_-5",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC321/V_Ta/V_Ta_0",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 143
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC331",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC331/Sb_Ta",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC331/Sb_Ta/Sb_Ta_-1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC331/Sb_Ta/Sb_Ta_-1/pbe0",
+    "user": "cejiang",
+    "combo": "HSE + ISPIN=2 + NELECT + vdW + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC331/Sb_Ta/Sb_Ta_-2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC331/Sb_Ta/Sb_Ta_-2/excited_1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Static",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC331/Sb_Ta/Sb_Ta_-2/excited_2",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC331/Sb_Ta/Sb_Ta_-2/excited_2/ground_1",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Static",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC331/Sb_Ta/Sb_Ta_-2/pbe0",
+    "user": "cejiang",
+    "combo": "HSE + ISPIN=2 + NELECT + vdW + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/cejiang/SbTaO4/SC331/Sb_Ta/Sb_Ta_0",
+    "user": "cejiang",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/KCuNiF",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/KCuNiF/band",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "Band-LineMode"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/KCuNiF/scf",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/KCuNiF/t",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/KCuNiF/t/band",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "Band-LineMode"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1a_4atom_0001_k12",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1a_4atom_100_k12",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1a_4atom_210_k12",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1b_4atom_0001_k16",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1b_4atom_100_k16",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1b_4atom_210_k16",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1c_4atom_0001_encut500",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1c_4atom_210_encut500",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1d_4atom_210_magmom4",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1d_4atom_210_repeat",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1e_32atom_0001_k6",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1e_32atom_100_k6",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1e_32atom_210_k6",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1f_4atom_0001_u0",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1f_4atom_0001_u3",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1f_4atom_100_u0",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1f_4atom_100_u3",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1f_4atom_210_u0",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1f_4atom_210_u3",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_batch1_20261113/1g_4atom_nosoc_bandpath",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + Static",
+    "features": [
+      "DFT+U",
+      "Band-LineMode"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_f3_20261114/1u_4atom_0001_u5_rep",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/K_algodiag_C_q0_210",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 31
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/diag/K_diag_B_d1_0001",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/diag/K_diag_B_d1_210",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/runs/B_d1_0001",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/runs/B_d1_100",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/runs/B_d1_210",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/runs/B_d2_0001",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/runs/B_d2_100",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/runs/B_d2_210",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/runs/C_q0_0001",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 31
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/runs/C_q0_100",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 31
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_pilot_20261115/runs/C_q0_210",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + NELECT + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 31
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_u5_20261114/runs/1u_4atom_0001_u5",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_u5_20261114/runs/1u_4atom_100_u5",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/D1A_u5_20261114/runs/1u_4atom_210_u5",
+    "user": "chenk",
+    "combo": "SOC + DFT+U + Static",
+    "features": [
+      "SOC/NCL",
+      "DFT+U"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/E1_cr2br2_curvature_20261202/runs/edge_m",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 48
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/E1_cr2br2_curvature_20261202/runs/edge_p",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 48
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/E1_cr2br2_curvature_20261202/runs/inner_m",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 48
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/E1_cr2br2_curvature_20261202/runs/inner_p",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 48
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/E1_cr2br2_curvature_20261202/runs/zero",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 48
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/E1_cr2br2_curvature_wave_20261202/pilot/runs/zero",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 48
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/E1_cr2br2_curvature_wave_20261202/signed/runs/edge_m",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 48
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/E1_cr2br2_curvature_wave_20261202/signed/runs/edge_p",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 48
+  },
+  {
+    "dir": "/mnt/shared/home/chenk/ckjobs/E1_cr2br2_curvature_wave_20261202/signed/runs/inner_m",
+    "user": "chenk",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 48
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/C_bulk",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-11713",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-1197730",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 34
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-1200692",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 34
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-1204356",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 38
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-567505",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 16
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-567551",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-568656",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 20
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-568696",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 28
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-568735",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 36
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-570791",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 38
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-570985",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 54
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-571286",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 72
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-571298",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 78
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-582034",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 42
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-7631",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 12
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-8062",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-9947",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 14
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd/Si_bulk",
+    "user": "galois",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd1/C",
+    "user": "galois",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "NUPDOWN"
+    ],
+    "n_atoms": 1
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/cpd1/Si",
+    "user": "galois",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "NUPDOWN"
+    ],
+    "n_atoms": 1
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_Si1_-1",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_Si1_-2",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_Si1_-3",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_Si1_-4",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_Si1_0",
+    "user": "galois",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_Si2_-1",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_Si2_-2",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_Si2_-3",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_Si2_-4",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_Si2_0",
+    "user": "galois",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i1_-1",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i1_-2",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i1_0",
+    "user": "galois",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i2_-1",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i2_-2",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i2_0",
+    "user": "galois",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i3_-1",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i3_-2",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i3_0",
+    "user": "galois",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i4_-1",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i4_-2",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/C_i4_0",
+    "user": "galois",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 97
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/Si_C1_0",
+    "user": "galois",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/Si_C1_1",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/Si_C1_2",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/Si_C1_3",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/Si_C1_4",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/Si_C2_0",
+    "user": "galois",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/galois/4H_SiC/defect/Si_C2_1",
+    "user": "galois",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 96
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/bin/vaspkit.1.5.1/examples/Boltzmann_transport/GaCuS2",
+    "user": "huqsh",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/bin/vaspkit.1.5.1/examples/Boltzmann_transport/Si",
+    "user": "huqsh",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/bin/vaspkit.1.5.1/examples/angular_dependent_EMC/GaAs_bulk",
+    "user": "huqsh",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/bin/vaspkit.1.5.1/examples/bader2pqr",
+    "user": "huqsh",
+    "combo": "Static",
+    "features": [
+      "Dipole"
+    ],
+    "n_atoms": 21
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/bin/vaspkit.1.5.1/examples/band_unfolding/graphene/hexagonal_lattice",
+    "user": "huqsh",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 18
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/bin/vaspkit.1.5.1/examples/band_unfolding/graphene/oblique_lattice",
+    "user": "huqsh",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 14
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/bin/vaspkit.1.5.1/examples/band_unfolding/graphene/orthorhombic_lattice",
+    "user": "huqsh",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/bin/vaspkit.1.5.1/examples/band_unfolding/graphene/primitive_cell",
+    "user": "huqsh",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/bin/vaspkit.1.5.1/examples/elastic/Al_MD_400K",
+    "user": "huqsh",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/bin/vaspkit.1.5.1/examples/hybrid_DFT_band",
+    "user": "huqsh",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/caf/CrLi+MgNb/4T2",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 240
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/caf/CrLi+MgNb-xian/4T2",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 240
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/caf/CrNb",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 240
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/caf/CrNb+2Li",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 242
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/caf/CrNb+Li",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 241
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/CaSbO",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/CaSbO/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/CaSbO/HSE",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_1/e",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_1/e/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_1/e_in_gCONTCAR",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_1/e_in_gCONTCAR/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_1/g",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_1/g/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_1/g_in_eCONTCAR",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_1/g_in_eCONTCAR/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/e",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/e/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/e/HSE",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/e_in_gCONTCAR",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Static",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/e_in_gCONTCAR/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/e_in_gCONTCAR/HSE",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/g",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/g/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/g/HSE",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/g_in_eCONTCAR",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Static",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/g_in_eCONTCAR/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/g_in_eCONTCAR/HSE",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca1{1}_3/others/g_noISIM",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/e",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/e/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/e/HSE",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/e_in_gCONTCAR",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Static",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/e_in_gCONTCAR/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/e_in_gCONTCAR/HSE",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/g",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/g/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/g/HSE",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/g_in_eCONTCAR",
+    "user": "huqsh",
+    "combo": "ISPIN=2 + NELECT + Static",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/huqsh/hqs/Ca2Sb2O7/Sb_Ca2{5}_3/g_in_eCONTCAR/A0.24",
+    "user": "huqsh",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 88
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/g2o4/cell",
+    "user": "jackie",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/cpd/Ag2Cl3_mp-864635",
+    "user": "jackie",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/cpd/AgCl_mp-1536202",
+    "user": "jackie",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/cpd/AgCl_mp-22922",
+    "user": "jackie",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/cpd/Ag_mp-8566",
+    "user": "jackie",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/cpd/Cl2_mp-22848",
+    "user": "jackie",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/cpd/KAgCl3_mp-998750",
+    "user": "jackie",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/cpd/KCl_mp-23193",
+    "user": "jackie",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/cpd/K_mp-1184804",
+    "user": "jackie",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/cpd/K_mp-2739257",
+    "user": "jackie",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_0/s@0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_0/s@0/pbe",
+    "user": "jackie",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_0/single",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_0/single/pbe",
+    "user": "jackie",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_0/t@0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Static",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_0/t@0/pbe",
+    "user": "jackie",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_0/triple",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_0/triple/pbe",
+    "user": "jackie",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_Cl_2",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_K_-1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_K_-2",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_K_0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Ag_K_1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Au_Cl_0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Au_Cl_0/single",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Au_Cl_0/triple",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Au_Cl_1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Au_Cl_2",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Au_K_-1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Au_K_0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Au_K_1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Cl_K_-1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Cl_K_-2",
+    "user": "jackie",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Cl_K_0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/K_Cl_0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/K_Cl_1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/K_Cl_2",
+    "user": "jackie",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Tl_Cl_0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Tl_Cl_1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Tl_Cl_2",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Tl_K_-1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Tl_K_0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Tl_K_0/single",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Tl_K_0/triple",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Tl_K_1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 216
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Va_Cl_0",
+    "user": "jackie",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 215
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Va_Cl_1",
+    "user": "jackie",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 215
+  },
+  {
+    "dir": "/mnt/shared/home/jackie/kcl/defect/finished/Va_Cl_1/hvbm",
+    "user": "jackie",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 215
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0/k111-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0/k111-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0/k111-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0/k111-u1-Gi-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0/k444-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0/k444-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0/k444-u1-G-G-r/isym0_s_at_sym_r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0/k444-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0/k888-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-Ba-v0/k888-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-K-vn1/k444-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + NELECT + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-K-vn1/k444-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + NELECT + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-K-vn2/k444-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + NELECT + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC222-K-vn2/k444-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + NELECT + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC82-Ba-v0/k111-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC82-Ba-v0/k111-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC82-Ba-v0/k111-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC82-Ba-v0/k222-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC82-Ba-v0/k222-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC82-Ba-v0/k444-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC82-Ba-v0/k444-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC82-Ba-v0/k444-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/SC82-Ba-v0/k444-u1-G-Gr-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/s99-SC222-K-vn1/k111-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + NELECT + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/s99-SC222-K-vn1/k444-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + NELECT + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/KNiF3_Ba/s99-SC222-K-vn2/k111-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + NELECT + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC222-K-v0",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC222-K-v0/k111-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC222-K-v0/k111-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC222-K-v0/k111-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC222-K-v0/k444-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC222-K-v0/k444-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC222-K-v0/k444-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC222-K-v0/k444-u1-G-Gr-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC82-K-v0/k111-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC82-K-v0/k111-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC82-K-v0/k111-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC82-K-v0/k444-u1-A-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC82-K-v0/k444-u1-G-G-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/SC82-K-v0/k444-u1-G-Gr-s",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/s97-SC222-K-v0/k444-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/s98-SC222-K-v0/k444-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/ECh_SOAM/SrMnO3_K/s99-SC222-K-v0/k444-u1-G-G-r",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/KNiF3_local_Ba",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 20
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/KNiF3_local_Ba/SC222",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/KNiF3_local_Ba/SC222/band_gxygm",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW",
+      "Band-LineMode"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/KNiF3_local_Ba/SC222/k222",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/KNiF3_local_Ba/SC222/k222/k444",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/katze/Dec_r27/KNiF3_local_Ba/SC222/mag_A_k222",
+    "user": "katze",
+    "combo": "ISPIN=2 + DFT+U + vdW + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN",
+      "vdW"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/klz",
+    "user": "klz",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ca1_-1",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ca1_-2",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ca1_0",
+    "user": "klz",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ge1_-1",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ge1_-2",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ge1_-3",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ge1_-4",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ge1_0",
+    "user": "klz",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ge2_-1",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ge2_-2",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ge2_-3",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ge2_-4",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Ge2_0",
+    "user": "klz",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Na1_-1",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Na1_0",
+    "user": "klz",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Na1_1",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_O1_0",
+    "user": "klz",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_O1_1",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_O1_2",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_O2_0",
+    "user": "klz",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_O2_1",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_O2_2",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_O3_0",
+    "user": "klz",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_O3_1",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_O3_2",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Sn1_-1",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Sn1_-2",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Sn1_-3",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Sn1_-4",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/NCSGO/Va_Sn1_0",
+    "user": "klz",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/klz/SGGO/Ga_VSi/1",
+    "user": "klz",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 206
+  },
+  {
+    "dir": "/mnt/shared/home/klz/SGGO/Ga_VSi/2",
+    "user": "klz",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 206
+  },
+  {
+    "dir": "/mnt/shared/home/klz/SGGO/Sr",
+    "user": "klz",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 208
+  },
+  {
+    "dir": "/mnt/shared/home/klz/SGGO/Sr_VGaO",
+    "user": "klz",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 206
+  },
+  {
+    "dir": "/mnt/shared/home/klz/SGGO/Sr_VSiO2",
+    "user": "klz",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 205
+  },
+  {
+    "dir": "/mnt/shared/home/klz/SGGO/cell",
+    "user": "klz",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 52
+  },
+  {
+    "dir": "/mnt/shared/home/klz/Y",
+    "user": "klz",
+    "combo": "Relax",
+    "features": [
+      "DFPT/Dielectric"
+    ],
+    "n_atoms": 20
+  },
+  {
+    "dir": "/mnt/shared/home/klz/bin/vaspkit.1.5.1/examples/Boltzmann_transport/GaCuS2",
+    "user": "klz",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/klz/bin/vaspkit.1.5.1/examples/Boltzmann_transport/Si",
+    "user": "klz",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/klz/bin/vaspkit.1.5.1/examples/angular_dependent_EMC/GaAs_bulk",
+    "user": "klz",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/klz/bin/vaspkit.1.5.1/examples/bader2pqr",
+    "user": "klz",
+    "combo": "Static",
+    "features": [
+      "Dipole"
+    ],
+    "n_atoms": 21
+  },
+  {
+    "dir": "/mnt/shared/home/klz/bin/vaspkit.1.5.1/examples/band_unfolding/graphene/hexagonal_lattice",
+    "user": "klz",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 18
+  },
+  {
+    "dir": "/mnt/shared/home/klz/bin/vaspkit.1.5.1/examples/band_unfolding/graphene/oblique_lattice",
+    "user": "klz",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 14
+  },
+  {
+    "dir": "/mnt/shared/home/klz/bin/vaspkit.1.5.1/examples/band_unfolding/graphene/orthorhombic_lattice",
+    "user": "klz",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/klz/bin/vaspkit.1.5.1/examples/band_unfolding/graphene/primitive_cell",
+    "user": "klz",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/klz/bin/vaspkit.1.5.1/examples/elastic/Al_MD_400K",
+    "user": "klz",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/klz/bin/vaspkit.1.5.1/examples/hybrid_DFT_band",
+    "user": "klz",
+    "combo": "Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/klz/c606/1114",
+    "user": "klz",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "NUPDOWN"
+    ],
+    "n_atoms": 14
+  },
+  {
+    "dir": "/mnt/shared/home/klz/c606/1114/Cr",
+    "user": "klz",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 126
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i1_4",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i1_4/PBE0-0.29",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i1_5",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i1_5/PBE0-0.29",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i2_4",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i2_5",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i3_4",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i3_5",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i4_4",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i4_5",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i5_4",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i5_5",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i6_4",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/Bi_i6_5",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + Relax",
+    "features": [
+      "DFT+U",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/pbe0-0.29/Bi_i1_4",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/pbe0-0.29/Bi_i1_5",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/pbe0-0.29/Bi_i2_4",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/pbe0-0.29/Bi_i2_5",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/pbe0-0.29/Bi_i3_4",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/pbe0-0.29/Bi_i3_5",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/pbe0-0.29/Bi_i5_4",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/pbe0-0.29/Bi_i5_5",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/pbe0-0.29/Bi_i6_4",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/H/Bi_i_4/pbe0-0.29/Bi_i6_5",
+    "user": "qling",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 169
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/Janus/Cr2S2/bilayer-CrS/relax",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + vdW + Relax",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/Janus/V2Se2O/aa",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + vdW + Relax",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/Janus/V2Se2O/aa/band",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW",
+      "Band-LineMode"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/Janus/V2Se2O/ab",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + vdW + Relax",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/Janus/V2Se2O/ab/band",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW",
+      "Band-LineMode"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/Janus/V2Se2O/ac",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + vdW + Relax",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/Janus/V2Se2O/ac/band",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + vdW + Static",
+    "features": [
+      "DFT+U",
+      "vdW",
+      "Band-LineMode"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/Janus/V2Se2O/ba",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + vdW + Relax",
+    "features": [
+      "DFT+U",
+      "vdW"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/mix-am/fm",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + Static",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 100
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/mix-am/gafm",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + Static",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 100
+  },
+  {
+    "dir": "/mnt/shared/home/qling/altermag/mix-am/stripe",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + Static",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 100
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CrBr3/cdft",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CrBr3/cdft/move-relax",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CrBr3/cdft/relax",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CrBr3/exc",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CrBr3/grd",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CrBr3/grd/0.5e",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + NELECT + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CrBr3/grd/exc-sym",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CrBr3/grd/sc-asym-nud",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN"
+    ],
+    "n_atoms": 72
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CrBr3/grd/sc-nud",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN"
+    ],
+    "n_atoms": 72
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CrBr3/grd/sc-nud2",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NUPDOWN"
+    ],
+    "n_atoms": 72
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/CuWP2S6/relax",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 20
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/KCoF3",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 20
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/KCuF3/oo-atype",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 20
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/KCuF3/oo-atype/exc2",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 20
+  },
+  {
+    "dir": "/mnt/shared/home/qling/excitation/KCuF3/oo-atype/g-type",
+    "user": "qling",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 20
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/DV_test/00",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 574
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/DV_test/22",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 574
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/DV_test/perfect",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + Static",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/DV_test/tot2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 574
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/Va_Ch_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/Va_Ch_2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/Va_Ck_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/Va_Ck_2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/odd/Va_Ch_-1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/odd/Va_Ch_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/odd/Va_Ck_-1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVDV_blockade/single/odd/Va_Ck_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/N_C1_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/N_C1_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/N_C1_2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/N_C2_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/N_C2_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/N_C2_2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/O_C1_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/O_C1_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/O_C1_2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/O_C2_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/O_C2_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/O_C2_2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 576
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_C1_-1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_C1_-2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_C1_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_C1_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_C1_2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_C2_-1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_C2_-2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_C2_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_C2_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_C2_2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_Si1_-1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_Si1_-2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_Si1_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_Si1_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_Si2_-1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_Si2_-2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_Si2_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect/Va_Si2_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 575
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect_gam/Va_C1_-1",
+    "user": "tangpb",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 127
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect_gam/Va_C1_-2",
+    "user": "tangpb",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 127
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect_gam/Va_C1_0",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Static",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 127
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect_gam/Va_C1_0/kpoints222",
+    "user": "tangpb",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 127
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect_gam/Va_C1_1",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Static",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 127
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect_gam/Va_C1_1/kpoints222",
+    "user": "tangpb",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 127
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect_gam/Va_C1_2",
+    "user": "tangpb",
+    "combo": "ISPIN=2 + NELECT + Static",
+    "features": [
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 127
+  },
+  {
+    "dir": "/mnt/shared/home/tangpb/4H-SiC/OVVa_C_new/defect_gam/Va_C1_2/kpoints222",
+    "user": "tangpb",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NUPDOWN",
+      "NELECT"
+    ],
+    "n_atoms": 127
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Ag/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 3
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Ag/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 3
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Ag2Cl3/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Ag2Cl3/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/AgCl/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/AgCl/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cl2/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cl2/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 29
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 29
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2AgCl3/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 24
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2AgCl3/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 24
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2AgSbCl6/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2AgSbCl6/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2In2Sb3/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2In2Sb3/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2In3/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2In3/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2Sb/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 24
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2Sb/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 24
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2SbCl6/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 9
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs2SbCl6/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 9
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs3In2Cl9/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 28
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs3In2Cl9/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 28
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs3Sb/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs3Sb/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs3Sb2Cl9/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 14
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs3Sb2Cl9/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 14
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs4InSbCl12/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 18
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs4InSbCl12/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 18
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs5Sb8/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 52
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/Cs5Sb8/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 52
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsAgCl2/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsAgCl2/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsAgCl3/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsAgCl3/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsCl/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsCl/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsIn3/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 12
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsIn3/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 12
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsInCl3/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsInCl3/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsSb/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 16
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsSb/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 16
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsSbCl6/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 16
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/CsSbCl6/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 16
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/In/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 3
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/In/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 3
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/In4Ag9/hse06",
+    "user": "wjx202503",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 52
+  },
+  {
+    "dir": "/mnt/shared/home/wjx202503/auto/Sb-doping_20260617_222102/chempot_Cs2AgInCl6/competing_phases/In4Ag9/relax",
+    "user": "wjx202503",
+    "combo": "metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 52
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_Y1_0",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_Y1_0/+1",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + NELECT + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_Y1_0/+1/488",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + NELECT + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_Y1_0/+1/489",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + NELECT + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_Y1_0/+1/e",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + NELECT + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_Y1_0/e",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_Y1_0/e1",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_Y1_0/e2",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_Y1_0/e3",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_YV_O1_2",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + NELECT + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/LUMI/Ce_YV_O1_2/pbe0",
+    "user": "xjy",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/Sb-pair/Sb2Cl8/relax",
+    "user": "xjy",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "vdW"
+    ],
+    "n_atoms": 328
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/Sb-pair/Sb2Cl8/relaxhse",
+    "user": "xjy",
+    "combo": "HSE + ISPIN=2 + vdW + Relax",
+    "features": [
+      "Hybrid",
+      "vdW"
+    ],
+    "n_atoms": 328
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/Sb-pair/defect/Va_Sb_-1",
+    "user": "xjy",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 327
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/Sb-pair/defect/Va_Sb_-2",
+    "user": "xjy",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 327
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/Sb-pair/defect/Va_Sb_-3",
+    "user": "xjy",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 327
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/Sb-pair/defect/Va_Sb_0",
+    "user": "xjy",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "vdW"
+    ],
+    "n_atoms": 327
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/Sb-pair/defect/Va_Sb_1",
+    "user": "xjy",
+    "combo": "ISPIN=2 + NELECT + vdW + Relax",
+    "features": [
+      "NELECT",
+      "vdW"
+    ],
+    "n_atoms": 327
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/Sb-pair/relax/HSE",
+    "user": "xjy",
+    "combo": "HSE + ISPIN=2 + vdW + Relax",
+    "features": [
+      "Hybrid",
+      "vdW"
+    ],
+    "n_atoms": 164
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/Sb-pair/relax/PE",
+    "user": "xjy",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "vdW"
+    ],
+    "n_atoms": 164
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/Sb-pair/relax/PS",
+    "user": "xjy",
+    "combo": "ISPIN=2 + vdW + Relax",
+    "features": [
+      "vdW"
+    ],
+    "n_atoms": 164
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/Al2O3_mp-1143",
+    "user": "xjy",
+    "combo": "ISPIN=2 + metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 10
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/Al_mp-134",
+    "user": "xjy",
+    "combo": "ISPIN=2 + metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 1
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/Ce2O3_mp-542313",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/Ce5O9_mp-32613",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 28
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/Ce7O12_mp-2629",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 19
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/CeAlO3_mp-19843",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 20
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/CeO2_mp-20194",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 3
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/CeO_mp-10688",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/Ce_mp-28",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 1
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/Y2O3_mp-2652",
+    "user": "xjy",
+    "combo": "ISPIN=2 + metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 40
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/Y3Al5O12_mp-3050",
+    "user": "xjy",
+    "combo": "ISPIN=2 + metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/Y_mp-112",
+    "user": "xjy",
+    "combo": "ISPIN=2 + metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/CPDchu/mol_O2",
+    "user": "xjy",
+    "combo": "ISPIN=2 + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "NUPDOWN"
+    ],
+    "n_atoms": 2
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/band",
+    "user": "xjy",
+    "combo": "ISPIN=2 + metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/band/gap",
+    "user": "xjy",
+    "combo": "HSE + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 80
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/de/Ce_YV_O1_0",
+    "user": "xjy",
+    "combo": "HSE + ISPIN=2 + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/de/Ce_YV_O1_1",
+    "user": "xjy",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/de/Ce_YV_O1_2",
+    "user": "xjy",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/de/Ce_YV_O2_0",
+    "user": "xjy",
+    "combo": "HSE + ISPIN=2 + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/de/Ce_YV_O2_1",
+    "user": "xjy",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/de/Ce_YV_O2_2",
+    "user": "xjy",
+    "combo": "HSE + ISPIN=2 + NELECT + Static",
+    "features": [
+      "Hybrid",
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/de/perfect",
+    "user": "xjy",
+    "combo": "ISPIN=2 + metaGGA + Relax",
+    "features": [
+      "MetaGGA"
+    ],
+    "n_atoms": 160
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/def/00",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + NELECT + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/def/00dji",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/def/00ji",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/def/01",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + NELECT + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/def/01+0",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + NELECT + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/def/01ji",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + metaGGA + Static",
+    "features": [
+      "MetaGGA",
+      "DFT+U"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/xjy/xjy/YAG/unitcell/def/01jifa",
+    "user": "xjy",
+    "combo": "ISPIN=2 + DFT+U + NELECT + metaGGA + Relax",
+    "features": [
+      "MetaGGA",
+      "DFT+U",
+      "NELECT"
+    ],
+    "n_atoms": 159
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/Br_mp-23154",
+    "user": "yhrphy",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/Ce2Br5_mp-1104603",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 14
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/CeBr3_mp-569850",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/CeBr3_mp-569850/CeI3",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/CeBr3_mp-569850/CeI3/hse",
+    "user": "yhrphy",
+    "combo": "HSE + ISPIN=2 + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/CeBr3_mp-569850/CeI3/kuobao2",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 16
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/CeBr3_mp-569850/CeI3/test",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 32
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/CeBr3_mp-569850/dielectric",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFPT/Dielectric",
+      "DFT+U"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/CeBr3_mp-569850/hse",
+    "user": "yhrphy",
+    "combo": "HSE + ISPIN=2 + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/CeBr3_mp-569850/pbe0",
+    "user": "yhrphy",
+    "combo": "HSE + ISPIN=2 + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/CeBr3_mp-569850/pbe0/pe",
+    "user": "yhrphy",
+    "combo": "HSE + ISPIN=2 + Static",
+    "features": [
+      "Hybrid"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/CeBr3_mp-569850/test",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/Ce_mp-28",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + DFT+U + Relax",
+    "features": [
+      "DFT+U"
+    ],
+    "n_atoms": 1
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/La2Br5_mp-28571",
+    "user": "yhrphy",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 14
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/LaBr3_mp-23263",
+    "user": "yhrphy",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 8
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/cpd/La_mp-26",
+    "user": "yhrphy",
+    "combo": "Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 4
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Br_Ce1_-1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Br_Ce1_-2",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Br_Ce1_-3",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Br_Ce1_-4",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Br_Ce1_-5",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Br_Ce1_0",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Br_Ce1_1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br1_-1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br1_0",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br1_1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br1_2",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br1_3",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br1_4",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br1_5",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br2_-1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br2_0",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br2_1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br2_2",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br2_3",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br2_4",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br2_5",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br3_-1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br3_0",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br3_1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br3_2",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br3_3",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br3_4",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Ce_Br3_5",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 56
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Va_Br1_-1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 55
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Va_Br1_0",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 55
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Va_Br1_1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 55
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Va_Br2_-1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 55
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Va_Br2_0",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + Relax",
+    "features": [
+      "Standard-PBE"
+    ],
+    "n_atoms": 55
+  },
+  {
+    "dir": "/mnt/shared/home/yhrphy/LnX3_v2/CeBr3/defect/Va_Br2_1",
+    "user": "yhrphy",
+    "combo": "ISPIN=2 + NELECT + Relax",
+    "features": [
+      "NELECT"
+    ],
+    "n_atoms": 55
+  }
+]

@@ -1,0 +1,186 @@
+{
+  "elapsed_sec": 242.1,
+  "total_dirs": 700,
+  "total_users": 14,
+  "decompile_ok": 700,
+  "semantic_idempotent_ok": 700,
+  "preflight_ok": 699,
+  "roundtrip_full_ok": 696,
+  "live_dryrun_total": 70,
+  "live_dryrun_ok": 67,
+  "mismatch_field_counts": {},
+  "top_typo_tags_detected": {
+    "OCCEXT": 4
+  },
+  "dirs_with_ncore_npar_conflict_cleaned": 2,
+  "per_user": {
+    "c606": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "caf": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "cejiang": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "chenk": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "galois": {
+      "total": 50,
+      "roundtrip_ok": 47,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 2
+    },
+    "huqsh": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "jackie": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "katze": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "klz": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "qling": {
+      "total": 50,
+      "roundtrip_ok": 49,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "tangpb": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "wjx202503": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "xjy": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    },
+    "yhrphy": {
+      "total": 50,
+      "roundtrip_ok": 50,
+      "sem_ok": 50,
+      "dr_total": 5,
+      "dr_ok": 5
+    }
+  },
+  "failures": [
+    {
+      "user": "qling",
+      "dir": "/mnt/shared/home/qling/altermag/Janus/V2Se2O/ba",
+      "decompile_ok": true,
+      "roundtrip_ok": false,
+      "preflight_ok": false,
+      "dryrun_ok": null,
+      "semantic_mismatches": [],
+      "n_typo_tags": 0,
+      "typo_tags": [],
+      "n_dropped_conflicts": 0,
+      "task": "relax_ions",
+      "xc": "pbe",
+      "vdw": "d3",
+      "spin": "collinear",
+      "error": null
+    },
+    {
+      "user": "galois",
+      "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-1197730",
+      "decompile_ok": true,
+      "roundtrip_ok": false,
+      "preflight_ok": true,
+      "dryrun_ok": false,
+      "semantic_mismatches": [],
+      "n_typo_tags": 0,
+      "typo_tags": [],
+      "n_dropped_conflicts": 0,
+      "task": "relax_cell",
+      "xc": "pbesol",
+      "vdw": "none",
+      "spin": "nonmagnetic",
+      "error": null
+    },
+    {
+      "user": "galois",
+      "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-1200692",
+      "decompile_ok": true,
+      "roundtrip_ok": false,
+      "preflight_ok": true,
+      "dryrun_ok": false,
+      "semantic_mismatches": [],
+      "n_typo_tags": 0,
+      "typo_tags": [],
+      "n_dropped_conflicts": 0,
+      "task": "relax_cell",
+      "xc": "pbesol",
+      "vdw": "none",
+      "spin": "nonmagnetic",
+      "error": null
+    },
+    {
+      "user": "galois",
+      "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-1204356",
+      "decompile_ok": true,
+      "roundtrip_ok": false,
+      "preflight_ok": true,
+      "dryrun_ok": false,
+      "semantic_mismatches": [],
+      "n_typo_tags": 0,
+      "typo_tags": [],
+      "n_dropped_conflicts": 0,
+      "task": "relax_cell",
+      "xc": "pbesol",
+      "vdw": "none",
+      "spin": "nonmagnetic",
+      "error": null
+    }
+  ]
+}

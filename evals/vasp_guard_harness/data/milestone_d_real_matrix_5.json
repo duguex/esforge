@@ -1,0 +1,117 @@
+{
+  "total_classes": 5,
+  "passed": "5/5 (100.0%)",
+  "elapsed_sec": 180.04,
+  "results": [
+    {
+      "name": "batio3_dftu",
+      "ok": true,
+      "rc": 0,
+      "elapsed_sec": 29.44,
+      "binary": "vasp_std",
+      "potcar": [
+        "Ba_sv",
+        "Ti_pv",
+        "O"
+      ],
+      "kpoints_mesh": [
+        4,
+        4,
+        4
+      ],
+      "toten_per_atom_eV": -7.3907,
+      "completed_cleanly": true,
+      "verify_errors": [],
+      "extra": {}
+    },
+    {
+      "name": "si_charged_defect_q1",
+      "ok": true,
+      "rc": 0,
+      "elapsed_sec": 10.43,
+      "binary": "vasp_std",
+      "potcar": [
+        "Si"
+      ],
+      "kpoints_mesh": [
+        5,
+        5,
+        5
+      ],
+      "toten_per_atom_eV": -7.5454,
+      "completed_cleanly": true,
+      "verify_errors": [],
+      "extra": {
+        "ionic_steps": 3,
+        "reached_ionic_accuracy": true
+      }
+    },
+    {
+      "name": "h2o_freq",
+      "ok": true,
+      "rc": 0,
+      "elapsed_sec": 99.89,
+      "binary": "vasp_gam",
+      "potcar": [
+        "H",
+        "O"
+      ],
+      "kpoints_mesh": [
+        1,
+        1,
+        1
+      ],
+      "toten_per_atom_eV": -4.7432,
+      "completed_cleanly": true,
+      "verify_errors": [],
+      "extra": {
+        "real_modes_cm1": [
+          4051.1,
+          3938.8,
+          1542.4
+        ]
+      }
+    },
+    {
+      "name": "si_r2scan_relax",
+      "ok": true,
+      "rc": 0,
+      "elapsed_sec": 56.11,
+      "binary": "vasp_std",
+      "potcar": [
+        "Si"
+      ],
+      "kpoints_mesh": [
+        5,
+        5,
+        5
+      ],
+      "toten_per_atom_eV": -8.8718,
+      "completed_cleanly": true,
+      "verify_errors": [],
+      "extra": {
+        "ionic_steps": 8,
+        "reached_ionic_accuracy": true
+      }
+    },
+    {
+      "name": "si_slab_dipole",
+      "ok": true,
+      "rc": 0,
+      "elapsed_sec": 25.55,
+      "binary": "vasp_std",
+      "potcar": [
+        "Si"
+      ],
+      "kpoints_mesh": [
+        4,
+        4,
+        1
+      ],
+      "toten_per_atom_eV": -4.0419,
+      "completed_cleanly": true,
+      "verify_errors": [],
+      "extra": {}
+    }
+  ]
+}

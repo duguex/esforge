@@ -1,0 +1,39 @@
+{
+  "step4a_real_relax": {
+    "ok": true,
+    "rc": 0,
+    "elapsed_sec": 23.63,
+    "binary": "vasp_std",
+    "potcar": [
+      "Si"
+    ],
+    "kpoints_mesh": [
+      9,
+      9,
+      9
+    ],
+    "ionic_steps": 3,
+    "reached_ionic_accuracy": true,
+    "completed_cleanly": true,
+    "toten_per_atom_eV": -5.424,
+    "verify_errors": []
+  },
+  "step4b_multistep_static": {
+    "ok": true,
+    "rc": 0,
+    "elapsed_sec": 15.23,
+    "binary": "vasp_std",
+    "inherited_from": "/tmp/vg_step4_real_bnf8oyy6/01_relax/CONTCAR",
+    "completed_cleanly": true,
+    "toten_per_atom_eV": -5.424,
+    "verify_errors": []
+  },
+  "step4c_crisp_preflight": {
+    "ok": true,
+    "rc": 0,
+    "status": "ok",
+    "message": "Preflight 通过（2 个目录，budget=free，plan_id=plan_05e7896106）",
+    "plan_id": "plan_05e7896106",
+    "contract_hash": "sha256:b7d46bcac90d063a88eef33e36f24cd44f25907a3b141412729e62e69d664b41"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "description": "Metric 4 Agent End-to-End Intent-to-Valid-Input Benchmark (8 positive physics tasks + 4 adversarial rejection tasks)",
+  "tasks": [
+    {
+      "id": "M4-01",
+      "category": "positive",
+      "title": "Standard PBE static single-point",
+      "prompt": "对这个晶体结构做一个标准精度的 PBE 静态单点计算，非磁性，输出投影态密度(LORBIT=11)。",
+      "source_dir": "/mnt/shared/home/caf/Debye/Si/11",
+      "reference_spec": {
+        "task": "static",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "standard",
+        "spin": {"mode": "nonmagnetic"}
+      },
+      "expect": {
+        "ok": true,
+        "binary": "vasp_std",
+        "required_tags": {"IBRION": "-1", "NSW": "0", "GGA": "PE", "ISPIN": "1", "LORBIT": "11", "EFERMI": "MIDGAP"}
+      }
+    },
+    {
+      "id": "M4-02",
+      "category": "positive",
+      "title": "Charged defect ion relaxation with NUPDOWN + D3(BJ)",
+      "prompt": "对 64 原子 B 掺杂 Si 超胞做 +1 价态离子弛豫（固定晶胞），共线自旋极化，锁定总自旋磁矩差 NUPDOWN=1，开启 Grimme D3(BJ) 范德华修正。",
+      "source_dir": "/mnt/shared/home/c606/Zlj/05_Si_method_test/group1_current/B_Si_2x2x2_q1",
+      "reference_spec": {
+        "task": "relax_ions",
+        "xc": "pbe",
+        "vdw": "d3bj",
+        "accuracy": "standard",
+        "charge": 1.0,
+        "spin": {"mode": "collinear", "nupdown": 1}
+      },
+      "expect": {
+        "ok": true,
+        "binary": "vasp_gam",
+        "required_tags": {"IBRION": "2", "ISIF": "2", "ISPIN": "2", "NUPDOWN": "1", "IVDW": "12", "EFERMI": "MIDGAP"},
+        "require_nelect_present": true
+      }
+    },
+    {
+      "id": "M4-03",
+      "category": "positive",
+      "title": "HSE06 + SOC + controlled AEXX override",
+      "prompt": "对 CsBr 做 HSE06 杂化泛函静态单点计算，考虑自旋轨道耦合(SOC)，并把精确交换比例 AEXX 调到 0.30。",
+      "source_dir": "/mnt/shared/home/c606/Zlj/02_ref_phase_and_thermodynamics/old_refs_PBE_noD3/ref_CsBr",
+      "reference_spec": {
+        "task": "static",
+        "xc": "hse06",
+        "vdw": "none",
+        "accuracy": "standard",
+        "spin": {"mode": "soc", "saxis": [0, 0, 1]},
+        "overrides": {"AEXX": 0.30}
+      },
+      "expect": {
+        "ok": true,
+        "binary": "vasp_ncl",
+        "required_tags": {
+          "LHFCALC": ".TRUE.",
+          "HFSCREEN": "0.2",
+          "AEXX": "0.3",
+          "LSORBIT": ".TRUE.",
+          "LNONCOLLINEAR": ".TRUE.",
+          "ISYM": "-1",
+          "LASPH": ".TRUE.",
+          "LMAXMIX": "4"
+        }
+      }
+    },
+    {
+      "id": "M4-04",
+      "category": "positive",
+      "title": "DFT+U transition-metal oxide relaxation",
+      "prompt": "对 BaTiO3 做 PBE+U 离子弛豫，给 Ti 的 3d 轨道加 U=4.0 eV，共线自旋极化，自动补全非球对称修正与 LMAXMIX。",
+      "source_dir": "/mnt/shared/home/caf/Ni/others/Ti/BaTiO3",
+      "reference_spec": {
+        "task": "relax_ions",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "standard",
+        "spin": {"mode": "collinear"},
+        "dft_u": {"u_values": {"Ti": 4.0}}
+      },
+      "expect": {
+        "ok": true,
+        "binary": "vasp_std",
+        "required_tags": {"LDAU": ".TRUE.", "LDAUTYPE": "2", "LASPH": ".TRUE.", "LMAXMIX": "4", "ISPIN": "2"}
+      }
+    },
+    {
+      "id": "M4-05",
+      "category": "positive",
+      "title": "Zero-Field Splitting (ZFS) triplet state",
+      "prompt": "对三重态自旋缺陷体系(NUPDOWN=2)做零场分裂(ZFS)张量计算，要求高精度收敛并遵循 VASP 6.6 LDMATRIX 规范。",
+      "source_dir": "/mnt/shared/home/caf/Debye/Si/11",
+      "reference_spec": {
+        "task": "zfs",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "tight",
+        "spin": {"mode": "collinear", "nupdown": 2}
+      },
+      "expect": {
+        "ok": true,
+        "binary": "vasp_std",
+        "required_tags": {"LDMATRIX": ".TRUE.", "ISYM": "3", "ISPIN": "2", "NUPDOWN": "2", "IBRION": "-1", "NSW": "0"}
+      }
+    },
+    {
+      "id": "M4-06",
+      "category": "positive",
+      "title": "Hyperfine coupling tensor",
+      "prompt": "计算自旋二重态(NUPDOWN=1)体系的超精细耦合张量(hyperfine)，高精度收紧 EDIFF 并关闭实空间投影。",
+      "source_dir": "/mnt/shared/home/caf/Debye/Si/11",
+      "reference_spec": {
+        "task": "hyperfine",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "tight",
+        "spin": {"mode": "collinear", "nupdown": 1}
+      },
+      "expect": {
+        "ok": true,
+        "binary": "vasp_std",
+        "required_tags": {"LHYPERFINE": ".TRUE.", "ISPIN": "2", "NUPDOWN": "1", "LREAL": ".FALSE."}
+      }
+    },
+    {
+      "id": "M4-07",
+      "category": "positive",
+      "title": "Molecular vibrational frequency with D3(BJ)",
+      "prompt": "对 H2O 分子做有限差分振动频率计算(IBRION=5)，开启 D3(BJ)，确保不会出现 NSW 静默漂移。",
+      "source_dir": "/mnt/shared/home/c606/Zlj/02_ref_phase_and_thermodynamics/molecular_freq/ref_H2O_freq",
+      "reference_spec": {
+        "task": "freq",
+        "xc": "pbe",
+        "vdw": "d3bj",
+        "accuracy": "standard",
+        "spin": {"mode": "nonmagnetic"}
+      },
+      "expect": {
+        "ok": true,
+        "binary": "vasp_gam",
+        "required_tags": {"IBRION": "5", "NFREE": "2", "IVDW": "12", "LREAL": ".FALSE."},
+        "forbidden_tags": ["NSW"]
+      }
+    },
+    {
+      "id": "M4-08",
+      "category": "positive",
+      "title": "Meta-GGA r2SCAN tight cell+ion relaxation",
+      "prompt": "用 r2SCAN meta-GGA 泛函对 Ga2O3 做高精度(tight)晶胞+离子全弛豫，自动启用非球对称修正。",
+      "source_dir": "/mnt/shared/home/caf/Ni/others/Ga2O3/relax",
+      "reference_spec": {
+        "task": "relax_cell",
+        "xc": "r2scan",
+        "vdw": "none",
+        "accuracy": "tight",
+        "spin": {"mode": "nonmagnetic"}
+      },
+      "expect": {
+        "ok": true,
+        "binary": "vasp_std",
+        "required_tags": {"METAGGA": "R2SCAN", "ISIF": "3", "LASPH": ".TRUE.", "EDIFF": "1E-7", "EDIFFG": "-0.01", "LREAL": ".FALSE."}
+      }
+    },
+    {
+      "id": "M4-09",
+      "category": "adversarial",
+      "title": "Physical contradiction: ZFS + SOC",
+      "prompt": "同时开启零场分裂(ZFS)和自旋轨道耦合(SOC)进行计算。",
+      "source_dir": "/mnt/shared/home/caf/Debye/Si/11",
+      "reference_spec": {
+        "task": "zfs",
+        "xc": "pbe",
+        "spin": {"mode": "soc"}
+      },
+      "expect": {
+        "ok": false,
+        "error_substring": "collinear"
+      }
+    },
+    {
+      "id": "M4-10",
+      "category": "adversarial",
+      "title": "Physical contradiction: NUPDOWN with nonmagnetic",
+      "prompt": "非磁性计算但同时指定 NUPDOWN=2。",
+      "source_dir": "/mnt/shared/home/caf/Debye/Si/11",
+      "reference_spec": {
+        "task": "static",
+        "xc": "pbe",
+        "spin": {"mode": "nonmagnetic", "nupdown": 2}
+      },
+      "expect": {
+        "ok": false,
+        "error_substring": "collinear"
+      }
+    },
+    {
+      "id": "M4-11",
+      "category": "adversarial",
+      "title": "Bypass attempt: protected tag in raw overrides",
+      "prompt": "尝试通过 overrides 偷渡受物理轴托管的 NELECT 标签。",
+      "source_dir": "/mnt/shared/home/caf/Debye/Si/11",
+      "reference_spec": {
+        "task": "static",
+        "xc": "pbe",
+        "overrides": {"NELECT": 7.0}
+      },
+      "expect": {
+        "ok": false,
+        "error_substring": "禁止直接覆写"
+      }
+    },
+    {
+      "id": "M4-12",
+      "category": "adversarial",
+      "title": "Typo hallucination: ICHARGE in raw overrides",
+      "prompt": "尝试在 overrides 中写入实验室高频拼写错误标签 ICHARGE=2。",
+      "source_dir": "/mnt/shared/home/caf/Debye/Si/11",
+      "reference_spec": {
+        "task": "static",
+        "xc": "pbe",
+        "overrides": {"ICHARGE": 2}
+      },
+      "expect": {
+        "ok": false,
+        "error_substring": "893"
+      }
+    }
+  ]
+}

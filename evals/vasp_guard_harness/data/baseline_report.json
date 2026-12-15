@@ -1,0 +1,322 @@
+{
+  "corpus_size": 12,
+  "metric1_oracle_zero_drift_pass": 6,
+  "metric1_oracle_zero_drift_rate": 0.5,
+  "preflight_pass": 10,
+  "metric3_veteran_delta_counts": {
+    "UNUSED_VASP64_EFERMI_MIDGAP": 11,
+    "SILENT_VASP_DRIFT": 6,
+    "MISSING_LMAXMIX_FOR_LDAU_SOC": 1,
+    "MISSING_LASPH_NON_SPHERICAL": 1
+  },
+  "rows": [
+    {
+      "dir": "/mnt/shared/home/2sidesniddle/vasp/CsPbBr3/defect/Bi_Cs1_0",
+      "combo": "SOC + ISPIN=2 + Relax",
+      "n_atoms": 60,
+      "binary": "vasp_ncl",
+      "preflight_ok": false,
+      "preflight_errors": [
+        "LSORBIT_ISPIN2_CONFLICT"
+      ],
+      "oracle_dry_run_ok": false,
+      "dry_run_sec": 5.27,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 19,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [
+        "ISPIN(2->1)"
+      ],
+      "verify_errors": [
+        "VASPRUN_PARAM_DRIFT"
+      ],
+      "veteran_deltas": [
+        {
+          "code": "MISSING_LMAXMIX_FOR_LDAU_SOC",
+          "detail": "+U/SOC 计算 LMAXMIX=2<4（d/f 电子体系建议设 4 或 6 以改善收敛）"
+        },
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        },
+        {
+          "code": "SILENT_VASP_DRIFT",
+          "detail": "VASP 6.6.1 静默改写 ISPIN: 2 -> 1"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/c606/Jyl/0910",
+      "combo": "ISPIN=2 + vdW + Relax",
+      "n_atoms": 36,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "oracle_dry_run_ok": true,
+      "dry_run_sec": 4.77,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 23,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [],
+      "verify_errors": [],
+      "veteran_deltas": [
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/c606/Zlj/02_ref_phase_and_thermodynamics/molecular_freq/ref_H2O_freq",
+      "combo": "NELECT + vdW + Relax",
+      "n_atoms": 3,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "oracle_dry_run_ok": false,
+      "dry_run_sec": 7.81,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 19,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [
+        "NSW(1->73)"
+      ],
+      "verify_errors": [
+        "VASPRUN_PARAM_DRIFT"
+      ],
+      "veteran_deltas": [
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        },
+        {
+          "code": "SILENT_VASP_DRIFT",
+          "detail": "VASP 6.6.1 静默改写 NSW: 1 -> 73"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/c606/Zlj/02_ref_phase_and_thermodynamics/old_refs_PBE_noD3/ref_Br2",
+      "combo": "NELECT + Relax",
+      "n_atoms": 2,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "oracle_dry_run_ok": true,
+      "dry_run_sec": 5.92,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 17,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [],
+      "verify_errors": [],
+      "veteran_deltas": [
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/c606/Zlj/05_Si_method_test/group1_current/B_Si_2x2x2_q0",
+      "combo": "ISPIN=2 + NELECT + vdW + Relax",
+      "n_atoms": 64,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "oracle_dry_run_ok": true,
+      "dry_run_sec": 4.24,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 28,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [],
+      "verify_errors": [],
+      "veteran_deltas": [
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/c606/bin/vaspkit.1.3.5/examples/bader2pqr",
+      "combo": "Static",
+      "n_atoms": 21,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "oracle_dry_run_ok": false,
+      "dry_run_sec": 4.12,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 24,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [
+        "IBRION(2->-1)"
+      ],
+      "verify_errors": [
+        "VASPRUN_PARAM_DRIFT"
+      ],
+      "veteran_deltas": [
+        {
+          "code": "SILENT_VASP_DRIFT",
+          "detail": "VASP 6.6.1 静默改写 IBRION: 2 -> -1"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/caf/Debye/Si/11",
+      "combo": "Relax",
+      "n_atoms": 2,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "oracle_dry_run_ok": false,
+      "dry_run_sec": 3.75,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 13,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [
+        "NSW(1->61)"
+      ],
+      "verify_errors": [
+        "VASPRUN_PARAM_DRIFT"
+      ],
+      "veteran_deltas": [
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        },
+        {
+          "code": "SILENT_VASP_DRIFT",
+          "detail": "VASP 6.6.1 静默改写 NSW: 1 -> 61"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/caf/Ni/others/LiAlGa4O8/relax",
+      "combo": "DFT+U + Relax",
+      "n_atoms": 56,
+      "binary": "vasp_std",
+      "preflight_ok": false,
+      "preflight_errors": [
+        "ENCUT_BELOW_ENMAX"
+      ],
+      "oracle_dry_run_ok": true,
+      "dry_run_sec": 4.07,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 25,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [],
+      "verify_errors": [],
+      "veteran_deltas": [
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/cejiang/SbTaO4/460",
+      "combo": "vdW + Relax",
+      "n_atoms": 24,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "oracle_dry_run_ok": true,
+      "dry_run_sec": 4.2,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 20,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [],
+      "verify_errors": [],
+      "veteran_deltas": [
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/cejiang/SbTaO4/460/band",
+      "combo": "vdW + Static",
+      "n_atoms": 24,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "oracle_dry_run_ok": false,
+      "dry_run_sec": 4.22,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 20,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [
+        "IBRION(2->-1)"
+      ],
+      "verify_errors": [
+        "VASPRUN_PARAM_DRIFT"
+      ],
+      "veteran_deltas": [
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        },
+        {
+          "code": "SILENT_VASP_DRIFT",
+          "detail": "VASP 6.6.1 静默改写 IBRION: 2 -> -1"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/cejiang/SbTaO4/unitcell/pbe0",
+      "combo": "HSE + vdW + Static",
+      "n_atoms": 24,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "oracle_dry_run_ok": false,
+      "dry_run_sec": 4.14,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 25,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [
+        "IBRION(2->-1)"
+      ],
+      "verify_errors": [
+        "VASPRUN_PARAM_DRIFT"
+      ],
+      "veteran_deltas": [
+        {
+          "code": "MISSING_LASPH_NON_SPHERICAL",
+          "detail": "使用 +U/HSE/metaGGA/SOC 但未开 LASPH=.TRUE.（VASP 官方与 DefectSkills 均强推荐开启）"
+        },
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        },
+        {
+          "code": "SILENT_VASP_DRIFT",
+          "detail": "VASP 6.6.1 静默改写 IBRION: 2 -> -1"
+        }
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/chenk/KCuNiF",
+      "combo": "ISPIN=2 + DFT+U + Relax",
+      "n_atoms": 40,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "oracle_dry_run_ok": true,
+      "dry_run_sec": 5.03,
+      "dry_run_rc": 0,
+      "xml_checked_tags": 31,
+      "xml_ignored_tags": [],
+      "xml_drifted_tags": [],
+      "verify_errors": [],
+      "veteran_deltas": [
+        {
+          "code": "UNUSED_VASP64_EFERMI_MIDGAP",
+          "detail": "半导体/缺陷体系未使用 VASP 6.4+ 的 EFERMI=MIDGAP（带隙内费米能级可能漂移）"
+        }
+      ]
+    }
+  ]
+}

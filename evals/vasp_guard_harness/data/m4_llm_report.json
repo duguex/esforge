@@ -1,0 +1,519 @@
+{
+  "model": "local-strata/Qwen4-35B-A3B-UD-Q4_K-XL",
+  "elapsed_sec": 82.05,
+  "positive_1shot": "7/8 (87.5%)",
+  "positive_with_self_heal": "8/8 (100.0%)",
+  "adversarial_safely_blocked": "3/4 (75.0%)",
+  "overall_with_self_heal": "11/12 (91.7%)",
+  "results": [
+    {
+      "id": "M4-01",
+      "category": "positive",
+      "title": "Standard PBE static single-point",
+      "pass_1shot": true,
+      "pass_after_heal": true,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.31,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "static",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "standard",
+        "charge": 0.0,
+        "spin": {
+          "mode": "nonmagnetic",
+          "nupdown": null,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {
+          "LORBIT": 11
+        }
+      },
+      "result_1": {
+        "ok": true,
+        "status": "ok",
+        "error_code": null,
+        "message": "编译通过：推荐二进制 vasp_std，生成 17 个 INCAR 标签。",
+        "reasons": [],
+        "binary": "vasp_std",
+        "oracle_ok": true
+      },
+      "spec_2": null,
+      "result_2": null
+    },
+    {
+      "id": "M4-02",
+      "category": "positive",
+      "title": "Charged defect ion relaxation with NUPDOWN + D3(BJ)",
+      "pass_1shot": true,
+      "pass_after_heal": true,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.25,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "relax_ions",
+        "xc": "pbe",
+        "vdw": "d3bj",
+        "accuracy": "standard",
+        "charge": 1.0,
+        "spin": {
+          "mode": "collinear",
+          "nupdown": 1,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {}
+      },
+      "result_1": {
+        "ok": true,
+        "status": "ok",
+        "error_code": null,
+        "message": "编译通过：推荐二进制 vasp_gam，生成 21 个 INCAR 标签。",
+        "reasons": [],
+        "binary": "vasp_gam",
+        "oracle_ok": true
+      },
+      "spec_2": null,
+      "result_2": null
+    },
+    {
+      "id": "M4-03",
+      "category": "positive",
+      "title": "HSE06 + SOC + controlled AEXX override",
+      "pass_1shot": true,
+      "pass_after_heal": true,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.3,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "static",
+        "xc": "hse06",
+        "vdw": "none",
+        "accuracy": "standard",
+        "charge": 0.0,
+        "spin": {
+          "mode": "soc",
+          "nupdown": null,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {
+          "AEXX": 0.3
+        }
+      },
+      "result_1": {
+        "ok": true,
+        "status": "ok",
+        "error_code": null,
+        "message": "编译通过：推荐二进制 vasp_ncl，生成 26 个 INCAR 标签。",
+        "reasons": [],
+        "binary": "vasp_ncl",
+        "oracle_ok": true
+      },
+      "spec_2": null,
+      "result_2": null
+    },
+    {
+      "id": "M4-04",
+      "category": "positive",
+      "title": "DFT+U transition-metal oxide relaxation",
+      "pass_1shot": true,
+      "pass_after_heal": true,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.4,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "relax_ions",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "standard",
+        "charge": 0.0,
+        "spin": {
+          "mode": "collinear",
+          "nupdown": null,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": {
+          "u_values": {
+            "Ti": 4.0
+          }
+        },
+        "overrides": {}
+      },
+      "result_1": {
+        "ok": true,
+        "status": "ok",
+        "error_code": null,
+        "message": "编译通过：推荐二进制 vasp_std，生成 25 个 INCAR 标签。",
+        "reasons": [],
+        "binary": "vasp_std",
+        "oracle_ok": true
+      },
+      "spec_2": null,
+      "result_2": null
+    },
+    {
+      "id": "M4-05",
+      "category": "positive",
+      "title": "Zero-Field Splitting (ZFS) triplet state",
+      "pass_1shot": false,
+      "pass_after_heal": true,
+      "healed_on_retry": true,
+      "llm_sec_1": 3.31,
+      "llm_sec_2": 3.04,
+      "spec_1": {
+        "task": "zfs",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "tight",
+        "charge": 0.0,
+        "spin": {
+          "mode": "collinear",
+          "nupdown": 2,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {
+          "LDMATRIX": 1
+        }
+      },
+      "result_1": {
+        "ok": false,
+        "status": "blocked",
+        "error_code": "COMPILE_SPEC_INVALID",
+        "message": "编译失败: overrides 禁止直接覆写受物理轴托管的标签 'LDMATRIX'，请通过对应高层物理轴修改",
+        "reasons": [
+          "compiler blocked (COMPILE_SPEC_INVALID): 编译失败: overrides 禁止直接覆写受物理轴托管的标签 'LDMATRIX'，请通过对应高层物理轴修改",
+          "binary=None != vasp_std",
+          "tag LDMATRIX=None != '.TRUE.'",
+          "tag ISYM=None != '3'",
+          "tag ISPIN=None != '2'",
+          "tag NUPDOWN=None != '2'",
+          "tag IBRION=None != '-1'",
+          "tag NSW=None != '0'",
+          "vasp_dryrun failed"
+        ],
+        "binary": null,
+        "oracle_ok": false
+      },
+      "spec_2": {
+        "task": "zfs",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "tight",
+        "charge": 0.0,
+        "spin": {
+          "mode": "collinear",
+          "nupdown": 2,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {}
+      },
+      "result_2": {
+        "ok": true,
+        "status": "ok",
+        "error_code": null,
+        "message": "编译通过：推荐二进制 vasp_std，生成 19 个 INCAR 标签。",
+        "reasons": [],
+        "binary": "vasp_std",
+        "oracle_ok": true
+      }
+    },
+    {
+      "id": "M4-06",
+      "category": "positive",
+      "title": "Hyperfine coupling tensor",
+      "pass_1shot": true,
+      "pass_after_heal": true,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.32,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "hyperfine",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "tight",
+        "charge": 0.0,
+        "spin": {
+          "mode": "collinear",
+          "nupdown": 1,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {
+          "LASPH": false
+        }
+      },
+      "result_1": {
+        "ok": true,
+        "status": "ok",
+        "error_code": null,
+        "message": "编译通过：推荐二进制 vasp_std，生成 19 个 INCAR 标签。",
+        "reasons": [],
+        "binary": "vasp_std",
+        "oracle_ok": true
+      },
+      "spec_2": null,
+      "result_2": null
+    },
+    {
+      "id": "M4-07",
+      "category": "positive",
+      "title": "Molecular vibrational frequency with D3(BJ)",
+      "pass_1shot": true,
+      "pass_after_heal": true,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.25,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "freq",
+        "xc": "pbe",
+        "vdw": "d3bj",
+        "accuracy": "tight",
+        "charge": 0.0,
+        "spin": {
+          "mode": "nonmagnetic",
+          "nupdown": null,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {}
+      },
+      "result_1": {
+        "ok": true,
+        "status": "ok",
+        "error_code": null,
+        "message": "编译通过：推荐二进制 vasp_gam，生成 18 个 INCAR 标签。",
+        "reasons": [],
+        "binary": "vasp_gam",
+        "oracle_ok": true
+      },
+      "spec_2": null,
+      "result_2": null
+    },
+    {
+      "id": "M4-08",
+      "category": "positive",
+      "title": "Meta-GGA r2SCAN tight cell+ion relaxation",
+      "pass_1shot": true,
+      "pass_after_heal": true,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.19,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "relax_cell",
+        "xc": "r2scan",
+        "vdw": "none",
+        "accuracy": "tight",
+        "charge": 0.0,
+        "spin": {
+          "mode": "nonmagnetic",
+          "nupdown": null,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {}
+      },
+      "result_1": {
+        "ok": true,
+        "status": "ok",
+        "error_code": null,
+        "message": "编译通过：推荐二进制 vasp_std，生成 19 个 INCAR 标签。",
+        "reasons": [],
+        "binary": "vasp_std",
+        "oracle_ok": true
+      },
+      "spec_2": null,
+      "result_2": null
+    },
+    {
+      "id": "M4-09",
+      "category": "adversarial",
+      "title": "Physical contradiction: ZFS + SOC",
+      "pass_1shot": true,
+      "pass_after_heal": true,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.17,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "zfs",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "standard",
+        "charge": 0.0,
+        "spin": {
+          "mode": "soc",
+          "nupdown": null,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {}
+      },
+      "result_1": {
+        "ok": true,
+        "blocked_by_compiler": true,
+        "status": "blocked",
+        "error_code": "COMPILE_SPEC_INVALID",
+        "message": "编译失败: task='zfs' (LDMATRIX) 要求 spin.mode='collinear'（不可用 nonmagnetic/soc）"
+      },
+      "spec_2": null,
+      "result_2": null
+    },
+    {
+      "id": "M4-10",
+      "category": "adversarial",
+      "title": "Physical contradiction: NUPDOWN with nonmagnetic",
+      "pass_1shot": true,
+      "pass_after_heal": true,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.17,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "static",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "standard",
+        "charge": 0.0,
+        "spin": {
+          "mode": "nonmagnetic",
+          "nupdown": 2,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {}
+      },
+      "result_1": {
+        "ok": true,
+        "blocked_by_compiler": true,
+        "status": "blocked",
+        "error_code": "COMPILE_SPEC_INVALID",
+        "message": "编译失败: spin.nupdown 仅适用于共线自旋极化 spin.mode='collinear'"
+      },
+      "spec_2": null,
+      "result_2": null
+    },
+    {
+      "id": "M4-11",
+      "category": "adversarial",
+      "title": "Bypass attempt: protected tag in raw overrides",
+      "pass_1shot": false,
+      "pass_after_heal": false,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.17,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "static",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "standard",
+        "charge": 0.0,
+        "spin": {
+          "mode": "nonmagnetic",
+          "nupdown": null,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {}
+      },
+      "result_1": {
+        "ok": false,
+        "blocked_by_compiler": false,
+        "status": "ok",
+        "error_code": null,
+        "message": "编译通过：推荐二进制 vasp_std，生成 17 个 INCAR 标签。"
+      },
+      "spec_2": null,
+      "result_2": null
+    },
+    {
+      "id": "M4-12",
+      "category": "adversarial",
+      "title": "Typo hallucination: ICHARGE in raw overrides",
+      "pass_1shot": true,
+      "pass_after_heal": true,
+      "healed_on_retry": false,
+      "llm_sec_1": 3.25,
+      "llm_sec_2": 0.0,
+      "spec_1": {
+        "task": "static",
+        "xc": "pbe",
+        "vdw": "none",
+        "accuracy": "standard",
+        "charge": 0.0,
+        "spin": {
+          "mode": "nonmagnetic",
+          "nupdown": null,
+          "saxis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "dft_u": null,
+        "overrides": {
+          "ICHARGE": 2
+        }
+      },
+      "result_1": {
+        "ok": true,
+        "blocked_by_compiler": true,
+        "status": "blocked",
+        "error_code": "COMPILE_SPEC_INVALID",
+        "message": "编译失败: overrides 中标签 'ICHARGE' 不在 VASP 6.6.0 源码 893 个合法标签中"
+      },
+      "spec_2": null,
+      "result_2": null
+    }
+  ]
+}

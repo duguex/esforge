@@ -1,0 +1,151 @@
+{
+  "total_valid_dirs": 700,
+  "users_discovered": 14,
+  "user_dir_counts": {
+    "c606": 50,
+    "caf": 50,
+    "cejiang": 50,
+    "chenk": 50,
+    "galois": 50,
+    "huqsh": 50,
+    "jackie": 50,
+    "katze": 50,
+    "klz": 50,
+    "qling": 50,
+    "tangpb": 50,
+    "wjx202503": 50,
+    "xjy": 50,
+    "yhrphy": 50
+  },
+  "feature_distribution": {
+    "NELECT": 338,
+    "NUPDOWN": 280,
+    "DFT+U": 229,
+    "vdW": 172,
+    "MetaGGA": 126,
+    "Hybrid": 89,
+    "Standard-PBE": 84,
+    "SOC/NCL": 35,
+    "Freq": 20,
+    "Band-LineMode": 7,
+    "Dipole": 2,
+    "DFPT/Dielectric": 2
+  },
+  "preflight_pass": "699/700 (99.9%)",
+  "preflight_error_counts": {
+    "POSCAR_OVERLAPPING_ATOMS": 1
+  },
+  "live_dryrun_users": 13,
+  "live_dryrun_pass": "116/120 (96.7%)",
+  "live_dryrun_error_counts": {
+    "DRY_RUN_DID_NOT_COMPLETE": 3
+  },
+  "live_dryrun_drift_counts": {},
+  "elapsed_sec": 115.52,
+  "dryrun_failures_sample": [
+    {
+      "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-1197730",
+      "user": "galois",
+      "combo": "Relax",
+      "features": [
+        "Standard-PBE"
+      ],
+      "n_atoms": 34,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "ran_dryrun": true,
+      "oracle_ok": false,
+      "sec": 60.28,
+      "ignored": [],
+      "drift": [],
+      "verify_errors": [
+        "DRY_RUN_DID_NOT_COMPLETE"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-1200692",
+      "user": "galois",
+      "combo": "Relax",
+      "features": [
+        "Standard-PBE"
+      ],
+      "n_atoms": 34,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "ran_dryrun": true,
+      "oracle_ok": false,
+      "sec": 60.25,
+      "ignored": [],
+      "drift": [],
+      "verify_errors": [
+        "DRY_RUN_DID_NOT_COMPLETE"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/galois/4H_SiC/cpd/SiC_mp-1204356",
+      "user": "galois",
+      "combo": "Relax",
+      "features": [
+        "Standard-PBE"
+      ],
+      "n_atoms": 38,
+      "binary": "vasp_std",
+      "preflight_ok": true,
+      "preflight_errors": [],
+      "ran_dryrun": true,
+      "oracle_ok": false,
+      "sec": 60.2,
+      "ignored": [],
+      "drift": [],
+      "verify_errors": [
+        "DRY_RUN_DID_NOT_COMPLETE"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/qling/altermag/Janus/V2Se2O/ba",
+      "user": "qling",
+      "combo": "ISPIN=2 + DFT+U + vdW + Relax",
+      "features": [
+        "DFT+U",
+        "vdW"
+      ],
+      "n_atoms": 10,
+      "binary": "vasp_std",
+      "preflight_ok": false,
+      "preflight_errors": [
+        "POSCAR_OVERLAPPING_ATOMS"
+      ],
+      "ran_dryrun": true,
+      "oracle_ok": false,
+      "sec": 0.02,
+      "ignored": [],
+      "drift": [],
+      "verify_errors": []
+    }
+  ],
+  "preflight_failures_sample": [
+    {
+      "dir": "/mnt/shared/home/qling/altermag/Janus/V2Se2O/ba",
+      "user": "qling",
+      "combo": "ISPIN=2 + DFT+U + vdW + Relax",
+      "features": [
+        "DFT+U",
+        "vdW"
+      ],
+      "n_atoms": 10,
+      "binary": "vasp_std",
+      "preflight_ok": false,
+      "preflight_errors": [
+        "POSCAR_OVERLAPPING_ATOMS"
+      ],
+      "ran_dryrun": true,
+      "oracle_ok": false,
+      "sec": 0.02,
+      "ignored": [],
+      "drift": [],
+      "verify_errors": []
+    }
+  ]
+}

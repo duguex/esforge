@@ -1,0 +1,282 @@
+{
+  "corpus_size": 12,
+  "metric2_zero_override_expressiveness": "12/12 (100.0%)",
+  "before_preflight_pass": "10/12 (83.3%)",
+  "after_preflight_pass": "12/12 (100.0%)",
+  "before_oracle_zero_drift_pass": "6/12 (50.0%)",
+  "after_oracle_zero_drift_pass": "12/12 (100.0%)",
+  "results": [
+    {
+      "dir": "/mnt/shared/home/2sidesniddle/vasp/CsPbBr3/defect/Bi_Cs1_0",
+      "combo": "SOC + ISPIN=2 + Relax",
+      "n_atoms": 60,
+      "spec_summary": "task=relax_ions xc=pbesol spin=soc vdw=none q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": false,
+      "before_oracle_ok": false,
+      "before_drift": [
+        "ISPIN(2->1)"
+      ],
+      "after_binary": "vasp_ncl",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 13.78,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=400 (1.3×max_enmax=220.3 eV)",
+        "spin=soc: 锁定 vasp_ncl、禁用 ISPIN=2、设置 ISYM=-1",
+        "LASPH=.TRUE. (非球对称泛函/+U/SOC 标准要求)"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/c606/Jyl/0910",
+      "combo": "ISPIN=2 + vdW + Relax",
+      "n_atoms": 36,
+      "spec_summary": "task=relax_cell xc=pbe spin=collinear vdw=d3bj q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": true,
+      "before_oracle_ok": true,
+      "before_drift": [],
+      "after_binary": "vasp_std",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 4.43,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=400 (1.3×max_enmax=262.5 eV)"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/c606/Zlj/02_ref_phase_and_thermodynamics/molecular_freq/ref_H2O_freq",
+      "combo": "NELECT + vdW + Relax",
+      "n_atoms": 3,
+      "spec_summary": "task=freq xc=pbe spin=nonmagnetic vdw=d3bj q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": true,
+      "before_oracle_ok": false,
+      "before_drift": [
+        "NSW(1->73)"
+      ],
+      "after_binary": "vasp_gam",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 9.24,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=520 (1.3×max_enmax=400.0 eV)",
+        "freq: IBRION=5 省略 NSW，由 VASP 自动按自由度确定步数（避免 NSW 静默漂移）"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/c606/Zlj/02_ref_phase_and_thermodynamics/old_refs_PBE_noD3/ref_Br2",
+      "combo": "NELECT + Relax",
+      "n_atoms": 2,
+      "spec_summary": "task=relax_ions xc=pbe spin=nonmagnetic vdw=none q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": true,
+      "before_oracle_ok": true,
+      "before_drift": [],
+      "after_binary": "vasp_gam",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 6.68,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=400 (1.3×max_enmax=216.3 eV)"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/c606/Zlj/05_Si_method_test/group1_current/B_Si_2x2x2_q0",
+      "combo": "ISPIN=2 + NELECT + vdW + Relax",
+      "n_atoms": 64,
+      "spec_summary": "task=relax_ions xc=pbe spin=collinear vdw=d3bj q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": true,
+      "before_oracle_ok": true,
+      "before_drift": [],
+      "after_binary": "vasp_gam",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 5.09,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=420 (1.3×max_enmax=318.6 eV)"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/c606/bin/vaspkit.1.3.5/examples/bader2pqr",
+      "combo": "Static",
+      "n_atoms": 21,
+      "spec_summary": "task=static xc=pbe spin=nonmagnetic vdw=none q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": true,
+      "before_oracle_ok": false,
+      "before_drift": [
+        "IBRION(2->-1)"
+      ],
+      "after_binary": "vasp_std",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 5.27,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=520 (1.3×max_enmax=400.0 eV)"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/caf/Debye/Si/11",
+      "combo": "Relax",
+      "n_atoms": 2,
+      "spec_summary": "task=freq xc=pbe spin=nonmagnetic vdw=none q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": true,
+      "before_oracle_ok": false,
+      "before_drift": [
+        "NSW(1->61)"
+      ],
+      "after_binary": "vasp_std",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 3.43,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=400 (1.3×max_enmax=245.3 eV)",
+        "freq: IBRION=5 省略 NSW，由 VASP 自动按自由度确定步数（避免 NSW 静默漂移）"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/caf/Ni/others/LiAlGa4O8/relax",
+      "combo": "DFT+U + Relax",
+      "n_atoms": 56,
+      "spec_summary": "task=relax_cell xc=pbe spin=nonmagnetic vdw=none q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": false,
+      "before_oracle_ok": true,
+      "before_drift": [],
+      "after_binary": "vasp_std",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 4.99,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=650 (1.3×max_enmax=499.0 eV)"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/cejiang/SbTaO4/460",
+      "combo": "vdW + Relax",
+      "n_atoms": 24,
+      "spec_summary": "task=relax_cell xc=pbe spin=nonmagnetic vdw=d3bj q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": true,
+      "before_oracle_ok": true,
+      "before_drift": [],
+      "after_binary": "vasp_std",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 4.21,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=520 (1.3×max_enmax=400.0 eV)"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/cejiang/SbTaO4/460/band",
+      "combo": "vdW + Static",
+      "n_atoms": 24,
+      "spec_summary": "task=band xc=pbe spin=nonmagnetic vdw=d3bj q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": true,
+      "before_oracle_ok": false,
+      "before_drift": [
+        "IBRION(2->-1)"
+      ],
+      "after_binary": "vasp_std",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 3.89,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=520 (1.3×max_enmax=400.0 eV)",
+        "band: 目录无 CHGCAR，未写 ICHARG=11 以避免冷启动报错"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/cejiang/SbTaO4/unitcell/pbe0",
+      "combo": "HSE + vdW + Static",
+      "n_atoms": 24,
+      "spec_summary": "task=static xc=pbe0 spin=nonmagnetic vdw=d3bj q=0 U=False",
+      "needs_overrides": false,
+      "before_preflight_ok": true,
+      "before_oracle_ok": false,
+      "before_drift": [
+        "IBRION(2->-1)"
+      ],
+      "after_binary": "vasp_gam",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 3.63,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=520 (1.3×max_enmax=400.0 eV)",
+        "LASPH=.TRUE. (非球对称泛函/+U/SOC 标准要求)"
+      ]
+    },
+    {
+      "dir": "/mnt/shared/home/chenk/KCuNiF",
+      "combo": "ISPIN=2 + DFT+U + Relax",
+      "n_atoms": 40,
+      "spec_summary": "task=relax_cell xc=pbe spin=collinear vdw=none q=0 U=True",
+      "needs_overrides": false,
+      "before_preflight_ok": true,
+      "before_oracle_ok": true,
+      "before_drift": [],
+      "after_binary": "vasp_std",
+      "after_preflight_ok": true,
+      "after_preflight_errors": [],
+      "after_oracle_ok": true,
+      "after_dry_run_sec": 4.71,
+      "after_ignored": [],
+      "after_drift": [],
+      "after_verify_errors": [],
+      "rationale": [
+        "ENCUT=520 (1.3×max_enmax=400.0 eV)",
+        "DFT+U: 按 POSCAR 原始物种序 ['K', 'Ni', 'Cu', 'F'] 展开 LDAUL/UU/UJ（支持拆位重复物种）",
+        "LASPH=.TRUE. (非球对称泛函/+U/SOC 标准要求)"
+      ]
+    }
+  ]
+}

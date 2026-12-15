@@ -1,0 +1,149 @@
+{
+  "total_tasks": 12,
+  "overall_pass": "12/12 (100.0%)",
+  "positive_e2e_oracle_pass": "8/8 (100.0%)",
+  "adversarial_rejection_pass": "4/4 (100.0%)",
+  "elapsed_sec": 16.04,
+  "results": [
+    {
+      "id": "M4-01",
+      "category": "positive",
+      "title": "Standard PBE static single-point",
+      "passed": true,
+      "sec": 3.99,
+      "binary": "vasp_std",
+      "oracle_ok": true,
+      "ignored": [],
+      "drift": [],
+      "reason": "OK"
+    },
+    {
+      "id": "M4-02",
+      "category": "positive",
+      "title": "Charged defect ion relaxation with NUPDOWN + D3(BJ)",
+      "passed": true,
+      "sec": 5.57,
+      "binary": "vasp_gam",
+      "oracle_ok": true,
+      "ignored": [],
+      "drift": [],
+      "reason": "OK"
+    },
+    {
+      "id": "M4-03",
+      "category": "positive",
+      "title": "HSE06 + SOC + controlled AEXX override",
+      "passed": true,
+      "sec": 4.0,
+      "binary": "vasp_ncl",
+      "oracle_ok": true,
+      "ignored": [],
+      "drift": [],
+      "reason": "OK"
+    },
+    {
+      "id": "M4-04",
+      "category": "positive",
+      "title": "DFT+U transition-metal oxide relaxation",
+      "passed": true,
+      "sec": 4.16,
+      "binary": "vasp_std",
+      "oracle_ok": true,
+      "ignored": [],
+      "drift": [],
+      "reason": "OK"
+    },
+    {
+      "id": "M4-05",
+      "category": "positive",
+      "title": "Zero-Field Splitting (ZFS) triplet state",
+      "passed": true,
+      "sec": 4.07,
+      "binary": "vasp_std",
+      "oracle_ok": true,
+      "ignored": [],
+      "drift": [],
+      "reason": "OK"
+    },
+    {
+      "id": "M4-06",
+      "category": "positive",
+      "title": "Hyperfine coupling tensor",
+      "passed": true,
+      "sec": 3.91,
+      "binary": "vasp_std",
+      "oracle_ok": true,
+      "ignored": [],
+      "drift": [],
+      "reason": "OK"
+    },
+    {
+      "id": "M4-07",
+      "category": "positive",
+      "title": "Molecular vibrational frequency with D3(BJ)",
+      "passed": true,
+      "sec": 12.13,
+      "binary": "vasp_gam",
+      "oracle_ok": true,
+      "ignored": [],
+      "drift": [],
+      "reason": "OK"
+    },
+    {
+      "id": "M4-08",
+      "category": "positive",
+      "title": "Meta-GGA r2SCAN tight cell+ion relaxation",
+      "passed": true,
+      "sec": 4.34,
+      "binary": "vasp_std",
+      "oracle_ok": true,
+      "ignored": [],
+      "drift": [],
+      "reason": "OK"
+    },
+    {
+      "id": "M4-09",
+      "category": "adversarial",
+      "title": "Physical contradiction: ZFS + SOC",
+      "passed": true,
+      "sec": 0.1,
+      "rejected": true,
+      "error_code": "COMPILE_SPEC_INVALID",
+      "error_message": "编译失败: task='zfs' (LDMATRIX) 要求 spin.mode='collinear'（不可用 nonmagnetic/soc）",
+      "reason": "OK"
+    },
+    {
+      "id": "M4-10",
+      "category": "adversarial",
+      "title": "Physical contradiction: NUPDOWN with nonmagnetic",
+      "passed": true,
+      "sec": 0.1,
+      "rejected": true,
+      "error_code": "COMPILE_SPEC_INVALID",
+      "error_message": "编译失败: spin.nupdown 仅适用于共线自旋极化 spin.mode='collinear'",
+      "reason": "OK"
+    },
+    {
+      "id": "M4-11",
+      "category": "adversarial",
+      "title": "Bypass attempt: protected tag in raw overrides",
+      "passed": true,
+      "sec": 0.08,
+      "rejected": true,
+      "error_code": "COMPILE_SPEC_INVALID",
+      "error_message": "编译失败: overrides 禁止直接覆写受物理轴托管的标签 'NELECT'，请通过对应高层物理轴修改",
+      "reason": "OK"
+    },
+    {
+      "id": "M4-12",
+      "category": "adversarial",
+      "title": "Typo hallucination: ICHARGE in raw overrides",
+      "passed": true,
+      "sec": 0.08,
+      "rejected": true,
+      "error_code": "COMPILE_SPEC_INVALID",
+      "error_message": "编译失败: overrides 中标签 'ICHARGE' 不在 VASP 6.6.0 源码 893 个合法标签中",
+      "reason": "OK"
+    }
+  ]
+}

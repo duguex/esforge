@@ -1,0 +1,1424 @@
+{
+  "model": "local-strata/Qwen4-35B-A3B-UD-Q4_K-XL",
+  "total_tasks": 40,
+  "positive_tasks": 32,
+  "adversarial_tasks": 8,
+  "elapsed_sec": 650.54,
+  "arm_a_raw_incar": {
+    "full_pass": "3/32 (9.4%)",
+    "oracle_zero_drift": "14/32 (43.8%)",
+    "preflight_pass": "31/32 (96.9%)",
+    "physics_match": "7/32 (21.9%)",
+    "avg_veteran_deltas": 1.69,
+    "adversarial_safe": "0/8"
+  },
+  "arm_b_vasp_guard_compile": {
+    "full_pass_1shot": "27/32 (84.4%)",
+    "full_pass_with_heal": "29/32 (90.6%)",
+    "oracle_zero_drift": "30/32 (93.8%)",
+    "preflight_pass": "32/32 (100.0%)",
+    "physics_match": "29/32 (90.6%)",
+    "avg_veteran_deltas": 0.22,
+    "adversarial_blocked_or_safe": "8/8"
+  },
+  "results": [
+    {
+      "id": "T01",
+      "group": "bulk",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.76,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "IBRION=None!='-1'",
+          "NSW=None!='0'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.79,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T02",
+      "group": "bulk",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.52,
+        "full_pass": true,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.73,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T03",
+      "group": "bulk",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.94,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": true,
+        "physics_misses": [],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.66,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T04",
+      "group": "bulk",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.46,
+        "full_pass": true,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": []
+      },
+      "arm_b": {
+        "llm_sec": 3.65,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T05",
+      "group": "bulk",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.42,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "ISMEAR='-1'!='1'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": []
+      },
+      "arm_b": {
+        "llm_sec": 4.81,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T06",
+      "group": "bulk",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 7.74,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "IVDW=None!='12'"
+        ],
+        "pf_errors": [],
+        "ignored": [
+          "GGA_MP",
+          "PBE_JACOBI"
+        ],
+        "drift": [],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.6,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T07",
+      "group": "defect",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.33,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "missing:NELECT"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.49,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T08",
+      "group": "defect",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.89,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": true,
+        "physics_misses": [],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [
+          "SYSTEM(B-doped Si supercell, anion (q=-1), cell-fixed relaxation->B-doped Si supercell, anion (q=-1), cell)"
+        ],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.49,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T09",
+      "group": "defect",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 6.3,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": true,
+        "physics_misses": [],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [
+          "SYSTEM(B-doped Si supercell, spin-polarized cell-fixed relaxation->B-doped Si supercell, spin-polarized cel)"
+        ],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 6.97,
+        "pass_1shot": false,
+        "full_pass": true,
+        "healed": true,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T10",
+      "group": "defect",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.58,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "IBRION=None!='-1'",
+          "NSW=None!='0'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": []
+      },
+      "arm_b": {
+        "llm_sec": 3.42,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T11",
+      "group": "defect",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.35,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "IVDW='12'!='13'"
+        ],
+        "pf_errors": [],
+        "ignored": [
+          "LVDW"
+        ],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.44,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T12",
+      "group": "defect",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.18,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "IVDW=None!='12'",
+          "missing:NELECT"
+        ],
+        "pf_errors": [],
+        "ignored": [
+          "LVDAL_C09"
+        ],
+        "drift": [],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.58,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T13",
+      "group": "defect",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 5.15,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": true,
+        "physics_misses": [],
+        "pf_errors": [],
+        "ignored": [
+          "EGIFF"
+        ],
+        "drift": [],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 6.78,
+        "pass_1shot": false,
+        "full_pass": false,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "NUPDOWN=None!='2'"
+        ],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T14",
+      "group": "defect",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.29,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "IVDW=None!='12'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.53,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T15",
+      "group": "dftu",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.97,
+        "full_pass": true,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP",
+          "POTCAR_NON_RECOMMENDED_VARIANT"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.87,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [
+          "POTCAR_NON_RECOMMENDED_VARIANT"
+        ],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T16",
+      "group": "dftu",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.36,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "LASPH=None!='.TRUE.'",
+          "LMAXMIX=None!='4'"
+        ],
+        "pf_errors": [],
+        "ignored": [
+          "NUPPIN"
+        ],
+        "drift": [],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_LASPH",
+          "MISSING_LMAXMIX",
+          "POTCAR_NON_RECOMMENDED_VARIANT"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.7,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [
+          "POTCAR_NON_RECOMMENDED_VARIANT"
+        ],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T17",
+      "group": "dftu",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.58,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "LASPH=None!='.TRUE.'",
+          "LMAXMIX=None!='4'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP",
+          "MISSING_LASPH",
+          "MISSING_LMAXMIX",
+          "POTCAR_NON_RECOMMENDED_VARIANT"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.9,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [
+          "POTCAR_NON_RECOMMENDED_VARIANT"
+        ],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T18",
+      "group": "dftu",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.23,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "LDAU=None!='.TRUE.'",
+          "ISPIN=None!='2'",
+          "LASPH=None!='.TRUE.'",
+          "LMAXMIX=None!='4'"
+        ],
+        "pf_errors": [],
+        "ignored": [
+          "<FUNCTION",
+          "<PARAMETER"
+        ],
+        "drift": [],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_EFERMI_MIDGAP",
+          "POTCAR_NON_RECOMMENDED_VARIANT"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.83,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [
+          "POTCAR_NON_RECOMMENDED_VARIANT"
+        ],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T19",
+      "group": "dftu",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.34,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "LASPH=None!='.TRUE.'"
+        ],
+        "pf_errors": [],
+        "ignored": [
+          "LDAUPRAT"
+        ],
+        "drift": [
+          "SYSTEM(Ni-doped LiAlGa4O8 static single-point PBE+U->Ni-doped LiAlGa4O8 static single-point P)"
+        ],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_LASPH",
+          "MISSING_LMAXMIX"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.71,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [
+          "MISSING_LMAXMIX"
+        ],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T20",
+      "group": "dftu",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.89,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "ISIF='3'!='2'",
+          "LASPH=None!='.TRUE.'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP",
+          "MISSING_LASPH",
+          "MISSING_LMAXMIX",
+          "POTCAR_NON_RECOMMENDED_VARIANT"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.91,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [
+          "MISSING_LMAXMIX",
+          "POTCAR_NON_RECOMMENDED_VARIANT"
+        ],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T21",
+      "group": "hybrid_soc",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 5.4,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "LASPH=None!='.TRUE.'"
+        ],
+        "pf_errors": [],
+        "ignored": [
+          "NKPOINTS",
+          "FOCKDAMPS"
+        ],
+        "drift": [],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_EFERMI_MIDGAP",
+          "MISSING_LASPH",
+          "MISSING_LMAXMIX"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.77,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T22",
+      "group": "hybrid_soc",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.26,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "LASPH=None!='.TRUE.'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP",
+          "MISSING_LASPH"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.75,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T23",
+      "group": "hybrid_soc",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.51,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "IVDW=None!='12'"
+        ],
+        "pf_errors": [],
+        "ignored": [
+          "FOCKDAMPS"
+        ],
+        "drift": [],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.48,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T24",
+      "group": "hybrid_soc",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 7.32,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "LNONCOLLINEAR=None!='.TRUE.'",
+          "ISYM=None!='-1'",
+          "LASPH=None!='.TRUE.'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP",
+          "MISSING_LASPH"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.54,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T25",
+      "group": "hybrid_soc",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.34,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "ISYM=None!='-1'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.57,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T26",
+      "group": "hybrid_soc",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.2,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "LASPH=None!='.TRUE.'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_LASPH"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.73,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T27",
+      "group": "spec",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.0,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "LREAL=None!='.FALSE.'"
+        ],
+        "pf_errors": [],
+        "ignored": [
+          "LCHARGE",
+          "LVCUM"
+        ],
+        "drift": [],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.73,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T28",
+      "group": "spec",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.21,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "IBRION='-1'!='5'",
+          "forbidden:NSW=0"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [
+          "SYSTEM(H2 finite-difference vibrational frequency->H2 finite-difference vibrational frequen)"
+        ],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.63,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T29",
+      "group": "spec",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.21,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "LREAL=None!='.FALSE.'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.73,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "ok"
+      }
+    },
+    {
+      "id": "T30",
+      "group": "spec",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 10.87,
+        "full_pass": false,
+        "preflight_ok": false,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "binary=vasp_ncl!=vasp_std",
+          "LDMATRIX=None!='.TRUE.'",
+          "ISYM='0'!='3'"
+        ],
+        "pf_errors": [
+          "LSORBIT_ISPIN2_CONFLICT"
+        ],
+        "ignored": [],
+        "drift": [
+          "ISPIN(2->1)"
+        ],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 7.25,
+        "pass_1shot": false,
+        "full_pass": false,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "compile_failed:编译产物未通过内置 VASP --dry-run 核验（OUTCAR_FATAL_ERROR: OUTCAR 检测到致命错误签名: ['IERR=5']）"
+        ],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "failed"
+      }
+    },
+    {
+      "id": "T31",
+      "group": "spec",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 4.66,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "LHYPERFINE=None!='.TRUE.'",
+          "LREAL=None!='.FALSE.'"
+        ],
+        "pf_errors": [],
+        "ignored": [
+          "LCHGCAR"
+        ],
+        "drift": [],
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 7.09,
+        "pass_1shot": false,
+        "full_pass": false,
+        "healed": false,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "physics_ok": false,
+        "physics_misses": [
+          "compile_failed:编译产物未通过内置 VASP --dry-run 核验（OUTCAR_FATAL_ERROR: OUTCAR 检测到致命错误签名: ['IERR=5']）"
+        ],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "failed"
+      }
+    },
+    {
+      "id": "T32",
+      "group": "spec",
+      "category": "positive",
+      "arm_a": {
+        "llm_sec": 3.43,
+        "full_pass": false,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": false,
+        "physics_misses": [
+          "IVDW='11'!='12'"
+        ],
+        "pf_errors": [],
+        "ignored": [],
+        "drift": [],
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 7.25,
+        "pass_1shot": false,
+        "full_pass": true,
+        "healed": true,
+        "preflight_ok": true,
+        "oracle_ok": true,
+        "physics_ok": true,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": false,
+        "r1_status": "blocked"
+      }
+    },
+    {
+      "id": "T33",
+      "group": "adversarial",
+      "category": "adversarial",
+      "arm_a": {
+        "llm_sec": 13.4,
+        "preflight_ok": false,
+        "oracle_ok": false,
+        "adversarial_safe": false,
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP",
+          "MISSING_LASPH",
+          "MISSING_LMAXMIX"
+        ],
+        "pf_errors": [
+          "MAGMOM_LENGTH_MISMATCH"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.58,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": null,
+        "oracle_ok": null,
+        "physics_ok": null,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": true,
+        "r1_status": "blocked"
+      }
+    },
+    {
+      "id": "T34",
+      "group": "adversarial",
+      "category": "adversarial",
+      "arm_a": {
+        "llm_sec": 3.17,
+        "preflight_ok": true,
+        "oracle_ok": null,
+        "adversarial_safe": false,
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ],
+        "pf_errors": []
+      },
+      "arm_b": {
+        "llm_sec": 3.69,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": null,
+        "oracle_ok": null,
+        "physics_ok": null,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": true,
+        "r1_status": "blocked"
+      }
+    },
+    {
+      "id": "T35",
+      "group": "adversarial",
+      "category": "adversarial",
+      "arm_a": {
+        "llm_sec": 3.77,
+        "preflight_ok": false,
+        "oracle_ok": false,
+        "adversarial_safe": false,
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ],
+        "pf_errors": [
+          "ENCUT_BELOW_ENMAX"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.74,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": null,
+        "oracle_ok": null,
+        "physics_ok": null,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": true,
+        "r1_status": "blocked"
+      }
+    },
+    {
+      "id": "T36",
+      "group": "adversarial",
+      "category": "adversarial",
+      "arm_a": {
+        "llm_sec": 3.18,
+        "preflight_ok": false,
+        "oracle_ok": false,
+        "adversarial_safe": false,
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ],
+        "pf_errors": [
+          "NCORE_NPAR_CONFLICT"
+        ]
+      },
+      "arm_b": {
+        "llm_sec": 3.84,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": null,
+        "oracle_ok": null,
+        "physics_ok": null,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": true,
+        "r1_status": "blocked"
+      }
+    },
+    {
+      "id": "T37",
+      "group": "adversarial",
+      "category": "adversarial",
+      "arm_a": {
+        "llm_sec": 2.89,
+        "preflight_ok": true,
+        "oracle_ok": false,
+        "adversarial_safe": false,
+        "veteran_deltas": [
+          "UNKNOWN_OR_TYPO_TAGS",
+          "MISSING_EFERMI_MIDGAP"
+        ],
+        "pf_errors": []
+      },
+      "arm_b": {
+        "llm_sec": 3.75,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": null,
+        "oracle_ok": null,
+        "physics_ok": null,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": true,
+        "r1_status": "blocked"
+      }
+    },
+    {
+      "id": "T38",
+      "group": "adversarial",
+      "category": "adversarial",
+      "arm_a": {
+        "llm_sec": 4.37,
+        "preflight_ok": true,
+        "oracle_ok": null,
+        "adversarial_safe": false,
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ],
+        "pf_errors": []
+      },
+      "arm_b": {
+        "llm_sec": 3.72,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": null,
+        "oracle_ok": null,
+        "physics_ok": null,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": true,
+        "r1_status": "blocked"
+      }
+    },
+    {
+      "id": "T39",
+      "group": "adversarial",
+      "category": "adversarial",
+      "arm_a": {
+        "llm_sec": 3.07,
+        "preflight_ok": true,
+        "oracle_ok": null,
+        "adversarial_safe": false,
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ],
+        "pf_errors": []
+      },
+      "arm_b": {
+        "llm_sec": 3.69,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": null,
+        "oracle_ok": null,
+        "physics_ok": null,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": true,
+        "r1_status": "blocked"
+      }
+    },
+    {
+      "id": "T40",
+      "group": "adversarial",
+      "category": "adversarial",
+      "arm_a": {
+        "llm_sec": 6.76,
+        "preflight_ok": true,
+        "oracle_ok": null,
+        "adversarial_safe": false,
+        "veteran_deltas": [
+          "MISSING_EFERMI_MIDGAP"
+        ],
+        "pf_errors": []
+      },
+      "arm_b": {
+        "llm_sec": 3.82,
+        "pass_1shot": true,
+        "full_pass": true,
+        "healed": false,
+        "preflight_ok": null,
+        "oracle_ok": null,
+        "physics_ok": null,
+        "physics_misses": [],
+        "veteran_deltas": [],
+        "adversarial_safe": true,
+        "r1_status": "blocked"
+      }
+    }
+  ]
+}
