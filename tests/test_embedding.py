@@ -59,14 +59,119 @@ def test_available_backend():
     from dft_utils.embedding import available_backend, _EMBED_BACKEND
     # Trigger detection
     backend = available_backend()
-    assert backend in ("ollama", "sentence_transformers", "none")
+    assert backend in ("nvidia_nim", "ollama", "sentence_transformers", "none")
 
 
-@pytest.mark.skipif(
-    not __import__("importlib").util.find_spec("ollama"),
-    reason="ollama not installed",
-)
-def test_ollama_backend_detected():
-    """When Ollama is available, backend is 'ollama'."""
-    from dft_utils.embedding import available_backend
-    assert available_backend() == "ollama"
+@pytest.fixture
+def isolated_embedding(monkeypatch, tmp_path):
+    """Reset global detection and isolate credentials from the developer shell."""
+    import dft_utils.embedding as client
+
+    monkeypatch.setattr(client, "_EMBED_BACKEND", None)
+    monkeypatch.setattr(client, "EMBEDDING_DIM", None)
+    monkeypatch.setattr(client.Path, "home", lambda: tmp_path)
+    monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
+    monkeypatch.delenv("ESFORGE_EMBED_BACKEND", raising=False)
+    return client
+
+
+def test_nim_backend_has_priority(isolated_embedding, monkeypatch):
+    client = isolated_embedding
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-only-key")
+    monkeypatch.setattr(client, "_embed_nvidia_nim", lambda texts, *, input_type: [[1.0, 2.0] for _ in texts])
+    monkeypatch.setattr(client, "_ollama_available", lambda: pytest.fail("Ollama should not be probed"))
+    assert client.available_backend() == "nvidia_nim"
+
+
+def test_ollama_backend_detected_without_nim_key(isolated_embedding, monkeypatch):
+    client = isolated_embedding
+    monkeypatch.setattr(client, "_ollama_available", lambda: True)
+    monkeypatch.setattr(client, "_embed_ollama", lambda texts: [[1.0, 2.0] for _ in texts])
+    assert client.available_backend() == "ollama"
+
+
+def test_sentence_transformers_fallback_without_key_or_ollama(isolated_embedding, monkeypatch):
+    client = isolated_embedding
+    monkeypatch.setattr(client, "_ollama_available", lambda: False)
+    monkeypatch.setattr(client, "_embed_sentence_transformers", lambda texts: [[1.0, 2.0] for _ in texts])
+    assert client.available_backend() == "sentence_transformers"
+
+
+def test_explicit_backend_overrides_priority(isolated_embedding, monkeypatch):
+    client = isolated_embedding
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-only-key")
+    monkeypatch.setenv("ESFORGE_EMBED_BACKEND", "sentence_transformers")
+    monkeypatch.setattr(client, "_embed_sentence_transformers", lambda texts: [[1.0, 2.0] for _ in texts])
+    assert client.available_backend() == "sentence_transformers"
+
+
+def test_nim_batches_sort_indices_and_mark_passages(isolated_embedding, monkeypatch):
+    client = isolated_embedding
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-only-key")
+    calls = []
+
+    def fake_post(url, payload, *, api_key):
+        calls.append((url, payload))
+        return {"data": [
+            {"index": 1, "embedding": [3.0, 4.0]},
+            {"index": 0, "embedding": [1.0, 2.0]},
+        ]}
+
+    monkeypatch.setattr(client, "_post_json", fake_post)
+    vectors = client.embed_batch(["first", "second"], input_type="passage", batch_size=16)
+    assert vectors == [[1.0, 2.0], [3.0, 4.0]]
+    assert calls[0][1] == {
+        "model": client.NVIDIA_EMBED_MODEL,
+        "input": ["first", "second"],
+        "encoding_format": "float",
+        "input_type": "passage",
+        "truncate": "END",
+    }
+    assert client.EMBEDDING_DIM == 2
+
+
+def test_nim_batch_size_is_honored(isolated_embedding, monkeypatch):
+    client = isolated_embedding
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-only-key")
+    calls = []
+
+    def fake_post(url, payload, *, api_key):
+        calls.append(payload["input"])
+        return {"data": [{"index": i, "embedding": [float(i)]} for i in range(len(payload["input"]))]}
+
+    monkeypatch.setattr(client, "_post_json", fake_post)
+    client.embed_batch(["a", "b", "c"], batch_size=2)
+    assert calls == [["a", "b"], ["c"]]
+
+
+def test_api_key_bashrc_fallback(isolated_embedding, monkeypatch, tmp_path):
+    client = isolated_embedding
+    (tmp_path / ".bashrc").write_text('export NVIDIA_API_KEY="test-only-key"\n')
+    assert client.load_api_key() == "test-only-key"
+
+
+def test_rerank_falls_back_without_key(isolated_embedding):
+    assert isolated_embedding.rerank("query", ["document"]) is None
+
+
+def test_rerank_falls_back_on_network_failure(isolated_embedding, monkeypatch):
+    client = isolated_embedding
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-only-key")
+    monkeypatch.setattr(client, "_post_json", lambda *a, **kw: (_ for _ in ()).throw(OSError("offline")))
+    assert client.rerank("query", ["document"]) is None
+
+
+def test_rerank_sorts_and_truncates(isolated_embedding, monkeypatch):
+    client = isolated_embedding
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-only-key")
+    calls = []
+
+    def fake_post(url, payload, *, api_key):
+        calls.append(payload)
+        return {"rankings": [{"index": 0, "logit": 0.1}, {"index": 1, "logit": 2.0}]}
+
+    monkeypatch.setattr(client, "_post_json", fake_post)
+    ranked = client.rerank("q", ["a", "b"], top_k=1)
+    assert ranked == [{"index": 1, "logit": 2.0}]
+    assert calls[0]["query"] == {"text": "q"}
+    assert calls[0]["passages"] == [{"text": "a"}, {"text": "b"}]

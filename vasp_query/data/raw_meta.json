@@ -5,9 +5,14 @@
     "last_fetch": "2026-12-15T16:33:33.155983+00:00",
     "wiki_page_count": 1307,
     "fts5_doc_count": 1968,
-    "fts5_built_at": "2026-12-15T16:36:31.470855+00:00",
-    "embedding_status": "skipped_stale",
-    "embedding_detail": "Embeddings not refreshed; previous vector files retained.",
-    "retained_embedding_docs": 1645
+    "fts5_built_at": "2026-12-15T21:19:48.258582+00:00",
+    "embedding_status": "ready",
+    "embedding_detail": "1968 docs x 4096 dimensions (backend: nvidia_nim)",
+    "retained_embedding_docs": 1968,
+    "embedding_backend": "nvidia_nim",
+    "embedding_model": "nvidia/nemotron-3.5-embed-8b",
+    "embedding_dim": 4096,
+    "doc_count": 1968,
+    "embedding_built_at": "2026-12-15T21:22:50.265052+00:00"
   }
 }

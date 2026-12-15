@@ -556,22 +556,38 @@ def build_search_indexes(skip_embeddings: bool = False) -> None:
         logger.warning("Embeddings skipped; retained %d previous vector docs.", retained)
         return
     try:
-        from dft_utils.embedding import embed_numpy, EMBEDDING_DIM
-        # Keep embedding text well under the Ollama context window: 8k chars
+        from dft_utils.embedding import (
+            EMBEDDING_DIM,
+            NVIDIA_EMBED_MODEL,
+            OLLAMA_MODEL,
+            available_backend,
+            embed_numpy,
+        )
+        # Keep embedding text well under the model context window: 8k chars
         # sent a few docs over and the whole batch failed. 4k chars ≈ ≤1k
-        # tokens fits comfortably even for token-dense pages.
+        # tokens fits comfortably even for token-dense pages. NIM receives
+        # passage semantics for indexed documents and query semantics at search.
         texts = [d["text"][:4000] for d in docs]
-        embeddings = embed_numpy(texts)
+        embeddings = embed_numpy(texts, input_type="passage")
         np.save(str(DATA_DIR / "doc_vectors.npy"), embeddings)
         meta = [{"id": d["id"], "title": d["title"], "type": d["type"]} for d in docs]
         with open(DATA_DIR / "doc_meta.json", "w") as f:
             json.dump(meta, f, ensure_ascii=False)
         dim = EMBEDDING_DIM or embeddings.shape[1]
+        backend = available_backend()
         logger.info("Generated embeddings: %d docs x %d dim (backend: %s)",
-                    len(embeddings), dim, "ollama")
+                    len(embeddings), dim, backend)
         _write_index_meta(
             embedding_status="ready",
-            embedding_detail=f"{len(embeddings)} docs x {dim} dimensions (backend: ollama)",
+            embedding_detail=f"{len(embeddings)} docs x {dim} dimensions (backend: {backend})",
+            embedding_backend=backend,
+            embedding_model={
+                "nvidia_nim": NVIDIA_EMBED_MODEL,
+                "ollama": OLLAMA_MODEL,
+                "sentence_transformers": "BAAI/bge-small-en-v1.5",
+            }[backend],
+            embedding_dim=dim,
+            doc_count=len(docs),
             retained_embedding_docs=len(embeddings),
             embedding_built_at=datetime.now(timezone.utc).isoformat(),
         )

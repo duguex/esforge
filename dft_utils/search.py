@@ -9,6 +9,7 @@ and emits a canonical :class:`SearchHit` shape.
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field
 from typing import Any, Callable, Protocol, Sequence, runtime_checkable
@@ -174,6 +175,7 @@ def hybrid_search(
     top_k: int = 10,
     weights: dict[str, float] | None = None,
     key_fn: Callable[[SearchHit], Any] = _hit_id,
+    rerank_results: bool = False,
 ) -> list[SearchHit]:
     """Fuse several ranked backends via RRF and normalize to :class:`SearchHit`.
 
@@ -183,6 +185,8 @@ def hybrid_search(
         top_k:     Number of fused hits to return.
         weights:   Per-backend-name RRF weight. Defaults to 1.0 each.
         key_fn:    Merge key for a hit (defaults to ``hit.id``).
+        rerank_results: Optionally apply NVIDIA NIM reranking to fused titles.
+                        Missing credentials or network failures preserve RRF order.
 
     Each backend is polled for ``top_k * 3`` candidates, then fused through
     :func:`rrf_merge` so the highest-ranked overlapping hits rise.
@@ -204,6 +208,36 @@ def hybrid_search(
         return []
 
     fused = rrf_merge(signals, key_fn=lambda d: d.get("id", d), top_k=top_k)
+
+    if rerank_results and len(fused) > 1:
+        from dft_utils.embedding import rerank
+
+        rankings = rerank(query, [str(item.get("title", "")) for item in fused])
+        if rankings:
+            # A partial/invalid ranking must never drop a fused candidate.
+            order = {
+                entry["index"]: rank
+                for rank, entry in enumerate(rankings)
+                if 0 <= entry["index"] < len(fused)
+            }
+            if order:
+                score_by_index = {
+                    entry["index"]: round(
+                        1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, entry["logit"])))),
+                        6,
+                    )
+                    for entry in rankings
+                }
+                for index, item in enumerate(fused):
+                    item["rrf_score"] = item["score"]
+                    if index in score_by_index:
+                        item["score"] = score_by_index[index]
+                fused = [
+                    item for _, item in sorted(
+                        enumerate(fused),
+                        key=lambda pair: (order.get(pair[0], len(fused)), pair[0]),
+                    )
+                ]
 
     results: list[SearchHit] = []
     for item in fused:

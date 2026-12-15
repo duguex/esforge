@@ -298,7 +298,7 @@ def cmd_rag(args) -> int:
     except Exception as e:
         print(json.dumps({
             "error": f"RAG search failed: {e}",
-            "suggestion": "Check that Ollama is running or sentence-transformers is installed.",
+            "suggestion": "Check NVIDIA_API_KEY, Ollama, or sentence-transformers availability.",
         }))
         return 1
 

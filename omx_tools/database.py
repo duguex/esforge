@@ -151,6 +151,7 @@ def cmd_hybrid(args, json_output=False):
             backends,
             top_k=20,
             weights={"fts5": 2.0, "semantic": 0.5},
+            rerank_results=os.environ.get("ESFORGE_RERANK", "").lower() in ("1", "true", "yes"),
         )
     except EmbeddingDimError as exc:
         resp = {"error": str(exc), "results": [], "count": 0, "query": query}
@@ -746,7 +747,7 @@ def cmd_rag(args, json_output=False):
         import sqlite3
 
         if not json_output:
-            print("\033[2mEmbedding query via Ollama...\033[0m", flush=True)
+            print("\033[2mEmbedding query via configured backend...\033[0m", flush=True)
 
         q_vec = np.array([embed(query)], dtype=np.float32)
 
@@ -786,11 +787,11 @@ def cmd_rag(args, json_output=False):
             for r in hits:
                 sec = f'\u00a7{r["sec_num"]}' if r["sec_num"] else ""
                 print(f'  \033[36m{sec:>12s}\033[0m  \033[1m{r["title"]}\033[0m  (sim={r["sim"]:.3f})')
-            print('  \033[2m(embeddings via Ollama)\033[0m')
+            print('  \033[2m(embeddings via configured backend)\033[0m')
 
     except Exception as e:
         if json_output:
-            print(json.dumps({"error": f"RAG search failed: {e}", "suggestion": "Check that Ollama is running and the database contains embeddings."}))
+            print(json.dumps({"error": f"RAG search failed: {e}", "suggestion": "Check the configured embedding backend and that the database contains matching vectors."}))
         else:
             print(f"RAG search failed: {e}")
 

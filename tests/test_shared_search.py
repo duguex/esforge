@@ -131,6 +131,25 @@ class TestOrchestrator:
     def test_no_backends_returns_empty(self):
         assert hybrid_search("q", []) == []
 
+    def test_optional_rerank_reorders_candidates(self, monkeypatch):
+        from dft_utils import embedding
+
+        monkeypatch.setattr(embedding, "rerank", lambda query, docs: [
+            {"index": 1, "logit": 2.0}, {"index": 0, "logit": 0.0},
+        ])
+        b = _FakeBackend("fts5", ["a", "b"], 0)
+        hits = hybrid_search("q", [b], top_k=2, rerank_results=True)
+        assert [h.id for h in hits] == ["b", "a"]
+        assert hits[0].score > hits[1].score
+
+    def test_rerank_failure_preserves_fusion_order(self, monkeypatch):
+        from dft_utils import embedding
+
+        monkeypatch.setattr(embedding, "rerank", lambda query, docs: None)
+        b = _FakeBackend("fts5", ["a", "b"], 0)
+        hits = hybrid_search("q", [b], top_k=2, rerank_results=True)
+        assert [h.id for h in hits] == ["a", "b"]
+
     def test_all_backends_empty_returns_empty(self):
         class _Empty:
             name = "e"

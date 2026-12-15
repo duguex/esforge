@@ -103,7 +103,13 @@ class _OmxSemanticBackend:
         )
         secs = [r["sec_num"] for r in rows]
         titles = [r["title"] for r in rows]
-        scores = cosine_row_scores(q, embs)
+        try:
+            scores = cosine_row_scores(q, embs)
+        except EmbeddingDimError as exc:
+            # OpenMX's checked-in DB may retain vectors from another model.
+            # Treat it like an unavailable semantic backend, never lose FTS5.
+            debug_log(f"  Semantic: skipped ({exc})")
+            return []
         order = np.argsort(-scores)
         debug_log(f"  Semantic: {len(rows)} hits")
         out = []

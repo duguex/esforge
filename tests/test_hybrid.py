@@ -9,19 +9,35 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 @pytest.fixture(autouse=True)
-def requires_db():
-    """Skip if database is missing."""
+def requires_db(monkeypatch):
+    """Skip if database is missing; reranking is tested separately offline."""
+    monkeypatch.setenv("ESFORGE_RERANK", "0")
     if not (PROJECT_ROOT / "openmx.db").exists():
         pytest.skip("openmx.db not found")
 
 
-def test_hybrid_json(invoke_db):
-    """Hybrid search returns valid JSON with results."""
+def _stale_openmx_embeddings(monkeypatch):
+    """Simulate OpenMX vectors built by a different embedding model."""
+    import sqlite3
+    from dft_utils import embedding
+
+    row = sqlite3.connect(str(PROJECT_ROOT / "openmx.db")).execute(
+        "SELECT embedding FROM section_embeddings LIMIT 1"
+    ).fetchone()
+    if row is not None:
+        monkeypatch.setattr(embedding, "embed", lambda text, **kwargs: [0.0] * (len(row[0]) // 4 + 1))
+
+
+def test_hybrid_json(invoke_db, monkeypatch):
+    """Hybrid stays usable when OpenMX vectors predate the active model."""
+    _stale_openmx_embeddings(monkeypatch)
     out, err, code = invoke_db(["omx-db", "hybrid", "SCF", "--json"])
     assert code == 0
     data = json.loads(out)
+    assert "error" not in data
     assert "results" in data
     assert data["count"] > 0
+    assert any(r["source"] == "fts5" for r in data["results"])
     for r in data["results"]:
         assert "sec_num" in r
         assert "title" in r
@@ -36,8 +52,9 @@ def test_hybrid_empty_query(invoke_db):
     assert "Usage" in out or "error" in out
 
 
-def test_hybrid_debug_flag(invoke_db):
-    """--debug injects _debug key with FTS5+Semantic trace."""
+def test_hybrid_debug_flag(invoke_db, monkeypatch):
+    """--debug traces both signals, including graceful stale-vector fallback."""
+    _stale_openmx_embeddings(monkeypatch)
     out, err, code = invoke_db(["omx-db", "hybrid", "SCF", "--json", "--debug"])
     assert code == 0
     data = json.loads(out)

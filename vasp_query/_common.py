@@ -399,6 +399,7 @@ def hybrid_search(keyword: str, top_k: int = 10) -> list[dict]:
     orchestrator.  Backends degrade independently; a dimension mismatch is
     surfaced as a structured error instead of a silent wrong ranking.
     """
+    import os
     import numpy as np
     from dft_utils.search import SearchBackend, SearchHit, hybrid_search as _shared
 
@@ -429,6 +430,7 @@ def hybrid_search(keyword: str, top_k: int = 10) -> list[dict]:
             backends,
             top_k=top_k,
             weights={"bm25": 1.5, "semantic": 0.75, "tag": 1.0},
+            rerank_results=os.environ.get("ESFORGE_RERANK", "").lower() in ("1", "true", "yes"),
         )
     except EmbeddingDimError as exc:
         debug_log(f"  embedding dimension mismatch: {exc}")

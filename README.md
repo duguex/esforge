@@ -77,6 +77,7 @@ esforge preflight --dir ./calc
 # Knowledge
 vasp-query search "energy cutoff for transition metals"
 vasp-query rag "hybrid functional ENCUT"
+ESFORGE_RERANK=1 vasp-query hybrid "NEB"  # optional NVIDIA NIM reranking
 omx-db rag "how to tune SCF mixing for metallic systems"
 omx-db example Kerker --json
 
@@ -99,6 +100,11 @@ omp2vasp input.dat -o INCAR
 ```
 
 **CLI is not a DFT engine or an integration dependency** (it does not embed VASP/OpenMX).
+Semantic search uses NVIDIA NIM when `NVIDIA_API_KEY` is available (environment or
+`~/.bashrc`), then local Ollama, then sentence-transformers. Set
+`ESFORGE_EMBED_BACKEND` to force `nvidia_nim`, `ollama`, or `sentence_transformers`;
+`ESFORGE_RERANK=1` enables optional NIM reranking, which falls back to normal
+fusion order if the service is unavailable.
 Production verification is delegated through the CRISP Python facade; optional local
 **compatibility/testing** scripts (containers) live under `scripts/` and are documented
 in WORKFLOWS §6–10.
