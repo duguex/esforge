@@ -3,6 +3,7 @@
 import json
 import logging
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
@@ -13,6 +14,8 @@ from vasp_query._common import (
     RAW_DIR,
     RAW_META,
     FETCH_META,
+    DOC_VECTORS,
+    DOC_META,
     WIKI_RAW,
     INCAR_DATA,
     TagEntry,
@@ -457,8 +460,20 @@ def generate_missing_tags() -> dict:
     return generated
 
 
-def build_search_indexes() -> None:
-    """Build SQLite FTS5 index + sentence-transformers embeddings for search."""
+def _write_index_meta(**fields) -> None:
+    """Record FTS5/embedding build status without losing fetch metadata."""
+    meta = json.load(open(RAW_META)) if RAW_META.exists() else {"_version": DATA_VERSION, "data": {}}
+    meta.setdefault("data", {}).update(fields)
+    with open(RAW_META, "w") as f:
+        json.dump(meta, f, indent=2)
+
+
+def build_search_indexes(skip_embeddings: bool = False) -> None:
+    """Build the CPU SQLite FTS5 index and optionally refresh embeddings.
+
+    Skipped embeddings leave the previous vector files untouched; their retained
+    row count and stale status are recorded in raw_meta.json.
+    """
     import numpy as np
 
     # Load co-occurrence data for text enrichment
@@ -524,6 +539,22 @@ def build_search_indexes() -> None:
     conn.commit()
     conn.close()
     logger.info("Built FTS5 search db with %d docs at %s", len(docs), fts5_path)
+    _write_index_meta(
+        fts5_doc_count=len(docs),
+        fts5_built_at=datetime.now(timezone.utc).isoformat(),
+        embedding_status="building",
+    )
+    if skip_embeddings:
+        retained = 0
+        if DOC_VECTORS.exists() and DOC_META.exists():
+            retained = len(json.load(open(DOC_META)))
+        _write_index_meta(
+            embedding_status="skipped_stale",
+            embedding_detail="Embeddings not refreshed; previous vector files retained.",
+            retained_embedding_docs=retained,
+        )
+        logger.warning("Embeddings skipped; retained %d previous vector docs.", retained)
+        return
     try:
         from dft_utils.embedding import embed_numpy, EMBEDDING_DIM
         # Keep embedding text well under the Ollama context window: 8k chars
@@ -538,6 +569,12 @@ def build_search_indexes() -> None:
         dim = EMBEDDING_DIM or embeddings.shape[1]
         logger.info("Generated embeddings: %d docs x %d dim (backend: %s)",
                     len(embeddings), dim, "ollama")
+        _write_index_meta(
+            embedding_status="ready",
+            embedding_detail=f"{len(embeddings)} docs x {dim} dimensions (backend: ollama)",
+            retained_embedding_docs=len(embeddings),
+            embedding_built_at=datetime.now(timezone.utc).isoformat(),
+        )
 
         # Tag-only slice (no re-encoding needed)
         tag_docs = [(i, d) for i, d in enumerate(docs) if d["type"] == "tag"]
@@ -551,10 +588,16 @@ def build_search_indexes() -> None:
             logger.info("Generated tag-only embeddings: %d tags x %d dim (sliced)",
                         len(tag_embeddings), tag_embeddings.shape[1])
     except Exception as e:
+        retained = len(json.load(open(DOC_META))) if DOC_META.exists() else 0
+        _write_index_meta(
+            embedding_status="failed_stale",
+            embedding_detail=str(e),
+            retained_embedding_docs=retained,
+        )
         logger.warning("embedding failed (skip): %s", e)
 
 
-def preprocess(check_only: bool = False) -> bool:
+def preprocess(check_only: bool = False, skip_embeddings: bool = False) -> bool:
     """Run all preprocessing steps. If *check_only*, detect staleness and return True."""
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -570,7 +613,7 @@ def preprocess(check_only: bool = False) -> bool:
     extract_tag_configs()
     extract_tag_cooccur()
     generate_missing_tags()
-    build_search_indexes()
+    build_search_indexes(skip_embeddings=skip_embeddings)
     logger.info("Preprocessing complete.")
     return False
 
@@ -619,3 +662,13 @@ def check_stale(verbose: bool = False) -> bool:
     if verbose:
         logger.info("Data up to date (fetched %s, preprocessed %s).", fetch_time[:19], preprocess_time[:19])
     return False
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Rebuild VASP wiki query indexes.")
+    parser.add_argument("--skip-embeddings", action="store_true",
+                        help="rebuild CPU text/FTS5 indexes without refreshing vectors")
+    args = parser.parse_args()
+    preprocess(skip_embeddings=args.skip_embeddings)

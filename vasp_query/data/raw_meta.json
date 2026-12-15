@@ -1,8 +1,13 @@
 {
   "_version": "0.3.0",
   "data": {
-    "last_preprocess": "2026-07-01T20:11:34.007614+00:00",
-    "last_fetch": "2026-06-11T15:09:46.969011+00:00",
-    "wiki_page_count": 1273
+    "last_preprocess": "2026-12-15T16:36:22.651009+00:00",
+    "last_fetch": "2026-12-15T16:33:33.155983+00:00",
+    "wiki_page_count": 1307,
+    "fts5_doc_count": 1968,
+    "fts5_built_at": "2026-12-15T16:36:31.470855+00:00",
+    "embedding_status": "skipped_stale",
+    "embedding_detail": "Embeddings not refreshed; previous vector files retained.",
+    "retained_embedding_docs": 1645
   }
 }
