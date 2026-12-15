@@ -20,6 +20,21 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from dft_utils.agent_contract import make_envelope, emit_envelope
+from dft_utils.error import AgentArgumentParser
+
+
+def _emit_json(payload: Any, **kwargs: Any) -> None:
+    if isinstance(payload, dict) and "error" in payload:
+        env = make_envelope(
+            "blocked", str(payload["error"]), error_code="SEMANTIC_INPUT_ERROR",
+            suggested_command=payload.get("suggestion") or "dft semantic show INCAR",
+            artifacts={k: v for k, v in payload.items() if k not in ("error", "suggestion")},
+        )
+    else:
+        env = make_envelope("ok", "Semantic operation completed", artifacts=payload)
+    emit_envelope(env)
+
 
 def _parse_incar_file(path: Path) -> dict[str, Any]:
     try:
@@ -60,7 +75,7 @@ def cmd_show(path: Path, as_json: bool = True) -> int:
     ir = encode_vasp(incar, structure_path=str(path.parent))
     env = ir.to_envelope()
     if as_json:
-        print(json.dumps(env, indent=2, ensure_ascii=False))
+        _emit_json(env, indent=2, ensure_ascii=False)
     else:
         print(f"calc_class={ir.calc_class} template={ir.openmx_template}")
         print(f"cutoff_eV={ir.physics.cutoff_eV} spin={ir.physics.spin} "
@@ -80,7 +95,7 @@ def cmd_show_omx(path: Path, as_json: bool = True) -> int:
     ir = encode_omx_dat(path)
     env = ir.to_envelope()
     if as_json:
-        print(json.dumps(env, indent=2, ensure_ascii=False))
+        _emit_json(env, indent=2, ensure_ascii=False)
     else:
         print(f"calc_class={ir.calc_class} template={ir.openmx_template}")
         print(f"ase_keys={len(ir.ase_params)} raw_omx={len(ir.code_native.openmx)}")
@@ -100,7 +115,7 @@ def cmd_roundtrip(path: Path, as_json: bool = True) -> int:
     payload["grade"] = "same_code_strict"
     payload["path"] = str(path)
     if as_json:
-        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        _emit_json(payload, indent=2, ensure_ascii=False)
     else:
         print(f"ok={rep.ok} missing={rep.missing} changed={list(rep.changed)}")
     return 0 if rep.ok else 1
@@ -117,7 +132,7 @@ def cmd_cross(path: Path, as_json: bool = True) -> int:
     rep = cross_roundtrip_vasp(incar, structure_path=str(path.parent))
     rep["path"] = str(path)
     if as_json:
-        print(json.dumps(rep, indent=2, ensure_ascii=False, default=str))
+        _emit_json(rep, indent=2, ensure_ascii=False, default=str)
     else:
         print(f"ok_core={rep['ok_core']} class_stable={rep['class_stable']} "
               f"expected_loss={rep['expected_loss']}")
@@ -137,7 +152,7 @@ def cmd_lint(path: Path, as_json: bool = True) -> int:
     rep = lint_vasp_incar(incar, path=str(path))
     payload = rep.as_dict()
     if as_json:
-        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        _emit_json(payload, indent=2, ensure_ascii=False)
     else:
         print(f"ok={rep.ok} errors={rep.n_error} warnings={rep.n_warning} "
               f"info={rep.n_info} class={rep.calc_class_hint}")
@@ -161,7 +176,7 @@ def cmd_lint_omx(path: Path, as_json: bool = True) -> int:
     rep = lint_openmx_dat(str(path))
     payload = rep.as_dict()
     if as_json:
-        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        _emit_json(payload, indent=2, ensure_ascii=False)
     else:
         print(f"ok={rep.ok} errors={rep.n_error} warnings={rep.n_warning}")
         for f in rep.findings:
@@ -187,7 +202,7 @@ def cmd_advise(path: Path, as_json: bool = True, auto_fix: bool = False,
         write_fixed=str(write_fixed) if write_fixed else None,
     )
     if as_json:
-        print(json.dumps(rep, indent=2, ensure_ascii=False, default=str))
+        _emit_json(rep, indent=2, ensure_ascii=False, default=str)
     else:
         print(f"ok={rep['ok']} errors={rep['n_error']} warnings={rep['n_warning']} "
               f"fixes={rep.get('fixes_applied')}")
@@ -211,7 +226,7 @@ def cmd_advise_omx(path: Path, as_json: bool = True, no_knowledge: bool = False)
         return 1
     rep = advise_openmx_dat(str(path), fetch_knowledge=not no_knowledge)
     if as_json:
-        print(json.dumps(rep, indent=2, ensure_ascii=False, default=str))
+        _emit_json(rep, indent=2, ensure_ascii=False, default=str)
     else:
         print(f"ok={rep['ok']} findings={len(rep.get('findings') or [])}")
         for f in rep.get("findings") or []:
@@ -230,7 +245,7 @@ def cmd_gen_advise(template: str, as_json: bool = True, auto_fix: bool = False,
         auto_fix=auto_fix,
     )
     if as_json:
-        print(json.dumps(rep, indent=2, ensure_ascii=False, default=str))
+        _emit_json(rep, indent=2, ensure_ascii=False, default=str)
     else:
         print(f"template={template} ok={rep.get('ok')} loop={rep.get('loop')}")
         for f in rep.get("findings") or []:
@@ -276,7 +291,7 @@ def cmd_judge(incar: Path, dat: Path, as_json: bool = True,
                           "suggestion": "Fit calibration for this model or pass the matching one"}))
         return 1
     if as_json:
-        print(json.dumps(rep, indent=2, ensure_ascii=False, default=str))
+        _emit_json(rep, indent=2, ensure_ascii=False, default=str)
     else:
         print(f"incar={rep['incar']} dat={rep['dat']} model={rep['model']} "
               f"calibrated={rep['calibrated']}")
@@ -299,8 +314,9 @@ def cmd_judge(incar: Path, dat: Path, as_json: bool = True,
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(
+    p = AgentArgumentParser(
         prog="dft semantic",
+        suggested_command="dft semantic --schema",
         description="Semantic IR / lint / advise loop tools",
     )
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -308,7 +324,6 @@ def build_parser() -> argparse.ArgumentParser:
     def add_path_cmd(name: str, help_: str):
         sp = sub.add_parser(name, help=help_)
         sp.add_argument("path", type=Path, help="Input file")
-        sp.add_argument("-H", "--human", action="store_true")
         return sp
 
     for name, help_ in (
@@ -335,8 +350,7 @@ def build_parser() -> argparse.ArgumentParser:
                     help="KEY=VALUE overrides (repeatable)")
     sp.add_argument("--fix", action="store_true")
     sp.add_argument("--no-knowledge", action="store_true")
-    sp.add_argument("-H", "--human", action="store_true")
-
+    
     sp = sub.add_parser(
         "judge", help="System One adjudication of an INCAR → .dat conversion")
     sp.add_argument("incar", type=Path, help="Source VASP INCAR")
@@ -349,15 +363,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--tau-lo", type=float, default=None, help="Reject band")
     sp.add_argument("--no-model", action="store_true",
                     help="Do not call the model; show states and structural status only")
-    sp.add_argument("-H", "--human", action="store_true")
-
+    
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    as_json = not getattr(args, "human", False)
+    as_json = True
 
     if args.cmd == "gen-advise":
         return cmd_gen_advise(

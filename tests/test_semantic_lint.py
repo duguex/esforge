@@ -98,8 +98,11 @@ def test_dft_semantic_lint_cli():
     )
     assert r.returncode == 1
     data = json.loads(r.stdout)
-    assert data["ok"] is False
-    codes = {f["code"] for f in data["findings"]}
+    assert data["schema"] == "agent_tools.envelope/v2"
+    assert data["status"] == "ok"
+    result = data["artifacts"]
+    assert result["ok"] is False
+    codes = {f["code"] for f in result["findings"]}
     assert "encut.too_low" in codes or "encut.low" in codes
     assert "ionic.nsw_positive_ibrion_fixed" in codes
-    assert any("suggestion" in f and f["suggestion"] for f in data["findings"])
+    assert any("suggestion" in f and f["suggestion"] for f in result["findings"])

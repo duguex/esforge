@@ -31,7 +31,7 @@ def test_si8_generate_advise_roundtrip(tmp_path):
     from vasp_query.generator import generate
 
     out = tmp_path / "si8"
-    generate(
+    result = generate(
         "scf",
         structure=str(SI8),
         kspacing=0.4,
@@ -40,7 +40,13 @@ def test_si8_generate_advise_roundtrip(tmp_path):
     )
     incar = out / "INCAR"
     assert incar.is_file()
-    assert (out / "KPOINTS").is_file()
+    if (out / "KPOINTS").is_file():
+        # Legacy generators emit an explicit k-point mesh.
+        assert "KSPACING" not in result["tags"]
+    else:
+        # vasp_guard uses native VASP 6.4+ KSPACING for kspacing mode.
+        assert float(result["tags"]["KSPACING"]) == pytest.approx(0.4)
+        assert result["tags"]["KGAMMA"] in (True, ".TRUE.", "TRUE")
     assert (out / "POSCAR").is_file()
 
     adv = advise_vasp_file(str(incar), fetch_knowledge=True, auto_fix=False)

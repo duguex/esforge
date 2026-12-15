@@ -1,262 +1,392 @@
-"""Unified ``dft`` CLI — single entry point for all DFT code plugins.
-
-Usage::
-
-    dft vasp tag ENCUT
-    dft vasp search "energy cutoff"
-    dft omx search "SCF convergence"
-    dft omx gen structure.cif -t scf_band
-    dft convert vasp:omx INCAR POSCAR -o input.dat
-    dft semantic show INCAR --json
-    dft semantic lint INCAR
-    dft semantic advise INCAR
-    dft semantic gen-advise -t scf
-    dft semantic roundtrip INCAR
-    dft semantic judge INCAR input.dat
-    dft --list-codes
-    dft --version
-"""
+"""Unified ``dft`` CLI — ADR-0012 pure-machine entry point for DFT tools."""
 
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
+import os
 import sys
-from dft_utils import PRODUCT_VERSION, discover, list_all, get
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from dft_utils import PRODUCT_VERSION, discover, get, list_all
+from dft_utils.agent_contract import (
+    CAPABILITIES_SCHEMA,
+    CLI_SCHEMA,
+    DEFAULT_OUTPUT_MAX_BYTES,
+    ContractError,
+    apply_output_budget,
+    emit_envelope,
+    make_envelope,
+    parse_unsafe_overrides,
+    project_fields,
+)
+from dft_utils.error import AgentArgumentParser
+
+GUARD_COMMANDS = (
+    "compile", "decompile", "preflight", "verify-outcar", "probe", "preset",
+    "veteran-audit", "audit-tree",
+)
+OUTPUT_FLAGS = ("--detail", "--limit", "--fields", "--max-bytes")
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog="dft",
-        description="DFT calculation toolchain — unified CLI for VASP, OpenMX, and more",
+    parser = AgentArgumentParser(
+        prog="dft", suggested_command="dft capabilities",
+        description="DFT calculation toolchain — unified agent-ready CLI",
     )
-    parser.add_argument(
-        "--version", action="version",
-        version=f"dft-tools {PRODUCT_VERSION}",
-    )
-    parser.add_argument(
-        "--list-codes", action="store_true",
-        help="List all registered DFT code plugins",
-    )
-
-    subparsers = parser.add_subparsers(dest="code", help="DFT code")
-
+    parser.add_argument("--version", action="version", version=f"dft-tools {PRODUCT_VERSION}")
+    parser.add_argument("--list-codes", action="store_true", help="List registered DFT code plugins")
+    sub = parser.add_subparsers(dest="command", help="DFT code or operation")
     for name, plugin in sorted(list_all().items()):
-        p = subparsers.add_parser(name, help=plugin.description)
-        p.add_argument("args", nargs=argparse.REMAINDER,
-                       help=f"Arguments forwarded to {plugin.cli_module}")
-
-    # Special top-level commands (REMAINDER so "src:dst ..." is not argparse'd away)
-    convert_p = subparsers.add_parser("convert", help="Convert between DFT code formats")
-    convert_p.add_argument(
-        "args",
-        nargs=argparse.REMAINDER,
-        help="src:dst input [structure] [-o out] [--dry-run] [-t template]",
-    )
-
-    semantic_p = subparsers.add_parser(
-        "semantic", help="Semantic IR show / round-trip / cross-code grade",
-    )
-    semantic_p.add_argument(
-        "args",
-        nargs=argparse.REMAINDER,
-        help="show|roundtrip|cross|show-omx <path> [-H]",
-    )
-
+        p = sub.add_parser(name, help=plugin.description)
+        p.add_argument("args", nargs=argparse.REMAINDER)
+    for name in ("convert", "semantic", "capabilities", *GUARD_COMMANDS):
+        p = sub.add_parser(name, suggested_command=f"dft {name} --schema")
+        p.add_argument("args", nargs=argparse.REMAINDER)
     return parser
 
 
-def cmd_list_codes() -> None:
-    """Print registered plugins as a table."""
-    print(f"Registered DFT codes ({len(list_all())}):")
-    for name, p in sorted(list_all().items()):
-        gen = f", gen: {', '.join(p.generators)}" if p.generators else ""
-        conv = f", convert: {p.converters}" if p.converters else ""
-        print(f"  {name:12s}  {p.display_name:10s}  {p.description[:70]}{gen}{conv}")
-        for skill in p.skills:
-            print(f"               skill: {skill}")
-
-    # Show available converters
-    convs = _get_available_convs()
-    if convs:
-        print(f"\nAvailable converters ({len(convs)}):")
-        for s, t in convs:
-            from dft_utils.convert import list_converters as _lc
-            for c in _lc():
-                if (c['from'], c['to']) == (s, t):
-                    print(f"  {s:>10s} → {t:<10s}  {c['description']}")
+def _cli_schema(command: str, argv: list[str]) -> dict[str, Any]:
+    return {
+        "schema": CLI_SCHEMA,
+        "tool": "dft",
+        "command": command,
+        "usage": f"dft {command} [options]",
+        "accepted_flags": sorted(set(argv)),
+        "input_json": command == "compile",
+        "unsafe_override": command in ("compile", "preset", "preflight", "probe"),
+        "output_budget": command == "audit-tree" or command in ("vasp", "omx", "orca_qc"),
+        "notes": "All command output is agent_tools.envelope/v2; -H/--human is unsupported.",
+    }
 
 
-def cmd_code(plugin_name: str, args: list[str]) -> int:
-    """Dispatch to a plugin's CLI module."""
-    plugin = get(plugin_name)
-    if plugin is None:
-        print(f"Unknown code: {plugin_name}")
-        print(f"Available: {', '.join(list_all().keys())}")
-        return 1
+def capabilities(compact: bool = False) -> dict[str, Any]:
+    def cmd(name: str, summary: str, *, write: bool = False, network: bool = False,
+            detail: bool = False, example: str = "") -> dict[str, Any]:
+        return {
+            "name": name, "summary": summary,
+            "supports_detail_level": detail, "requires_canary_token": False,
+            "human_only": False,
+            "risk": {"read_only": not write, "destructive": False,
+                     "idempotent": True, "open_world": network},
+            "examples": [f"dft {example or name}"],
+        }
 
-    # Build argv as the target module expects it
-    target_argv = [plugin_name] + args
+    commands = [
+        cmd("capabilities", "List machine-readable capabilities and four-axis risk annotations"),
+        cmd("vasp", "Query VASP tags, configurations and wiki", network=True, detail=True,
+            example="vasp search ENCUT --limit 5"),
+        cmd("omx", "Search the OpenMX manual database", network=True, detail=True,
+            example="omx search SCF --limit 5"),
+        cmd("orca_qc", "Search ORCA 7 manuals, compile CalcIR inputs and preflight calculations",
+            detail=True, example="orca_qc search SCF --limit 5"),
+        cmd("compile", "Compile an orthogonal CalcSpec into VASP inputs", write=True),
+        cmd("decompile", "Extract a CalcSpec from an existing VASP calculation"),
+        cmd("preflight", "Check cross-file physical and syntax invariants"),
+        cmd("verify-outcar", "Verify OUTCAR against inputs and physical invariants"),
+        cmd("probe", "Run a guarded local VASP dry-run or short SCF probe", network=True),
+        cmd("preset", "Generate INCAR from a preset and preflight it", write=True),
+        cmd("veteran-audit", "Audit legacy INCAR choices against best practices"),
+        cmd("audit-tree", "Read-only recursive audit of VASP calculation directories", detail=True),
+        cmd("semantic", "Semantic IR conversion, lint, advice and judge"),
+    ]
+    payload = {
+        "schema": CAPABILITIES_SCHEMA, "tool": "dft", "version": PRODUCT_VERSION,
+        "envelope_schema": "agent_tools.envelope/v2", "supports_unsafe_override": True,
+        "code_mode_sdk": "dft_tools_api", "human_only": [], "commands": commands,
+        "examples": [c["examples"][0] for c in commands],
+    }
+    if compact:
+        payload.pop("examples")
+    return payload
 
-    # Handle plugin-specific subcommands that live in different modules
-    if args and args[0] == "gen":
-        if not plugin.generator_module:
-            print(json.dumps({
-                "error": f"generator not available for {plugin_name}",
-                "suggestion": "Plugin does not declare generator_module",
-            }))
-            return 1
-        try:
-            mod = __import__(plugin.generator_module, fromlist=["cli", "main"])
-        except ImportError as exc:
-            print(json.dumps({
-                "error": f"generator module unavailable: {exc}",
-                "suggestion": "Install the plugin's generator dependencies",
-            }))
-            return 1
-        entry = getattr(mod, "main", None) or getattr(mod, "cli", None)
-        if entry is None:
-            print(json.dumps({
-                "error": f"generator {plugin.generator_module} has no main() or cli()",
-                "suggestion": "Declare a generator module with a CLI entry point",
-            }))
-            return 1
+
+def _extract(argv: list[str], key: str, default: Any = None) -> tuple[Any, list[str]]:
+    out: list[str] = []
+    value = default
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg == key:
+            if isinstance(default, bool):
+                value = True
+                i += 1
+            elif i + 1 >= len(argv):
+                raise ContractError("INVALID_CLI_ARGS", f"{key} requires a value", "dft capabilities")
+            else:
+                value = argv[i + 1]
+                i += 2
+        elif arg.startswith(key + "="):
+            value = arg.split("=", 1)[1]
+            i += 1
+        else:
+            out.append(arg)
+            i += 1
+    return value, out
+
+
+def _load_input_json(raw: str) -> tuple[Path, list[str]]:
+    if raw == "-":
+        text = sys.stdin.read()
+    elif raw.startswith("@"):
+        text = Path(raw[1:]).read_text(encoding="utf-8")
+    else:
+        text = raw
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ContractError("INVALID_INPUT_JSON", f"Invalid JSON input: {exc}", "dft compile --help") from exc
+    if not isinstance(data, dict):
+        raise ContractError("INVALID_INPUT_JSON", "CalcSpec JSON must be an object", "dft compile --help")
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".json", encoding="utf-8", delete=False) as fh:
+        json.dump(data, fh)
+        return Path(fh.name), ["--spec", fh.name]
+
+
+def _invoke(argv: list[str]) -> tuple[int, str]:
+    """Run a delegated entry point while capturing its pure-JSON output."""
+    from vasp_guard import cli as guard_cli
+    from dft_utils.convert import convert
+
+    if not argv:
+        return 0, "dft capabilities"
+    command, rest = argv[0], argv[1:]
+    if rest and rest[0] == "--":
+        rest = rest[1:]
+    if command in GUARD_COMMANDS:
         old = sys.argv[:]
-        sys.argv = [plugin_name + "-gen"] + args[1:]
+        sys.argv = ["vasp-guard", *rest]
         try:
-            return int(entry() or 0)
-        except SystemExit as exc:
-            return exc.code or 0
+            with contextlib.redirect_stdout(io.StringIO()) as capture:
+                code = guard_cli.main(argv)
+            return int(code), capture.getvalue()
         finally:
             sys.argv = old
-
-    # Generic dispatch via cli_module
-    try:
-        mod = __import__(plugin.cli_module, fromlist=["main", "cli"])
-    except ImportError as e:
-        print(f"plugin module {plugin.cli_module} not found: {e}",
-              file=sys.stderr)
-        return 1
-
-    entry = getattr(mod, "main", None) or getattr(mod, "cli", None)
-    if entry is None:
-        print(f"plugin {plugin_name} has no main() or cli() entry point")
-        return 1
-
-    old = sys.argv[:]
-    sys.argv = target_argv
-    try:
-        return int(entry() or 0)
-    except SystemExit as e:
-        return e.code or 0
-    finally:
-        sys.argv = old
-
-
-def _get_available_convs() -> list[tuple[str, str]]:
-    """Load converter modules declared by discovered plugins."""
-    for plugin in list_all().values():
-        for mod_name in plugin.converter_modules:
+    if command == "convert":
+        import importlib
+        for plugin in list_all().values():
+            for module in plugin.converter_modules:
+                try:
+                    importlib.import_module(module)
+                except ImportError:
+                    pass
+        if not rest:
+            return 0, "dft convert <src:dst> <input> [structure] [-o output]"
+        spec = rest[0]
+        if ":" not in spec:
+            raise ContractError("INVALID_CONVERSION", f"Expected src:dst, got {spec!r}", "dft convert vasp:omx INCAR POSCAR")
+        src, dst = spec.split(":", 1)
+        extras: dict[str, Any] = {}
+        positional: list[str] = []
+        i = 1
+        while i < len(rest):
+            if rest[i] in ("-o", "-t") and i + 1 < len(rest):
+                extras["output" if rest[i] == "-o" else "template"] = rest[i + 1]
+                i += 2
+            elif rest[i] == "--dry-run":
+                extras["dry_run"] = True
+                i += 1
+            else:
+                positional.append(rest[i])
+                i += 1
+        result = convert(src, dst, positional[0] if positional else "",
+                         structure_path=positional[1] if len(positional) > 1 else "", **extras)
+        if result is None:
+            raise ContractError("NO_CONVERTER", f"No converter found for {src} -> {dst}", "dft capabilities")
+        return 0, json.dumps(result, ensure_ascii=False, default=str)
+    if command == "semantic":
+        from omx_tools.semantic.cli import main as semantic_main
+        with contextlib.redirect_stdout(io.StringIO()) as capture:
             try:
-                __import__(mod_name)
-            except ImportError:
-                pass
-    from dft_utils.convert import available_pairs
-    return available_pairs()
+                code = semantic_main(rest)
+            except SystemExit as exc:
+                code = exc.code or 0
+        return int(code), capture.getvalue()
+    if command in list_all():
+        plugin = get(command)
+        if rest[:1] == ["gen"] and plugin.generator_module:
+            module = plugin.generator_module
+            entry_args = rest[1:]
+        else:
+            module = plugin.cli_module
+            entry_args = rest
+        if not module:
+            raise ContractError(
+                "INVALID_CLI_ARGS",
+                f"Code plugin {command!r} does not declare a CLI module",
+                "dft capabilities",
+            )
+        import importlib
+        mod = importlib.import_module(module)
+        entry = getattr(mod, "cli", None) or getattr(mod, "main", None)
+        if entry is None:
+            raise ContractError(
+                "INVALID_CLI_ARGS",
+                f"Code plugin module {module!r} has no main() or cli()",
+                "dft capabilities",
+            )
+        old = sys.argv[:]
+        sys.argv = [module, *entry_args]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as capture:
+                code = entry()
+        except SystemExit as exc:
+            return int(exc.code or 0), capture.getvalue()
+        finally:
+            sys.argv = old
+        return int(code or 0), capture.getvalue()
+    raise ContractError("INVALID_CLI_ARGS", f"Unknown command: {command}", "dft capabilities")
 
 
-def cmd_convert(args: list[str]) -> int:
-    """Run cross-code format conversion via registered converters.
-
-    Usage: dft convert <src_code>:<dst_code> <input_file> [structure_file]
-    """
-    if not args:
-        pairs = _get_available_convs()
-        pair_str = ", ".join(f"{s}->{t}" for s, t in pairs)
-        print("Usage: dft convert <src>:<dst> <input> [structure] [-o output]")
-        print("Example: dft convert vasp:omx INCAR POSCAR")
-        if pair_str:
-            print(f"Available: {pair_str}")
-        return 1
-    mapping = args[0]
-    if ":" not in mapping:
-        print(f"Invalid conversion specifier: {mapping!r} (expected src:dst)")
-        return 1
-
-    src, dst = mapping.split(":", 1)
-
-    # Ensure converter modules register themselves
-    _get_available_convs()
-    from dft_utils.convert import convert, available_pairs
-
-    input_file = args[1] if len(args) > 1 else ""
-    structure_file = args[2] if len(args) > 2 else ""
-
-    extras = {}
-    for i in range(3, len(args)):
-        if args[i] == "-o" and i + 1 < len(args):
-            extras["output"] = args[i + 1]
-        if args[i] == "--dry-run":
-            extras["dry_run"] = True
-        if args[i] == "-t" and i + 1 < len(args):
-            extras["template"] = args[i + 1]
-
-    result = convert(src, dst, input_file, structure_path=structure_file, **extras)
-    if result is None:
-        pairs = available_pairs()
-        pair_str = ", ".join(f"{s}->{t}" for s, t in pairs)
-        print(f"No converter found for {src} -> {dst}")
-        print(f"Available: {pair_str}")
-        return 1
-    return 0
+def _normalize_output(code: int, text: str, command: str) -> int:
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError:
+        payload = text.strip()
+    if isinstance(payload, dict) and payload.get("schema") == "agent_tools.envelope/v2":
+        emit_envelope(payload)
+        return code
+    if isinstance(payload, dict) and "error" in payload:
+        env = make_envelope(
+            "blocked", str(payload["error"]), error_code="TOOL_ERROR",
+            suggested_command=payload.get("suggestion") or f"dft {command} --schema",
+            artifacts={k: v for k, v in payload.items() if k not in ("error", "suggestion")},
+        )
+    elif isinstance(payload, list):
+        env = make_envelope("ok", f"dft {command} completed",
+                            artifacts={"results": payload, "count": len(payload)})
+    elif isinstance(payload, (dict, list)):
+        env = make_envelope("ok", f"dft {command} completed", artifacts=payload)
+    else:
+        env = make_envelope("ok" if code == 0 else "failed", payload or f"dft {command} completed",
+                            error_code=None if code == 0 else "TOOL_FAILED",
+                            suggested_command=None if code == 0 else f"dft {command} --schema",
+                            artifacts={"output": payload})
+    emit_envelope(env)
+    return code
 
 
-def main() -> int:
+def _apply_budget(payload: dict[str, Any], args: list[str]) -> None:
+    detail, args = _extract(args, "--detail", "full")
+    limit_raw, args = _extract(args, "--limit")
+    fields, args = _extract(args, "--fields")
+    max_raw, args = _extract(args, "--max-bytes", str(DEFAULT_OUTPUT_MAX_BYTES))
+    if detail not in ("summary", "full"):
+        raise ContractError("INVALID_CLI_ARGS", "--detail must be summary or full", "dft audit-tree --schema")
+    try:
+        limit = int(limit_raw) if limit_raw is not None else None
+        max_bytes = int(max_raw)
+    except ValueError as exc:
+        raise ContractError("INVALID_CLI_ARGS", "--limit/--max-bytes must be integers", "dft audit-tree --schema") from exc
+    if limit is not None and limit < 0:
+        raise ContractError("INVALID_CLI_ARGS", "--limit must be non-negative", "dft audit-tree --schema")
+    artifacts = payload.get("artifacts", {})
+    if isinstance(artifacts, dict):
+        if detail == "summary":
+            artifacts.pop("flagged_examples", None)
+            for value in artifacts.values():
+                if isinstance(value, dict):
+                    value.pop("error_counts", None)
+                    value.pop("warning_counts", None)
+        if limit is not None and isinstance(artifacts.get("results"), list):
+            artifacts["results"] = artifacts["results"][:limit]
+            if isinstance(artifacts.get("count"), int):
+                artifacts["count"] = len(artifacts["results"])
+        projected = project_fields(artifacts, fields)
+        artifacts, spilled = apply_output_budget(
+            projected if isinstance(projected, dict) else {"data": projected}, max_bytes=max_bytes,
+        )
+        payload["artifacts"] = artifacts
+        if spilled:
+            payload["warnings"].append(f"Output exceeded {max_bytes} bytes; full artifacts saved to artifact_file.")
+    emit_envelope(payload)
+
+
+def main(argv: list[str] | None = None) -> int:
     discover()
     parser = build_parser()
-    args = parser.parse_args()
-
-    if args.list_codes:
-        cmd_list_codes()
+    raw = list(sys.argv[1:] if argv is None else argv)
+    # Intercept schema without asking delegated parsers to understand it.
+    if "--schema" in raw:
+        emit_envelope(_cli_schema(raw[0] if raw else "dft", raw))
         return 0
-
-    if args.code == "convert":
-        # Drop optional leading "--" inserted by argparse REMAINDER
-        conv_args = list(getattr(args, "args", []) or [])
-        if conv_args and conv_args[0] == "--":
-            conv_args = conv_args[1:]
-        return cmd_convert(conv_args)
-
-    if args.code == "semantic":
-        sem_args = list(getattr(args, "args", []) or [])
-        if sem_args and sem_args[0] == "--":
-            sem_args = sem_args[1:]
-        semantic_modules = {
-            p.semantic_module for p in list_all().values() if p.semantic_module
-        }
-        if len(semantic_modules) != 1:
-            print(json.dumps({
-                "error": "semantic command provider is unavailable or ambiguous",
-                "suggestion": "Declare exactly one semantic_module provider",
-            }))
-            return 1
-        semantic_module = next(iter(semantic_modules))
-        try:
-            mod = __import__(semantic_module, fromlist=["main"])
-        except ImportError as exc:
-            print(json.dumps({
-                "error": f"semantic module unavailable: {exc}",
-                "suggestion": "Install the semantic provider dependencies",
-            }))
-            return 1
-        return int(mod.main(sem_args) or 0)
-
-    if args.code:
-        return cmd_code(args.code, args.args)
-
-    parser.print_help()
-    return 0
+    args = parser.parse_args(raw if len(raw) < 2 else [raw[0], "--", *raw[1:]])
+    rest = list(getattr(args, "args", []) or [])
+    if rest and rest[0] == "--":
+        rest.pop(0)
+    if args.list_codes:
+        for name, plugin in sorted(list_all().items()):
+            print(f"{name:8s} {plugin.display_name:10s} {plugin.description}")
+        from dft_utils.convert import available_pairs
+        print(f"Available converters: {available_pairs()}")
+        return 0
+    if args.command == "capabilities":
+        compact, rest = _extract(rest, "--compact", False)
+        emit_envelope(capabilities(bool(compact)))
+        return 0
+    if not args.command:
+        parser.print_help()
+        return 0
+    try:
+        overrides, rest = _extract(rest, "--unsafe-override", [])
+        if isinstance(overrides, str):
+            overrides = [overrides]
+        reason, rest = _extract(rest, "--override-reason")
+        if overrides:
+            parsed = parse_unsafe_overrides(
+                overrides, reason,
+                allowed_keys={"probe.skip_preflight", "probe.timeout", "audit_tree.max_depth"},
+                tool="dft", command=args.command, standard_command=f"dft {args.command} --help",
+            )
+            if args.command == "probe":
+                if "probe.skip_preflight" in parsed:
+                    rest.append("--skip-preflight")
+                if "probe.timeout" in parsed:
+                    rest.extend(["--timeout", parsed["probe.timeout"]])
+        input_json, rest = _extract(rest, "--input-json")
+        if input_json is not None:
+            if args.command != "compile":
+                raise ContractError("INVALID_CLI_ARGS", "--input-json is supported on compile", "dft compile --schema")
+            spec_path, spec_args = _load_input_json(input_json)
+            rest.extend(spec_args)
+        with_output_flags = args.command == "audit-tree" or (
+            args.command in ("vasp", "omx", "orca_qc") and rest[:1] == ["search"]
+        )
+        if with_output_flags:
+            detail, rest = _extract(rest, "--detail", "full")
+            limit, rest = _extract(rest, "--limit")
+            fields, rest = _extract(rest, "--fields")
+            max_bytes, rest = _extract(rest, "--max-bytes", str(DEFAULT_OUTPUT_MAX_BYTES))
+            code, text = _invoke([args.command, *rest])
+            try:
+                payload = json.loads(text)
+            except json.JSONDecodeError:
+                return _normalize_output(code, text, args.command)
+            if not isinstance(payload, dict) or payload.get("schema") != "agent_tools.envelope/v2":
+                # Capture the normalized envelope so the output budget can be applied.
+                with contextlib.redirect_stdout(io.StringIO()) as capture:
+                    _normalize_output(code, text, args.command)
+                payload = json.loads(capture.getvalue())
+            budget_args = ["--detail", str(detail), "--fields", fields or "",
+                           "--max-bytes", str(max_bytes)]
+            if limit is not None:
+                budget_args.extend(["--limit", str(limit)])
+            _apply_budget(payload, budget_args)
+            return code
+        code, text = _invoke([args.command, *rest])
+        return _normalize_output(code, text, args.command)
+    except ContractError as exc:
+        emit_envelope(exc.to_envelope())
+        return exc.exit_code
+    except (OSError, ValueError, ImportError) as exc:
+        emit_envelope(make_envelope("blocked", str(exc), error_code="TOOL_INPUT_ERROR",
+                                    suggested_command=f"dft {args.command} --schema"))
+        return 2
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

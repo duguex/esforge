@@ -14,10 +14,18 @@ from pathlib import Path
 from typing import Any
 
 from dft_utils.version import load_data
+from dft_utils.agent_contract import make_envelope, emit_envelope
+from dft_utils.error import AgentArgumentParser
 
 PKG_DIR = Path(__file__).resolve().parent
 TEMPLATES_PATH = PKG_DIR / "schemas" / "templates.json"
 
+
+
+def _cli_error(message: str, suggestion: str, *, code: str = "GENERATION_FAILED") -> int:
+    emit_envelope(make_envelope("blocked", str(message), error_code=code,
+                                suggested_command=suggestion))
+    return 1
 
 def _load_templates() -> dict[str, Any]:
     data = load_data(TEMPLATES_PATH)
@@ -206,6 +214,22 @@ def _resolve_output_paths(
     }
 
 
+def _parse_tag_value(value: Any) -> Any:
+    if not isinstance(value, str):
+        return value
+    if value.upper() in (".TRUE.", "TRUE"):
+        return True
+    if value.upper() in (".FALSE.", "FALSE"):
+        return False
+    try:
+        return int(value)
+    except ValueError:
+        try:
+            return float(value)
+        except ValueError:
+            return value
+
+
 def generate(
     template: str,
     *,
@@ -229,114 +253,76 @@ def generate(
     if template not in templates:
         avail = ", ".join(sorted(templates))
         raise KeyError(f"Unknown template {template!r}. Available: {avail}")
-    rec = templates[template]
-    tags = dict(rec.get("tags") or {})
-    tags = apply_overrides(tags, sets=sets, spin=spin, cutoff=cutoff)
-    comments = structure_comment(structure)
-    comments.insert(0, f"template={template}: {rec.get('description', '')}")
-    text = render_incar(tags, comments=comments)
-
-    want_kpoints = write_kpoints or kspacing is not None or kdensity is not None
-    want_suite = want_kpoints or write_potcar or write_poscar
-    paths = _resolve_output_paths(output, dry_run=dry_run, want_suite=want_suite)
-
-    struct = None
-    if structure:
-        struct = load_structure(structure)
-    elif want_kpoints or write_potcar or write_poscar:
+    if not structure:
         raise ValueError(
-            "structure file required for KPOINTS/POTCAR/POSCAR generation"
+            "vasp-gen now compiles through vasp_guard; pass a structure file "
+            "(POSCAR/CIF/XYZ) so POSCAR/POTCAR/ENCUT can be validated together"
         )
+    rec = templates[template]
+    from vasp_guard.compiler import compile_spec
 
-    kpts_obj = None
-    kpts_str = None
-    if want_kpoints:
-        assert struct is not None
-        kpts_obj = kpoints_from_structure(
-            struct, kspacing=kspacing, kdensity=kdensity, gamma=gamma,
-        )
-        kpts_str = str(kpts_obj)
-
-    potcar_obj = None
-    if write_potcar:
-        assert struct is not None
-        potcar_obj = potcar_from_structure(
-            struct, functional=potcar_functional,
-        )
-
-    written: dict[str, str] = {}
-
-    if verbose:
-        print(
-            f"[INFO] template={template} tags={len(tags)} "
-            f"kpoints={want_kpoints} potcar={write_potcar}",
-            file=sys.stderr,
-        )
-
-    # dry-run / stdout: INCAR to stdout; other artifacts only in JSON
-    if dry_run or paths["incar"] is None:
-        if not json_output:
-            sys.stdout.write(text)
-        payload = {
-            "template": template,
-            "description": rec.get("description", ""),
-            "tags": tags,
-            "incar": text,
-            "written": written,
-        }
-        if kpts_str is not None:
-            payload["kpoints"] = kpts_str
-        if write_potcar:
-            payload["potcar"] = (
-                f"(would write POTCAR for "
-                f"{[str(e) for e in struct.composition.elements]})"
-            )
-        if json_output:
-            print(json.dumps(payload, indent=2, ensure_ascii=False))
-        return payload
-
-    # write files
-    incar_path = Path(paths["incar"])  # type: ignore[arg-type]
-    incar_path.parent.mkdir(parents=True, exist_ok=True)
-    incar_path.write_text(text, encoding="utf-8")
-    written["INCAR"] = str(incar_path)
-
-    if kpts_obj is not None:
-        kp = Path(paths["kpoints"])  # type: ignore[arg-type]
-        kpts_obj.write_file(str(kp))
-        written["KPOINTS"] = str(kp)
-
-    if potcar_obj is not None:
-        pp = Path(paths["potcar"])  # type: ignore[arg-type]
-        potcar_obj.write_file(str(pp))
-        written["POTCAR"] = str(pp)
-
-    if write_poscar and struct is not None:
-        from pymatgen.io.vasp.inputs import Poscar
-
-        pp = Path(paths["poscar"])  # type: ignore[arg-type]
-        Poscar(struct).write_file(str(pp))
-        written["POSCAR"] = str(pp)
-
-    if verbose:
-        for k, v in written.items():
-            print(f"[INFO] wrote {k}: {v}", file=sys.stderr)
-
-    payload = {
-        "template": template,
-        "description": rec.get("description", ""),
-        "tags": tags,
-        "written": written,
-        "output": str(incar_path),
+    # Delegate the complete input suite to the domain compiler. Template tags
+    # that are not protected axes remain controlled overrides.
+    task = {"scf": "static", "scf_metal": "static", "relax": "relax_ions",
+            "band": "band"}.get(template, "static")
+    protected = {"ISPIN", "ENCUT", "IBRION", "NSW", "ISIF"}
+    controlled = {
+        k.upper(): v for k, v in rec.get("tags", {}).items() if k.upper() not in protected
     }
-    if json_output:
-        print(json.dumps(payload, indent=2, ensure_ascii=False))
-    return payload
+    controlled.update({k.strip().upper(): v for k, v in apply_overrides(
+        {}, sets=sets, spin=spin, cutoff=cutoff).items() if k.upper() not in protected})
+    spec: dict[str, Any] = {
+        "task": task, "overrides": controlled,
+        "spin": {"mode": "collinear" if spin == 2 else "nonmagnetic"},
+        "tuning": {"smearing": "metal" if template == "scf_metal" else "insulator"},
+        "kpoints": {"mode": "kspacing", "kspacing": kspacing} if kspacing is not None else {},
+    }
+    if kdensity is not None:
+        spec["kpoints"] = {"mode": "kspacing", "density": kdensity}
+    if gamma is False:
+        spec["kpoints"]["gamma"] = False
+
+    paths = _resolve_output_paths(output, dry_run=dry_run, want_suite=True)
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="vasp-gen-") as tmp:
+        target = paths["dir"] if paths["incar"] is not None else Path(tmp)
+        target.mkdir(parents=True, exist_ok=True)
+        source = Path(structure)
+        struct = load_structure(str(source))
+        from pymatgen.io.vasp.inputs import Poscar
+        Poscar(struct).write_file(str(target / "POSCAR"))
+        res = compile_spec(target, spec, dry_run_write=dry_run or paths["incar"] is None)
+        pf = res.get("preflight")
+        if pf is not None and not pf.get("ok"):
+            first = pf["errors"][0]
+            raise ValueError(f"vasp_guard preflight blocked generation: {first['code']}: {first['message']}")
+        tags = {k: _parse_tag_value(v) for k, v in res["tags"].items()}
+        text = res["incar_text"]
+        written: dict[str, str] = {}
+        if not (dry_run or paths["incar"] is None):
+            written["INCAR"] = str(paths["incar"])
+            for name in ("POSCAR", "KPOINTS", "POTCAR"):
+                if (target / name).is_file():
+                    written[name] = str(target / name)
+        payload = {"template": template, "description": rec.get("description", ""),
+                   "tags": tags, "written": written, "compiler": "vasp_guard.compiler",
+                   "preflight": res.get("preflight"), "rationale": res.get("rationale", [])}
+        if dry_run or paths["incar"] is None:
+            payload["incar"] = text
+            if not json_output:
+                sys.stdout.write(text)
+        else:
+            payload["output"] = str(paths["incar"])
+        if json_output:
+            print(json.dumps(make_envelope("ok", "Compiled with vasp_guard", artifacts=payload),
+                             indent=2, ensure_ascii=False))
+        return payload
 
 
 def cli(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
+    parser = AgentArgumentParser(
         prog="vasp-gen",
+        suggested_command="vasp-gen --list-templates --json",
         description=(
             "Generate VASP INCAR from templates; optional KPOINTS/POTCAR/POSCAR "
             "via pymatgen (POTCAR needs PMG_VASP_PSP_DIR)"
@@ -402,20 +388,17 @@ def cli(argv: list[str] | None = None) -> int:
     try:
         templates = _load_templates()
     except Exception as e:
-        print(json.dumps({
-            "error": f"Failed to load templates: {e}",
-            "suggestion": f"Check {TEMPLATES_PATH}",
-        }))
+        _cli_error(f"Failed to load templates: {e}", f"Check {TEMPLATES_PATH}")
         return 1
 
     if args.list_templates:
         if args.json_output:
-            print(json.dumps({
+            emit_envelope(make_envelope("ok", "Available templates", artifacts={
                 "templates": [
                     {"id": k, "description": v.get("description", "")}
                     for k, v in sorted(templates.items())
                 ]
-            }, indent=2, ensure_ascii=False))
+            }))
         else:
             print("Available templates:")
             for k, v in sorted(templates.items()):
@@ -438,7 +421,7 @@ def cli(argv: list[str] | None = None) -> int:
             cutoff=args.cutoff,
             dry_run=dry,
             output=args.output,
-            json_output=args.json_output,
+            json_output=True,
             verbose=args.verbose,
             kspacing=args.kspacing,
             kdensity=args.kdensity,
@@ -449,43 +432,22 @@ def cli(argv: list[str] | None = None) -> int:
             write_poscar=args.write_poscar,
         )
     except KeyError as e:
-        print(json.dumps({
-            "error": str(e),
-            "suggestion": "Use --list-templates to see ids",
-        }))
+        _cli_error(str(e), "Use --list-templates to see ids")
         return 1
     except FileNotFoundError as e:
-        print(json.dumps({
-            "error": str(e),
-            "suggestion": "Pass a valid structure path (POSCAR/CIF/XYZ)",
-        }))
+        _cli_error(str(e), "Pass a valid structure path (POSCAR/CIF/XYZ)")
         return 1
     except EnvironmentError as e:
-        print(json.dumps({
-            "error": str(e),
-            "suggestion": (
-                "pmg config --add PMG_VASP_PSP_DIR /path/to/POT_GGA_PAW_PBE "
-                "or export PMG_VASP_PSP_DIR; never commit POTCAR"
-            ),
-        }))
+        _cli_error(str(e), "Set PMG_VASP_PSP_DIR or VASP_PSP_DIR; never commit POTCAR")
         return 1
     except ValueError as e:
-        print(json.dumps({
-            "error": str(e),
-            "suggestion": "Check --kspacing/--kdensity and -s KEY=VALUE flags",
-        }))
+        _cli_error(str(e), "Check --kspacing/--kdensity and -s KEY=VALUE flags")
         return 1
     except ImportError as e:
-        print(json.dumps({
-            "error": f"pymatgen required for this feature: {e}",
-            "suggestion": 'pip install -e ".[omx]" or pip install pymatgen',
-        }))
+        _cli_error(f"pymatgen required for this feature: {e}", 'pip install -e ".[omx]" or pip install pymatgen')
         return 1
     except Exception as e:
-        print(json.dumps({
-            "error": f"vasp-gen failed: {e}",
-            "suggestion": "Check template, structure, and pymatgen install",
-        }))
+        _cli_error(f"vasp-gen failed: {e}", "Check template, structure, and pymatgen install")
         return 1
     return 0
 

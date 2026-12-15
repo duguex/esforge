@@ -120,7 +120,7 @@ def test_installed_wheel_exposes_plugin_entry_points(tmp_path):
         text=True,
         check=True,
     )
-    assert probe.stdout.strip() == "omx,vasp"
+    assert probe.stdout.strip() == "omx,orca_qc,vasp"
 
     cli = subprocess.run(
         [sys.executable, "-m", "dft_utils.cli", "--list-codes"],
@@ -130,6 +130,6 @@ def test_installed_wheel_exposes_plugin_entry_points(tmp_path):
         text=True,
         check=True,
     )
-    assert "Registered DFT codes (2):" in cli.stdout
     assert "vasp" in cli.stdout
     assert "omx" in cli.stdout
+    assert "orca_qc" in cli.stdout

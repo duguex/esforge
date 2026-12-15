@@ -1,6 +1,7 @@
 """CLI query tool for VASP INCAR tags and configurations."""
 
 import argparse
+from typing import Any
 import json
 import sys
 
@@ -32,6 +33,42 @@ from vasp_query._common import (
 )
 from vasp_query.processor import preprocess
 from dft_utils.embedding import EmbeddingDimError
+from dft_utils.agent_contract import make_envelope, emit_envelope
+from dft_utils.error import AgentArgumentParser
+
+
+def _emit(payload: Any) -> None:
+    """Emit every command result through the ADR-0012 envelope/v2 contract."""
+    if isinstance(payload, dict) and "error" in payload:
+        env = make_envelope(
+            "blocked", str(payload["error"]), error_code="QUERY_FAILED",
+            suggested_command=payload.get("suggestion") or "vasp-query tag ENCUT",
+            artifacts={k: v for k, v in payload.items() if k not in ("error", "suggestion")},
+        )
+    elif isinstance(payload, dict) and "hint" in payload:
+        env = make_envelope("ok", str(payload["hint"]), warnings=[str(payload["hint"])], artifacts=payload)
+    elif isinstance(payload, list):
+        env = make_envelope(
+            "ok", "VASP query completed",
+            artifacts={"results": payload, "count": len(payload)},
+        )
+    else:
+        env = make_envelope("ok", "VASP query completed", artifacts=payload)
+    emit_envelope(env)
+
+
+_JSON_PRINT = print
+
+
+def print(*args: Any, **kwargs: Any) -> None:  # type: ignore[override]
+    """Wrap JSON command results; keep maintenance command output textual."""
+    if len(args) == 1 and isinstance(args[0], str) and args[0].lstrip().startswith(("{", "[")):
+        try:
+            _emit(json.loads(args[0]))
+            return
+        except json.JSONDecodeError:
+            pass
+    _JSON_PRINT(*args, **kwargs)
 
 
 # ── Commands ──────────────────────────────────────────────────────────
@@ -64,19 +101,7 @@ def cmd_tag(args) -> int:
     cooccur = load_data(TAG_COOCCUR)
     result = query_tag(resolved, configs=configs, stats=stats, cooccur=cooccur)
 
-    if args.human:
-        print(format_tag_human(resolved))
-        c = result.get("configs")
-        if c and c.get("common_contexts"):
-            print(f"\n**典型配置 ({c['total']} 个样本)**:")
-            for ctx in c["common_contexts"][:3]:
-                pairs = "  ".join(f"{k}={v}" for k, v in ctx.items() if k != "count")
-                print(f"- {pairs}  ({ctx['count']} 次)")
-        s = result.get("stats")
-        if s:
-            print(f"\n**统计**: 频率 {s['frequency']}%  top: {', '.join(str(t['value']) for t in s['top_values'][:3])}")
-    else:
-        print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -103,21 +128,13 @@ def cmd_search(args) -> int:
         result["_match"] = "exact"
         if args.debug:
             result["_debug"] = get_debug_log()
-        if args.human:
-            print(f"## Tag: {resolved['title']} (exact match)\n")
-            print(format_tag_human(resolved))
-        else:
-            print(json.dumps(result, indent=2, ensure_ascii=False))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
 
     # Tier 1b: resolve_tag matched a file page
     if isinstance(resolved, dict) and resolved.get("_match") == "file":
         debug_log(f"  -> TIER 2: file page {resolved['title']}")
-        if args.human:
-            print(f"## File: {resolved['title']}\n")
-            print(resolved.get("summary", "")[:500])
-        else:
-            print(json.dumps(resolved, indent=2, ensure_ascii=False))
+        print(json.dumps(resolved, indent=2, ensure_ascii=False))
         return 0
 
     # (Tier 2 removed — dead code. resolve_tag with non_tag=non_tag already handles
@@ -135,18 +152,11 @@ def cmd_search(args) -> int:
             debug_log(f"  -> TIER 3: type filter '{args.type}' {before} -> {len(hybrid_results)}")
         if hybrid_results:
             debug_log(f"  -> TIER 3: {len(hybrid_results)} results from hybrid search")
-            if args.human:
-                print(f"## Search results for '{args.keyword}' ({len(hybrid_results)} found)\n")
-                for item in hybrid_results:
-                    tag_name = item.get("tag") or item.get("title", "?")
-                    print(f"**`{tag_name}`** ({item.get('type', '?')}, score={item.get('score', 0)})")
-                    print()
-            else:
-                result = {"query": args.keyword, "count": len(hybrid_results),
-                          "results": hybrid_results}
-                if args.debug:
-                    result["_debug"] = get_debug_log()
-                print(json.dumps(result, indent=2, ensure_ascii=False))
+            result = {"query": args.keyword, "count": len(hybrid_results),
+                      "results": hybrid_results}
+            if args.debug:
+                result["_debug"] = get_debug_log()
+            print(json.dumps(result, indent=2, ensure_ascii=False))
             return 0
         debug_log("  -> TIER 3: no results")
     except Exception as e:
@@ -217,16 +227,10 @@ def cmd_search(args) -> int:
         for r in results[:3]:
             debug_log(f"    #{results.index(r)}: {r.get('tag') or r.get('title','?')} score={r.get('score',0)}")
 
-    if args.human:
-        print(f"## Search results for '{args.keyword}' ({len(results)} found)\n")
-        for item in results:
-            print(format_search_item_human(item))
-            print()
-    else:
-        out = {"query": args.keyword, "count": len(results), "results": results}
-        if args.debug:
-            out["_debug"] = get_debug_log()
-        print(json.dumps(out, indent=2, ensure_ascii=False))
+    out = {"query": args.keyword, "count": len(results), "results": results}
+    if args.debug:
+        out["_debug"] = get_debug_log()
+    print(json.dumps(out, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -252,13 +256,7 @@ def cmd_hybrid(args) -> int:
     out = {"query": keyword, "count": len(results), "results": results}
     if args.debug:
         out["_debug"] = get_debug_log()
-    if args.human:
-        print(f"## Hybrid results for '{keyword}' ({len(results)})\n")
-        for item in results:
-            print(format_search_item_human(item))
-            print()
-    else:
-        print(json.dumps(out, indent=2, ensure_ascii=False))
+    print(json.dumps(out, indent=2, ensure_ascii=False))
     return 0 if results else 1
 
 
@@ -330,15 +328,7 @@ def cmd_rag(args) -> int:
         })
 
     out = {"query": keyword, "count": len(results), "results": results}
-    if args.human:
-        print(f"## RAG results for '{keyword}' ({len(results)})\n")
-        for r in results:
-            print(f"- **{r['title']}** (score={r['score']:.3f})")
-            if r.get("snippet"):
-                print(f"  {r['snippet'][:160]}")
-            print()
-    else:
-        print(json.dumps(out, indent=2, ensure_ascii=False))
+    print(json.dumps(out, indent=2, ensure_ascii=False))
     return 0 if results else 1
 
 
@@ -369,26 +359,14 @@ def cmd_stats(args) -> int:
         if top_k and top_k < len(entry.get("top_values", [])):
             entry = {**entry, "top_values": entry["top_values"][:top_k]}
 
-        if args.human:
-            print(format_stats_human({tag: entry}, tag))
-        else:
-            print(json.dumps({tag: entry}, indent=2, ensure_ascii=False))
+        print(json.dumps({tag: entry}, indent=2, ensure_ascii=False))
     else:
         all_tags = [
             {"tag": k, "count": v["count"], "frequency_pct": v["frequency"]}
             for k, v in stats.items()
         ]
         all_tags.sort(key=lambda x: -x["count"])
-        if args.human:
-            print(f"# Tag statistics ({len(all_tags)} tags)\n")
-            print(f"{'Tag':<20} {'Count':<8} {'Freq%':<8}")
-            print(f"{'-'*20} {'-'*8} {'-'*8}")
-            for t in all_tags[:40]:
-                print(f"{t['tag']:<20} {t['count']:<8} {t['frequency_pct']:<8}")
-            if len(all_tags) > 40:
-                print(f"\n... and {len(all_tags) - 40} more (use --json for full list)")
-        else:
-            print(json.dumps(all_tags, indent=2, ensure_ascii=False))
+        print(json.dumps(all_tags, indent=2, ensure_ascii=False))
 
     return 0
 
@@ -481,11 +459,7 @@ def cmd_list(args) -> int:
         return 1
 
     names = [entry["title"] for entry in index]
-    if args.human:
-        for name in names:
-            print(name)
-    else:
-        print(json.dumps({"count": len(names), "tags": names}, indent=2, ensure_ascii=False))
+    print(json.dumps({"count": len(names), "tags": names}, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -539,15 +513,7 @@ def cmd_fullwiki(args) -> int:
 
     title = args.title
     if title in full:
-        if args.human:
-            d = full[title]
-            print(f"# {title}\n")
-            print(d.get("content", ""))
-            url = d.get("url", "")
-            if url:
-                print(f"\n📎 {url}")
-        else:
-            print(json.dumps(full[title], indent=2, ensure_ascii=False))
+        print(json.dumps(full[title], indent=2, ensure_ascii=False))
     else:
         matches = [k for k in full if title.lower() in k.lower()]
         if matches:
@@ -560,7 +526,6 @@ def cmd_fullwiki(args) -> int:
 
 def cmd_cooccur(args) -> int:
     """Analyze co-occurrence of two tags in real INCAR configurations."""
-    import json as _json
     from collections import Counter
 
     tag_a = args.tag_a.upper()
@@ -568,7 +533,7 @@ def cmd_cooccur(args) -> int:
 
     incar_data = load_json(INCAR_DATA)
     if incar_data is None:
-        print(_json.dumps({"error": f"Cannot load {INCAR_DATA}."}))
+        print(json.dumps({"error": f"Cannot load {INCAR_DATA}."}))
         return 1
 
     total = len(incar_data)
@@ -624,39 +589,23 @@ def cmd_cooccur(args) -> int:
         "top_pairs": top_pairs(ab_pairs) if ab_pairs else [],
     }
 
-    if args.human:
-        print(f"## Co-occurrence: `{tag_a}` × `{tag_b}`\n")
-        print(f"**总配置数**: {total}")
-        print(f"**{tag_a} 出现**: {count_a} ({result['frequency_a_pct']}%)")
-        print(f"**{tag_b} 出现**: {count_b} ({result['frequency_b_pct']}%)")
-        print(f"**同时出现**: {count_both} ({result['cooccur_pct']}%)")
-        print(f"**Wiki 关联**: {'✅ 是' if wiki_related else '❌ 否'}")
-        if result["top_pairs"]:
-            print(f"\n**常见组合**:")
-            for p in result["top_pairs"]:
-                print(f"  {p['pair']} — {p['count']} 次")
-    else:
-        print(_json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
 
     return 0
 
 
 
-def _add_human_arg(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("-H", "--human", action="store_true", dest="human",
-                        help="Human-readable output (Markdown) instead of JSON")
-
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
+    parser = AgentArgumentParser(
         prog="vasp_query",
+        suggested_command="vasp-query tag ENCUT",
         description="VASP INCAR Tag Query Tool — agent-friendly CLI for querying VASP parameters",
     )
     parser.add_argument(
         "--version", action="version", version=f"%(prog)s {__import__('vasp_query').__version__}"
     )
 
-    parser.set_defaults(human=False, debug=False)
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
     # tag (+ keyword alias for CLI symmetry with omx-db)
@@ -665,7 +614,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="Look up a specific INCAR tag (alias: keyword)",
     )
     p_tag.add_argument("tag", help="Tag name (e.g., LEFG, ENCUT)")
-    _add_human_arg(p_tag)
     # search
     p_search = subparsers.add_parser("search", help="Search tags, wiki pages, and VASP file formats by keyword")
     p_search.add_argument("keyword", help="Search keyword")
@@ -673,13 +621,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_search.add_argument("-t", "--type", choices=["tag", "tutorial", "how_to", "best_practices", "faq", "reference", "other"],
                           help="Filter by result type")
     p_search.add_argument("--debug", action="store_true", help="Show intermediate search steps")
-    _add_human_arg(p_search)
 
     # stats
     p_stats = subparsers.add_parser("stats", help="Show tag statistics")
     p_stats.add_argument("tag", nargs="?", help="Tag name (omit to list all)")
     p_stats.add_argument("-k", "--top-k", type=int, help="Number of top values to show (default: all)")
-    _add_human_arg(p_stats)
 
     # incar
     p_incar = subparsers.add_parser("incar", help="Query INCAR configs by conditions")
@@ -692,7 +638,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     # list
     p_list = subparsers.add_parser("list", help="List all known tags")
-    _add_human_arg(p_list)
 
     # preprocess
     p_pre = subparsers.add_parser("preprocess", help="Parse wiki and data files into structured JSON")
@@ -701,7 +646,6 @@ def build_parser() -> argparse.ArgumentParser:
     # fetch
     p_fetch = subparsers.add_parser("fetch", help="Fetch latest VASP wiki data from vasp.at")
     p_fetch.add_argument("--check", action="store_true", help="Check remote for changes without downloading")
-    _add_human_arg(p_fetch)
 
     # fullwiki (+ section alias for CLI symmetry with omx-db)
     p_fw = subparsers.add_parser(
@@ -709,13 +653,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Get full wiki page content (alias: section)",
     )
     p_fw.add_argument("title", help="Wiki page title")
-    _add_human_arg(p_fw)
 
     # cooccur
     p_co = subparsers.add_parser("cooccur", help="Analyze co-occurrence of two tags in real INCAR configs")
     p_co.add_argument("tag_a", help="First tag")
     p_co.add_argument("tag_b", help="Second tag")
-    _add_human_arg(p_co)
 
     # hybrid (explicit; search already uses hybrid internally)
     p_hy = subparsers.add_parser(
@@ -724,7 +666,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_hy.add_argument("keyword", help="Search keyword")
     p_hy.add_argument("-n", "--limit", type=int, default=20, help="Max results")
     p_hy.add_argument("--debug", action="store_true", help="Show intermediate steps")
-    _add_human_arg(p_hy)
 
     # rag (semantic-only, mirrors omx-db rag)
     p_rag = subparsers.add_parser(
@@ -733,7 +674,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_rag.add_argument("keyword", help="Natural language query")
     p_rag.add_argument("-k", "--top-k", type=int, default=10, dest="top_k",
                        help="Number of hits (default: 10)")
-    _add_human_arg(p_rag)
 
 
 

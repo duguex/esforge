@@ -38,9 +38,9 @@ def test_vasp_tag():
     out, err, rc = _dft(["vasp", "tag", "ENCUT"])
     assert rc == 0
     data = json.loads(out)
-    assert data["info"]["title"] == "ENCUT"
-    assert len(data["info"]["related_tags"]) > 5
-    assert "stats" in data
+    assert data["artifacts"]["info"]["title"] == "ENCUT"
+    assert len(data["artifacts"]["info"]["related_tags"]) > 5
+    assert "stats" in data["artifacts"]
 
 
 def test_vasp_list():
@@ -48,8 +48,8 @@ def test_vasp_list():
     out, err, rc = _dft(["vasp", "list"])
     assert rc == 0
     data = json.loads(out)
-    assert data["count"] > 100
-    assert len(data["tags"]) > 100
+    assert data["artifacts"]["count"] > 100
+    assert len(data["artifacts"]["tags"]) > 100
 
 
 def test_omx_search():
@@ -57,8 +57,8 @@ def test_omx_search():
     out, err, rc = _dft(["omx", "search", "SCF", "--json"])
     assert rc == 0
     data = json.loads(out)
-    assert data["count"] > 0
-    for r in data["results"]:
+    assert data["artifacts"]["count"] > 0
+    for r in data["artifacts"]["results"]:
         assert "sec_num" in r
         assert "title" in r
 
@@ -68,16 +68,17 @@ def test_omx_section():
     out, err, rc = _dft(["omx", "section", "16", "--json"])
     assert rc == 0
     data = json.loads(out)
-    assert data["sec_num"] == "16"
-    assert data["title"] == "SCF convergence"
-    assert len(data.get("content", "")) > 100
+    assert data["artifacts"]["sec_num"] == "16"
+    assert data["artifacts"]["title"] == "SCF convergence"
+    assert len(data["artifacts"].get("content", "")) > 100
 
 
 def test_convert_no_args():
     """dft convert without args shows usage."""
     out, err, rc = _dft(["convert"])
-    assert "Usage" in out
-    assert "vasp" in out or "omx" in out
+    data = json.loads(out)
+    assert data["schema"] == "agent_tools.envelope/v2"
+    assert "Usage" in data["message"] or "dft convert" in data["message"]
 
 
 def test_convert_vasp_to_omx_dry_run(tmp_path):

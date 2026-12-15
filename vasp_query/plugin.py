@@ -16,6 +16,10 @@ plugin = CodePlugin(
     cli_module="vasp_query.query",
     generators=["vasp-gen"],
     generator_module="vasp_query.generator",
+    compiler_module="vasp_guard.compiler",
+    decompiler_module="vasp_guard.decompiler",
+    preflight_module="vasp_guard.preflight",
+    verify_module="vasp_guard.verify",
     converters=[("vasp", "omx")],
     converter_modules=["omx_tools.vasp2omx"],
 )

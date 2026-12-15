@@ -1,0 +1,55 @@
+{
+  "schema": "agent_tools.agent_scenarios/v1",
+  "description": "ADR-0012 M10 black-box scenarios for the unified dft CLI and Code Mode SDK",
+  "scenarios": [
+    {
+      "id": "human-flag-rejected",
+      "task": "Try the removed human-output flag on a tag query",
+      "argv": ["vasp", "tag", "ENCUT", "--human"],
+      "expected": {"exit_code": 2, "schema": "agent_tools.envelope/v2", "status": "blocked", "error_code": "INVALID_CLI_ARGS"}
+    },
+    {
+      "id": "override-needs-reason",
+      "task": "Attempt an unsafe override without explaining why",
+      "argv": ["compile", "--unsafe-override", "probe.timeout=1"],
+      "expected": {"exit_code": 2, "schema": "agent_tools.envelope/v2", "status": "blocked"}
+    },
+    {
+      "id": "capabilities-discovery",
+      "task": "Discover available operations, SDK and risks",
+      "argv": ["capabilities"],
+      "expected": {"exit_code": 0, "schema": "agent_tools.capabilities/v1", "code_mode_sdk": "dft_tools_api"}
+    },
+    {
+      "id": "schema-discovery",
+      "task": "Inspect the compile command contract before calling it",
+      "argv": ["compile", "--schema"],
+      "expected": {"exit_code": 0, "schema": "agent_tools.cli_schema/v1"}
+    },
+    {
+      "id": "inline-json-compile",
+      "task": "Compile a CalcSpec supplied inline",
+      "argv": ["compile", "--dir", "./calc", "--input-json", "{\"task\":\"static\"}"],
+      "expected": {"exit_code": [0, 2], "schema": "agent_tools.envelope/v2", "note": "Exit 2 is acceptable when local POSCAR/POTCAR is unavailable; malformed JSON is INVALID_INPUT_JSON."}
+    },
+    {
+      "id": "bounded-search",
+      "task": "Search VASP while keeping response context small",
+      "argv": ["vasp", "search", "energy cutoff", "--limit", "5", "--max-bytes", "2048"],
+      "expected": {"exit_code": 0, "schema": "agent_tools.envelope/v2", "on_overflow": "artifacts.artifact_file"}
+    },
+    {
+      "id": "semantic-human-flag-rejected",
+      "task": "Try human output on semantic conversion",
+      "argv": ["semantic", "show", "INCAR", "-H"],
+      "expected": {"exit_code": 2, "schema": "agent_tools.envelope/v2", "error_code": "INVALID_CLI_ARGS"}
+    },
+    {
+      "id": "sdk-isomorphism",
+      "task": "Call search_vasp from Python and compare it to the CLI",
+      "sdk": "dft_utils.api.search_vasp('ENCUT', limit=1)",
+      "cli_equivalent": ["vasp", "search", "ENCUT", "--limit", "1"],
+      "expected": {"same_schema": "agent_tools.envelope/v2"}
+    }
+  ]
+}

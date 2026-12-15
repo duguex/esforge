@@ -103,8 +103,9 @@ def test_dft_semantic_cli_show_and_roundtrip():
     )
     assert r.returncode == 0, r.stderr + r.stdout
     data = json.loads(r.stdout)
-    assert data["_version"]
-    assert data["data"]["physics"]["cutoff_eV"] == pytest.approx(400.0)
+    assert data["schema"] == "agent_tools.envelope/v2"
+    assert data["artifacts"]["_version"]
+    assert data["artifacts"]["data"]["physics"]["cutoff_eV"] == pytest.approx(400.0)
 
     r2 = subprocess.run(
         [sys.executable, "-m", "dft_utils.cli", "semantic", "roundtrip", str(incar)],
@@ -112,8 +113,8 @@ def test_dft_semantic_cli_show_and_roundtrip():
     )
     assert r2.returncode == 0, r2.stderr + r2.stdout
     rep = json.loads(r2.stdout)
-    assert rep["ok"] is True
-    assert rep["grade"] == "same_code_strict"
+    assert rep["artifacts"]["ok"] is True
+    assert rep["artifacts"]["grade"] == "same_code_strict"
 
 
 def test_dft_semantic_cross_cli():
@@ -124,8 +125,8 @@ def test_dft_semantic_cross_cli():
     )
     assert r.returncode == 0, r.stderr + r.stdout
     rep = json.loads(r.stdout)
-    assert rep["ok_core"] is True
-    assert rep["grade"] == "cross_code_lossy"
+    assert rep["artifacts"]["ok_core"] is True
+    assert rep["artifacts"]["grade"] == "cross_code_lossy"
 
 
 def test_dft_semantic_show_omx():
@@ -136,4 +137,4 @@ def test_dft_semantic_show_omx():
     )
     assert r.returncode == 0, r.stderr + r.stdout
     data = json.loads(r.stdout)
-    assert data["data"]["provenance"]["source_code"] == "openmx"
+    assert data["artifacts"]["data"]["provenance"]["source_code"] == "openmx"

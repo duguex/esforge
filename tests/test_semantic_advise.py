@@ -79,7 +79,8 @@ def test_cli_advise_fix():
     )
     assert r.returncode in (0, 1), r.stderr + r.stdout
     data = json.loads(r.stdout)
-    assert data.get("fixes_applied")
+    assert data["schema"] == "agent_tools.envelope/v2"
+    assert data["artifacts"]["fixes_applied"]
     assert Path(out).is_file()
     text = Path(out).read_text()
     assert "IBRION" in text

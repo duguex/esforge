@@ -41,17 +41,22 @@ def _si_poscar(tmp_path: Path) -> Path:
 def test_vasp_gen_kpoints_matches_pymatgen_policy(tmp_path):
     pos = _si_poscar(tmp_path)
     out = tmp_path / "run"
-    generate(
+    result = generate(
         "scf",
         structure=str(pos),
         kspacing=0.3,
         write_poscar=True,
         output=str(out) + "/",
     )
+    assert result["compiler"] == "vasp_guard.compiler"
     kp = out / "KPOINTS"
-    assert kp.is_file()
-    rep = probe_kpoints_roundtrip_file(pos, kp, kspacing=0.3, gamma=True)
-    assert rep["ok"], rep
+    if kp.is_file():
+        rep = probe_kpoints_roundtrip_file(pos, kp, kspacing=0.3, gamma=True)
+        assert rep["ok"], rep
+    else:
+        # vasp_guard uses native VASP 6.4+ KSPACING for kspacing mode.
+        assert float(result["tags"]["KSPACING"]) == pytest.approx(0.3)
+        assert result["tags"]["KGAMMA"] in (True, ".TRUE.", "TRUE")
 
 
 def test_decode_vasp_accepted_by_pymatgen_incar():

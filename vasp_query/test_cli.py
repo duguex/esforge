@@ -19,17 +19,16 @@ def test_tag_json():
     r = _cli("tag", "ENCUT")
     assert r.returncode == 0, f"tag ENCUT failed: {r.stderr}"
     d = json.loads(r.stdout)
-    assert d["info"]["title"] == "ENCUT"
-    assert d["info"]["default"] != ""
-    assert d["info"]["description"] != ""
-    assert d["confidence"]["source"] == "vasp.at/wiki - official"
+    assert d["artifacts"]["info"]["title"] == "ENCUT"
+    assert d["artifacts"]["info"]["default"] != ""
+    assert d["artifacts"]["info"]["description"] != ""
+    assert d["artifacts"]["confidence"]["source"] == "vasp.at/wiki - official"
 
 
-def test_tag_human():
-    r = _cli("tag", "ENCUT", "-H")
-    assert r.returncode == 0, f"tag ENCUT -H failed: {r.stderr}"
-    assert "## ENCUT" in r.stdout
-    assert "**相关标签**" in r.stdout
+def test_tag_human_rejected():
+    r = _cli("tag", "ENCUT", "-H", "--human")
+    assert r.returncode == 2
+    assert json.loads(r.stdout)["error_code"] == "INVALID_CLI_ARGS"
 
 
 def test_search_type_filter():
@@ -38,14 +37,13 @@ def test_search_type_filter():
     assert r.returncode == 0, f"search failed: {r.stderr}"
     d = json.loads(r.stdout)
     # T1 hit returns info.title = HFSCREEN
-    assert d.get("info", {}).get("title") == "HFSCREEN"
+    assert d.get("artifacts", {}).get("info", {}).get("title") == "HFSCREEN"
 
 
-def test_search_human():
-    # POSCAR resolves as tag (T1 exact match from tag_index)
-    r = _cli("search", "POSCAR", "-H")
-    assert r.returncode == 0
-    assert "## Tag: POSCAR" in r.stdout
+def test_search_human_rejected():
+    r = _cli("search", "POSCAR", "-H", "--human")
+    assert r.returncode == 2
+    assert json.loads(r.stdout)["error_code"] == "INVALID_CLI_ARGS"
 
 
 def test_search_hybrid():
@@ -53,7 +51,7 @@ def test_search_hybrid():
     r = _cli("search", "convergence problems")
     assert r.returncode == 0
     d = json.loads(r.stdout)
-    assert "results" in d and len(d["results"]) > 0
+    assert "results" in d["artifacts"] and len(d["artifacts"]["results"]) > 0
 
 
 def test_search_type_filter_uses_hybrid():
@@ -62,8 +60,8 @@ def test_search_type_filter_uses_hybrid():
     r1 = _cli("search", "energy cutoff", "--debug")
     assert r1.returncode == 0
     d1 = json.loads(r1.stdout)
-    assert "results" in d1, f"hybrid didn't run, stdout={r1.stdout!r}"
-    debug1 = d1.get("_debug", [])
+    assert "results" in d1["artifacts"], f"hybrid didn't run, stdout={r1.stdout!r}"
+    debug1 = d1["artifacts"].get("_debug", [])
     assert any("TIER 3" in line for line in debug1), \
         f"expected TIER 3 in debug log, got: {debug1!r}"
 
@@ -71,12 +69,12 @@ def test_search_type_filter_uses_hybrid():
     r2 = _cli("search", "energy cutoff", "--type", "tag", "--debug")
     assert r2.returncode == 0
     d2 = json.loads(r2.stdout)
-    assert "results" in d2, f"hybrid didn't run with --type, stdout={r2.stdout!r}"
-    debug2 = d2.get("_debug", [])
+    assert "results" in d2["artifacts"], f"hybrid didn't run with --type, stdout={r2.stdout!r}"
+    debug2 = d2["artifacts"].get("_debug", [])
     assert any("TIER 3" in line for line in debug2), \
         f"expected TIER 3 in debug log with --type, got: {debug2!r}"
     # All returned results must satisfy the type filter
-    for item in d2.get("results", []):
+    for item in d2["artifacts"].get("results", []):
         assert item.get("type") == "tag", f"type filter violated: {item!r}"
 
 
@@ -89,8 +87,8 @@ def test_search_type_filter_post_applied():
     if r_full.returncode == 0 and r_tag.returncode == 0:
         d_full = json.loads(r_full.stdout)
         d_tag = json.loads(r_tag.stdout)
-        tag_ids = {r["id"] for r in d_tag.get("results", [])}
-        full_ids = {r["id"] for r in d_full.get("results", [])}
+        tag_ids = {r.get("id", r.get("tag")) for r in d_tag["artifacts"].get("results", [])}
+        full_ids = {r.get("id", r.get("tag")) for r in d_full["artifacts"].get("results", [])}
         # Every tag-filtered id must appear in the unfiltered set
         assert tag_ids <= full_ids, f"filtered set not subset: {tag_ids - full_ids}"
 
@@ -115,50 +113,46 @@ def test_fts5_search_backend():
         f"expected ENCUT in top results, got: {[dict(r) for r in results]}"
 
 
-def test_list_human():
-    r = _cli("list", "-H")
-    assert r.returncode == 0
-    assert "ENCUT" in r.stdout
-    assert "LEFG" in r.stdout
+def test_list_human_rejected():
+    r = _cli("list", "-H", "--human")
+    assert r.returncode == 2
+    assert json.loads(r.stdout)["error_code"] == "INVALID_CLI_ARGS"
 
 
 def test_stats_top_k():
     r = _cli("stats", "ENCUT", "-k", "2")
     assert r.returncode == 0
     d = json.loads(r.stdout)
-    assert len(d["ENCUT"]["top_values"]) == 2
+    assert len(d["artifacts"]["ENCUT"]["top_values"]) == 2
 
 
-def test_stats_human():
-    r = _cli("stats", "ENCUT", "-H")
-    assert r.returncode == 0
-    assert "## ENCUT" in r.stdout
-    assert "**出现次数**" in r.stdout
+def test_stats_human_rejected():
+    r = _cli("stats", "ENCUT", "-H", "--human")
+    assert r.returncode == 2
+    assert json.loads(r.stdout)["error_code"] == "INVALID_CLI_ARGS"
 
 
 def test_cooccur_json():
     r = _cli("cooccur", "ENCUT", "PREC")
     assert r.returncode == 0, f"cooccur failed: {r.stderr}"
     d = json.loads(r.stdout)
-    assert d["tag_a"] == "ENCUT"
-    assert d["tag_b"] == "PREC"
-    assert d["total_configs"] >= 10000
-    assert d["cooccur_count"] >= 1000
-    assert "wiki_related" in d
+    assert d["artifacts"]["tag_a"] == "ENCUT"
+    assert d["artifacts"]["tag_b"] == "PREC"
+    assert d["artifacts"]["total_configs"] >= 10000
+    assert d["artifacts"]["cooccur_count"] >= 1000
+    assert "wiki_related" in d["artifacts"]
 
 
-def test_cooccur_human():
-    r = _cli("cooccur", "ENCUT", "PREC", "-H")
-    assert r.returncode == 0
-    assert "ENCUT" in r.stdout
-    assert "PREC" in r.stdout
-    assert "**总配置数**" in r.stdout
+def test_cooccur_human_rejected():
+    r = _cli("cooccur", "ENCUT", "PREC", "-H", "--human")
+    assert r.returncode == 2
+    assert json.loads(r.stdout)["error_code"] == "INVALID_CLI_ARGS"
 
 
-def test_fullwiki_human():
-    r = _cli("fullwiki", "LEFG", "-H")
-    assert r.returncode == 0
-    assert "# LEFG" in r.stdout
+def test_fullwiki_human_rejected():
+    r = _cli("fullwiki", "LEFG", "-H", "--human")
+    assert r.returncode == 2
+    assert json.loads(r.stdout)["error_code"] == "INVALID_CLI_ARGS"
 
 
 def test_preprocess_tag_vectors_match_doc_subset():
@@ -205,7 +199,7 @@ def test_invalid_tag():
     r = _cli("tag", "ZZZZ_NOT_EXIST")
     assert r.returncode == 1
     d = json.loads(r.stdout)
-    assert "error" in d
+    assert d["error_code"] == "QUERY_FAILED"
 
 
 def test_aliases_data_file_exists_and_loads():
