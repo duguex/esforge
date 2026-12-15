@@ -1,4 +1,7 @@
-"""Unified ``dft`` CLI — ADR-0012 pure-machine entry point for DFT tools."""
+"""Unified ``esforge`` CLI — ADR-0012 pure-machine entry point for DFT tools.
+
+``dft`` is a compatibility alias; ``vasp-guard`` remains the dedicated guard CLI.
+"""
 
 from __future__ import annotations
 
@@ -35,17 +38,18 @@ OUTPUT_FLAGS = ("--detail", "--limit", "--fields", "--max-bytes")
 
 def build_parser() -> argparse.ArgumentParser:
     parser = AgentArgumentParser(
-        prog="dft", suggested_command="dft capabilities",
-        description="DFT calculation toolchain — unified agent-ready CLI",
+        prog="esforge", suggested_command="esforge capabilities",
+        description="Electronic Structure Forge — unified agent-ready DFT toolchain",
+        epilog="Compatibility aliases: dft (this CLI), vasp-guard (dedicated guard CLI).",
     )
-    parser.add_argument("--version", action="version", version=f"dft-tools {PRODUCT_VERSION}")
+    parser.add_argument("--version", action="version", version=f"esforge {PRODUCT_VERSION}")
     parser.add_argument("--list-codes", action="store_true", help="List registered DFT code plugins")
     sub = parser.add_subparsers(dest="command", help="DFT code or operation")
     for name, plugin in sorted(list_all().items()):
         p = sub.add_parser(name, help=plugin.description)
         p.add_argument("args", nargs=argparse.REMAINDER)
     for name in ("convert", "semantic", "capabilities", *GUARD_COMMANDS):
-        p = sub.add_parser(name, suggested_command=f"dft {name} --schema")
+        p = sub.add_parser(name, suggested_command=f"esforge {name} --schema")
         p.add_argument("args", nargs=argparse.REMAINDER)
     return parser
 
@@ -53,9 +57,9 @@ def build_parser() -> argparse.ArgumentParser:
 def _cli_schema(command: str, argv: list[str]) -> dict[str, Any]:
     return {
         "schema": CLI_SCHEMA,
-        "tool": "dft",
+        "tool": "esforge",
         "command": command,
-        "usage": f"dft {command} [options]",
+        "usage": f"esforge {command} [options]",
         "accepted_flags": sorted(set(argv)),
         "input_json": command == "compile",
         "unsafe_override": command in ("compile", "preset", "preflight", "probe"),
@@ -73,7 +77,7 @@ def capabilities(compact: bool = False) -> dict[str, Any]:
             "human_only": False,
             "risk": {"read_only": not write, "destructive": False,
                      "idempotent": True, "open_world": network},
-            "examples": [f"dft {example or name}"],
+            "examples": [f"esforge {example or name}"],
         }
 
     commands = [
@@ -95,7 +99,7 @@ def capabilities(compact: bool = False) -> dict[str, Any]:
         cmd("semantic", "Semantic IR conversion, lint, advice and judge"),
     ]
     payload = {
-        "schema": CAPABILITIES_SCHEMA, "tool": "dft", "version": PRODUCT_VERSION,
+        "schema": CAPABILITIES_SCHEMA, "tool": "esforge", "version": PRODUCT_VERSION,
         "envelope_schema": "agent_tools.envelope/v2", "supports_unsafe_override": True,
         "code_mode_sdk": "dft_tools_api", "human_only": [], "commands": commands,
         "examples": [c["examples"][0] for c in commands],
@@ -116,7 +120,7 @@ def _extract(argv: list[str], key: str, default: Any = None) -> tuple[Any, list[
                 value = True
                 i += 1
             elif i + 1 >= len(argv):
-                raise ContractError("INVALID_CLI_ARGS", f"{key} requires a value", "dft capabilities")
+                raise ContractError("INVALID_CLI_ARGS", f"{key} requires a value", "esforge capabilities")
             else:
                 value = argv[i + 1]
                 i += 2
@@ -139,9 +143,9 @@ def _load_input_json(raw: str) -> tuple[Path, list[str]]:
     try:
         data = json.loads(text)
     except json.JSONDecodeError as exc:
-        raise ContractError("INVALID_INPUT_JSON", f"Invalid JSON input: {exc}", "dft compile --help") from exc
+        raise ContractError("INVALID_INPUT_JSON", f"Invalid JSON input: {exc}", "esforge compile --help") from exc
     if not isinstance(data, dict):
-        raise ContractError("INVALID_INPUT_JSON", "CalcSpec JSON must be an object", "dft compile --help")
+        raise ContractError("INVALID_INPUT_JSON", "CalcSpec JSON must be an object", "esforge compile --help")
     with tempfile.NamedTemporaryFile(mode="w", suffix=".json", encoding="utf-8", delete=False) as fh:
         json.dump(data, fh)
         return Path(fh.name), ["--spec", fh.name]
@@ -153,7 +157,7 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
     from dft_utils.convert import convert
 
     if not argv:
-        return 0, "dft capabilities"
+        return 0, "esforge capabilities"
     command, rest = argv[0], argv[1:]
     if rest and rest[0] == "--":
         rest = rest[1:]
@@ -175,10 +179,10 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
                 except ImportError:
                     pass
         if not rest:
-            return 0, "dft convert <src:dst> <input> [structure] [-o output]"
+            return 0, "esforge convert <src:dst> <input> [structure] [-o output]"
         spec = rest[0]
         if ":" not in spec:
-            raise ContractError("INVALID_CONVERSION", f"Expected src:dst, got {spec!r}", "dft convert vasp:omx INCAR POSCAR")
+            raise ContractError("INVALID_CONVERSION", f"Expected src:dst, got {spec!r}", "esforge convert vasp:omx INCAR POSCAR")
         src, dst = spec.split(":", 1)
         extras: dict[str, Any] = {}
         positional: list[str] = []
@@ -196,7 +200,7 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
         result = convert(src, dst, positional[0] if positional else "",
                          structure_path=positional[1] if len(positional) > 1 else "", **extras)
         if result is None:
-            raise ContractError("NO_CONVERTER", f"No converter found for {src} -> {dst}", "dft capabilities")
+            raise ContractError("NO_CONVERTER", f"No converter found for {src} -> {dst}", "esforge capabilities")
         return 0, json.dumps(result, ensure_ascii=False, default=str)
     if command == "semantic":
         from omx_tools.semantic.cli import main as semantic_main
@@ -218,7 +222,7 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
             raise ContractError(
                 "INVALID_CLI_ARGS",
                 f"Code plugin {command!r} does not declare a CLI module",
-                "dft capabilities",
+                "esforge capabilities",
             )
         import importlib
         mod = importlib.import_module(module)
@@ -227,7 +231,7 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
             raise ContractError(
                 "INVALID_CLI_ARGS",
                 f"Code plugin module {module!r} has no main() or cli()",
-                "dft capabilities",
+                "esforge capabilities",
             )
         old = sys.argv[:]
         sys.argv = [module, *entry_args]
@@ -239,7 +243,7 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
         finally:
             sys.argv = old
         return int(code or 0), capture.getvalue()
-    raise ContractError("INVALID_CLI_ARGS", f"Unknown command: {command}", "dft capabilities")
+    raise ContractError("INVALID_CLI_ARGS", f"Unknown command: {command}", "esforge capabilities")
 
 
 def _normalize_output(code: int, text: str, command: str) -> int:
@@ -253,18 +257,18 @@ def _normalize_output(code: int, text: str, command: str) -> int:
     if isinstance(payload, dict) and "error" in payload:
         env = make_envelope(
             "blocked", str(payload["error"]), error_code="TOOL_ERROR",
-            suggested_command=payload.get("suggestion") or f"dft {command} --schema",
+            suggested_command=payload.get("suggestion") or f"esforge {command} --schema",
             artifacts={k: v for k, v in payload.items() if k not in ("error", "suggestion")},
         )
     elif isinstance(payload, list):
-        env = make_envelope("ok", f"dft {command} completed",
+        env = make_envelope("ok", f"esforge {command} completed",
                             artifacts={"results": payload, "count": len(payload)})
     elif isinstance(payload, (dict, list)):
-        env = make_envelope("ok", f"dft {command} completed", artifacts=payload)
+        env = make_envelope("ok", f"esforge {command} completed", artifacts=payload)
     else:
-        env = make_envelope("ok" if code == 0 else "failed", payload or f"dft {command} completed",
+        env = make_envelope("ok" if code == 0 else "failed", payload or f"esforge {command} completed",
                             error_code=None if code == 0 else "TOOL_FAILED",
-                            suggested_command=None if code == 0 else f"dft {command} --schema",
+                            suggested_command=None if code == 0 else f"esforge {command} --schema",
                             artifacts={"output": payload})
     emit_envelope(env)
     return code
@@ -276,14 +280,14 @@ def _apply_budget(payload: dict[str, Any], args: list[str]) -> None:
     fields, args = _extract(args, "--fields")
     max_raw, args = _extract(args, "--max-bytes", str(DEFAULT_OUTPUT_MAX_BYTES))
     if detail not in ("summary", "full"):
-        raise ContractError("INVALID_CLI_ARGS", "--detail must be summary or full", "dft audit-tree --schema")
+        raise ContractError("INVALID_CLI_ARGS", "--detail must be summary or full", "esforge audit-tree --schema")
     try:
         limit = int(limit_raw) if limit_raw is not None else None
         max_bytes = int(max_raw)
     except ValueError as exc:
-        raise ContractError("INVALID_CLI_ARGS", "--limit/--max-bytes must be integers", "dft audit-tree --schema") from exc
+        raise ContractError("INVALID_CLI_ARGS", "--limit/--max-bytes must be integers", "esforge audit-tree --schema") from exc
     if limit is not None and limit < 0:
-        raise ContractError("INVALID_CLI_ARGS", "--limit must be non-negative", "dft audit-tree --schema")
+        raise ContractError("INVALID_CLI_ARGS", "--limit must be non-negative", "esforge audit-tree --schema")
     artifacts = payload.get("artifacts", {})
     if isinstance(artifacts, dict):
         if detail == "summary":
@@ -312,7 +316,7 @@ def main(argv: list[str] | None = None) -> int:
     raw = list(sys.argv[1:] if argv is None else argv)
     # Intercept schema without asking delegated parsers to understand it.
     if "--schema" in raw:
-        emit_envelope(_cli_schema(raw[0] if raw else "dft", raw))
+        emit_envelope(_cli_schema(raw[0] if raw else "esforge", raw))
         return 0
     args = parser.parse_args(raw if len(raw) < 2 else [raw[0], "--", *raw[1:]])
     rest = list(getattr(args, "args", []) or [])
@@ -340,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
             parsed = parse_unsafe_overrides(
                 overrides, reason,
                 allowed_keys={"probe.skip_preflight", "probe.timeout", "audit_tree.max_depth"},
-                tool="dft", command=args.command, standard_command=f"dft {args.command} --help",
+                tool="esforge", command=args.command, standard_command=f"esforge {args.command} --help",
             )
             if args.command == "probe":
                 if "probe.skip_preflight" in parsed:
@@ -350,7 +354,7 @@ def main(argv: list[str] | None = None) -> int:
         input_json, rest = _extract(rest, "--input-json")
         if input_json is not None:
             if args.command != "compile":
-                raise ContractError("INVALID_CLI_ARGS", "--input-json is supported on compile", "dft compile --schema")
+                raise ContractError("INVALID_CLI_ARGS", "--input-json is supported on compile", "esforge compile --schema")
             spec_path, spec_args = _load_input_json(input_json)
             rest.extend(spec_args)
         with_output_flags = args.command == "audit-tree" or (
@@ -384,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
         return exc.exit_code
     except (OSError, ValueError, ImportError) as exc:
         emit_envelope(make_envelope("blocked", str(exc), error_code="TOOL_INPUT_ERROR",
-                                    suggested_command=f"dft {args.command} --schema"))
+                                    suggested_command=f"esforge {args.command} --schema"))
         return 2
 
 

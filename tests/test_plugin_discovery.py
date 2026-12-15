@@ -97,7 +97,7 @@ def test_installed_wheel_exposes_plugin_entry_points(tmp_path):
         capture_output=True,
         text=True,
     )
-    wheel = next(wheelhouse.glob("dft_tools-*.whl"))
+    wheel = next(wheelhouse.glob("esforge-*.whl"))
     subprocess.run(
         [sys.executable, "-m", "pip", "install", "--no-deps", "--target", str(target), str(wheel)],
         check=True,
@@ -112,7 +112,9 @@ def test_installed_wheel_exposes_plugin_entry_points(tmp_path):
             sys.executable,
             "-c",
             "from importlib import metadata; "
-            "print(','.join(sorted(ep.name for ep in metadata.entry_points(group='dft_tools.plugins'))))",
+            "print(','.join(sorted(ep.name for ep in metadata.entry_points(group='dft_tools.plugins')))); "
+            "print(','.join(sorted(ep.name for ep in metadata.entry_points(group='console_scripts') "
+            "if ep.name in {'esforge', 'dft', 'vasp-guard'})))",
         ],
         cwd=tmp_path,
         env={**env, "PYTHONPATH": str(target)},
@@ -120,7 +122,7 @@ def test_installed_wheel_exposes_plugin_entry_points(tmp_path):
         text=True,
         check=True,
     )
-    assert probe.stdout.strip() == "omx,orca_qc,vasp"
+    assert probe.stdout.strip() == "omx,orca_qc,vasp\ndft,esforge,vasp-guard"
 
     cli = subprocess.run(
         [sys.executable, "-m", "dft_utils.cli", "--list-codes"],

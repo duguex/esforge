@@ -3,7 +3,7 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dft-tools"
+name = "esforge"
 version = "0.4.0"
 description = "DFT knowledge, input generation, conversion, and advice on existing inputs (VASP + OpenMX)"
 requires-python = ">=3.10"
@@ -34,7 +34,8 @@ omx-db = "omx_tools.database:cli"
 omx-gen = "omx_tools.generator:cli"
 vasp2omx = "omx_tools.vasp2omx:cli"
 omp2vasp = "omx_tools.omp2vasp:cli"
-# unified CLI
+# unified CLI (dft is a compatibility alias)
+esforge = "dft_utils.cli:main"
 dft = "dft_utils.cli:main"
 vasp-guard = "vasp_guard.cli:main"
 

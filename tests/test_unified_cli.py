@@ -1,4 +1,4 @@
-"""Tests for the unified dft CLI (dft_utils.cli)."""
+"""Tests for the unified esforge CLI (dft_utils.cli)."""
 
 import json
 import subprocess
@@ -6,24 +6,24 @@ import sys
 from pathlib import Path
 
 
-def _dft(args: list[str]) -> tuple[str, str, int]:
-    """Run dft CLI and return (stdout, stderr, exit_code)."""
+def _esforge(args: list[str]) -> tuple[str, str, int]:
+    """Run esforge CLI and return (stdout, stderr, exit_code)."""
     cmd = [sys.executable, "-m", "dft_utils.cli"] + args
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
     return r.stdout, r.stderr, r.returncode
 
 
 def test_version():
-    """dft --version returns version string."""
-    out, err, rc = _dft(["--version"])
+    """esforge --version returns version string."""
+    out, err, rc = _esforge(["--version"])
     assert rc == 0
-    assert "dft-tools" in out
-    assert "0.3.0" in out
+    assert "esforge" in out
+    assert "0.4.0" in out
 
 
 def test_list_codes():
-    """dft --list-codes shows registered plugins."""
-    out, err, rc = _dft(["--list-codes"])
+    """esforge --list-codes shows registered plugins."""
+    out, err, rc = _esforge(["--list-codes"])
     assert rc == 0
     assert "vasp" in out
     assert "omx" in out
@@ -34,8 +34,8 @@ def test_list_codes():
 
 
 def test_vasp_tag():
-    """dft vasp tag ENCUT returns valid tag info."""
-    out, err, rc = _dft(["vasp", "tag", "ENCUT"])
+    """esforge vasp tag ENCUT returns valid tag info."""
+    out, err, rc = _esforge(["vasp", "tag", "ENCUT"])
     assert rc == 0
     data = json.loads(out)
     assert data["artifacts"]["info"]["title"] == "ENCUT"
@@ -44,8 +44,8 @@ def test_vasp_tag():
 
 
 def test_vasp_list():
-    """dft vasp list returns tag list."""
-    out, err, rc = _dft(["vasp", "list"])
+    """esforge vasp list returns tag list."""
+    out, err, rc = _esforge(["vasp", "list"])
     assert rc == 0
     data = json.loads(out)
     assert data["artifacts"]["count"] > 100
@@ -53,8 +53,8 @@ def test_vasp_list():
 
 
 def test_omx_search():
-    """dft omx search SCF --json returns search results."""
-    out, err, rc = _dft(["omx", "search", "SCF", "--json"])
+    """esforge omx search SCF --json returns search results."""
+    out, err, rc = _esforge(["omx", "search", "SCF", "--json"])
     assert rc == 0
     data = json.loads(out)
     assert data["artifacts"]["count"] > 0
@@ -64,8 +64,8 @@ def test_omx_search():
 
 
 def test_omx_section():
-    """dft omx section 16 returns section content."""
-    out, err, rc = _dft(["omx", "section", "16", "--json"])
+    """esforge omx section 16 returns section content."""
+    out, err, rc = _esforge(["omx", "section", "16", "--json"])
     assert rc == 0
     data = json.loads(out)
     assert data["artifacts"]["sec_num"] == "16"
@@ -74,15 +74,15 @@ def test_omx_section():
 
 
 def test_convert_no_args():
-    """dft convert without args shows usage."""
-    out, err, rc = _dft(["convert"])
+    """esforge convert without args shows usage."""
+    out, err, rc = _esforge(["convert"])
     data = json.loads(out)
     assert data["schema"] == "agent_tools.envelope/v2"
-    assert "Usage" in data["message"] or "dft convert" in data["message"]
+    assert "Usage" in data["message"] or "esforge convert" in data["message"]
 
 
 def test_convert_vasp_to_omx_dry_run(tmp_path):
-    """dft convert vasp:omx accepts remainder args and runs the converter."""
+    """esforge convert vasp:omx accepts remainder args and runs the converter."""
     import os
     import textwrap
 
@@ -130,14 +130,33 @@ def test_convert_vasp_to_omx_dry_run(tmp_path):
 
 
 def test_unknown_code():
-    """dft nonexistent shows error (argparse exits with 2 on invalid choice)."""
-    out, err, rc = _dft(["nonexistent", "tag", "ENCUT"])
+    """esforge nonexistent shows error (argparse exits with 2 on invalid choice)."""
+    out, err, rc = _esforge(["nonexistent", "tag", "ENCUT"])
     assert rc == 2
 
 
+def test_capabilities_identity_and_examples():
+    """Capabilities identify esforge and use its canonical command name."""
+    out, err, rc = _esforge(["capabilities"])
+    assert rc == 0
+    data = json.loads(out)
+    assert data["tool"] == "esforge"
+    assert data["version"] == "0.4.0"
+    assert all(example.startswith("esforge ") for example in data["examples"])
+
+
+def test_cli_schema_identity():
+    """Machine-readable CLI schema identifies esforge."""
+    out, err, rc = _esforge(["vasp", "--schema"])
+    assert rc == 0
+    data = json.loads(out)
+    assert data["tool"] == "esforge"
+    assert data["usage"] == "esforge vasp [options]"
+
+
 def test_help():
-    """dft --help or no args shows help."""
-    out, err, rc = _dft([])
+    """esforge --help or no args shows help."""
+    out, err, rc = _esforge([])
     assert "usage:" in out.lower()
     assert "vasp" in out
     assert "omx" in out

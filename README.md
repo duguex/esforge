@@ -1,4 +1,6 @@
-# DFT Tools — Knowledge, Inputs, Advice for DFT Codes
+# esforge — Electronic Structure Forge
+
+Knowledge, inputs, and advice for DFT codes.
 
 Bridge **natural language / agents** to DFT **knowledge**, **input generation**, **cross-code conversion**, and **advice on existing inputs**. **VASP** and **OpenMX** are first-class; the layout extends to QE, CASTEP, etc.
 
@@ -8,9 +10,15 @@ Bridge **natural language / agents** to DFT **knowledge**, **input generation**,
 |------|----------------|-----------------|
 | **Know** | Query manuals/wiki/tags without inventing parameters | `vasp-query`, `omx-db` |
 | **Generate** | Templates → INCAR / `.dat` (+ optional KPOINTS/POTCAR) | `vasp-gen`, `omx-gen` |
-| **Convert** | VASP ↔ OpenMX via semantic IR | `vasp2omx`, `omp2vasp`, `dft convert` |
-| **Advise** | Review **existing** inputs; lint + **knowledge-backed** suggestions; optional safe fix loop | `dft semantic advise` / `gen-advise` |
-| **Self-consistent map** | VASP ⇄ semantic ⇄ OpenMX under declared equivalence | `dft semantic roundtrip` / `cross` |
+| **Convert** | VASP ↔ OpenMX via semantic IR | `vasp2omx`, `omp2vasp`, `esforge convert` |
+| **Advise** | Review **existing** inputs; lint + **knowledge-backed** suggestions; optional safe fix loop | `esforge semantic advise` / `gen-advise` |
+| **Self-consistent map** | VASP ⇄ semantic ⇄ OpenMX under declared equivalence | `esforge semantic roundtrip` / `cross` |
+
+**esforge** (Electronic Structure Forge) is the project and primary unified CLI name.
+`dft` remains a compatibility alias for the same CLI, and `vasp-guard` remains the
+dedicated VASP guard CLI. The standalone `vasp-*`, `omx-*`, and conversion commands
+remain available.
+
 **Not a DFT engine** (does not run VASP/OpenMX). Heavy workflows stay with **pymatgen / vaspkit / pydefect** (GT + checklist).
 
 ```
@@ -42,8 +50,8 @@ vasp_query  omx_tools
 
 | Code | Package | Knowledge | Input gen | Conversion | Advise existing inputs |
 |------|---------|-----------|-----------|------------|------------------------|
-| **VASP** | `vasp_query/` + semantic | tags + wiki + configs | `vasp-gen` | vasp2omx | `dft semantic lint` |
-| **OpenMX** | `omx_tools/` | manual DB + examples | `omx-gen` | omp2vasp | `dft semantic lint-omx` |
+| **VASP** | `vasp_query/` + semantic | tags + wiki + configs | `vasp-gen` | vasp2omx | `esforge semantic lint` |
+| **OpenMX** | `omx_tools/` | manual DB + examples | `omx-gen` | omp2vasp | `esforge semantic lint-omx` |
 
 ## Architecture for adding a new DFT code
 
@@ -59,6 +67,13 @@ Shared infrastructure (`dft_utils/`) handles: version envelope, debug logging, J
 ## Quick start
 
 ```bash
+# Primary unified CLI; `dft` is a compatibility alias
+esforge capabilities
+esforge vasp tag ENCUT
+esforge preflight --dir ./calc
+# dft capabilities                  # compatibility alias
+# vasp-guard capabilities           # dedicated guard CLI
+
 # Knowledge
 vasp-query search "energy cutoff for transition metals"
 vasp-query rag "hybrid functional ENCUT"
@@ -66,15 +81,15 @@ omx-db rag "how to tune SCF mixing for metallic systems"
 omx-db example Kerker --json
 
 # Advise loop (lint → knowledge → optional safe fix)
-dft semantic advise INCAR
-dft semantic advise INCAR --fix -o INCAR.fixed
-dft semantic gen-advise -t scf_metal
-dft semantic lint INCAR                # rules only
+esforge semantic advise INCAR
+esforge semantic advise INCAR --fix -o INCAR.fixed
+esforge semantic gen-advise -t scf_metal
+esforge semantic lint INCAR                # rules only
 
 # Semantic IR
-dft semantic show INCAR
-dft semantic roundtrip INCAR
-dft semantic cross INCAR
+esforge semantic show INCAR
+esforge semantic roundtrip INCAR
+esforge semantic cross INCAR
 
 # Generate / convert
 vasp-gen POSCAR -t relax --kspacing 0.3 -o calc/
@@ -109,7 +124,7 @@ pip install -e ".[all]"                # everything
 ## Project structure
 
 ```
-dft-tools/
+esforge/
 ├── dft_utils/          # shared: version, debug_log, die_json
 ├── vasp_query/         # VASP package
 ├── omx_tools/          # OpenMX package

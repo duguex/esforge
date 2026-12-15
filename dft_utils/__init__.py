@@ -17,7 +17,7 @@ from typing import Any
 
 # Data envelope compatibility version.  Keep independent from the product
 # release and semantic IR schema versions.
-PRODUCT_VERSION = "0.3.0"
+PRODUCT_VERSION = "0.4.0"
 DATA_VERSION = "0.3.0"
 
 
