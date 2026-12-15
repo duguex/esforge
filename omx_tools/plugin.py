@@ -19,5 +19,7 @@ plugin = CodePlugin(
     converters=[("omx", "vasp")],
     converter_modules=["omx_tools.omp2vasp"],
     semantic_module="omx_tools.semantic.cli",
+    compiler_module="omx_tools.compiler",
+    preflight_module="omx_tools.preflight",
 )
 register(plugin)

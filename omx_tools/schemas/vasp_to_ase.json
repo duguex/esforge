@@ -24,9 +24,11 @@
       "note": "semantic preserve for VASP round-trip; OpenMX metal intent uses template ElectronicTemperature"
     },
     "SIGMA": {
-      "omx_key": "vasp_sigma",
-      "convert": "passthrough",
-      "note": "semantic preserve (eV); not the same unit as OpenMX ElectronicTemperature"
+      "omx_key": "scf_electronictemperature",
+      "convert": "sigma_to_temp",
+      "reverse_convert": "temp_to_sigma",
+      "preserve_key": "vasp_sigma",
+      "note": "SIGMA (eV) → scf.ElectronicTemperature (K) = SIGMA / 8.617333262e-5; exact eV preserved in vasp_sigma for same-code round-trip"
     },
     "NSW": {
       "omx_key": "md_maxiter",
@@ -103,7 +105,8 @@
     "GGA": {
       "omx_key": "scf_xctype",
       "convert": "xc",
-      "reverse_convert": "xc_rev"
+      "reverse_convert": "xc_rev",
+      "note": "GGA=PE/PBE → GGA-PBE; PS is PBEsol and has no OpenMX scf.XcType (emits XC_PBESOL_UNSUPPORTED, never silently GGA-PBE)"
     },
     "LOPTICS": {
       "omx_key": null,
@@ -135,10 +138,34 @@
       "note": "lossy many-to-one for OpenMX; exact ALGO in vasp_algo for round-trip"
     },
     "MAGMOM": {
+      "omx_key": "openmx_magmom",
+      "convert": "magmom",
+      "note": "per-atom initial magnetic moments → Atoms.SpeciesAndCoordinates columns 6/7 (up/down) with scf.SpinPolarization On; warns if unrepresentable"
+    },
+    "LDAU": {
+      "omx_key": "openmx_ldau",
+      "convert": "ldau",
+      "note": "DFT+U group: LDAUTYPE=2 (Dudarev) → scf.Hubbard.U on, scf.DFTU.Type 1, <Hubbard.U.values> with U_eff=LDAUU-LDAUJ; other LDAUTYPE values warn"
+    },
+    "LDAUTYPE": {
       "omx_key": null,
       "convert": null,
-      "note": "use Atoms.Cont.Orbitals for spin initialization",
-      "drop": true
+      "note": "handled with the LDAU group via openmx_ldau; only LDAUTYPE=2 is representable"
+    },
+    "LDAUL": {
+      "omx_key": null,
+      "convert": null,
+      "note": "handled with the LDAU group via openmx_ldau (0=s,1=p,2=d,3=f)"
+    },
+    "LDAUU": {
+      "omx_key": null,
+      "convert": null,
+      "note": "handled with the LDAU group via openmx_ldau (U in eV)"
+    },
+    "LDAUJ": {
+      "omx_key": null,
+      "convert": null,
+      "note": "handled with the LDAU group via openmx_ldau (J in eV; effective U = LDAUU - LDAUJ)"
     },
     "IVDW": {
       "omx_key": null,

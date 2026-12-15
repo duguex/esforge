@@ -7,6 +7,11 @@ from pathlib import Path
 
 from omx_tools._utils import load_json, auto_kgrid, die_json
 from omx_tools.intent import CalculationIntent
+from omx_tools.mapping import (
+    VALID_OPENMX_XC,
+    build_hubbard_rows,
+    expand_magmom_for_atoms,
+)
 
 PKG_DIR = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = PKG_DIR / "schemas" / "keywords.json"
@@ -21,6 +26,29 @@ def to_ase_key(openmx_key: str, schema: dict) -> str:
             return entry["ase_key"]
     parts = openmx_key.split(".")
     return "_".join(parts).lower()
+
+
+def _postprocess_dat_content(content: str, dftu_type: object = None) -> str:
+    """Strip System.CurrentDirectory and insert scf.DFTU.Type when needed."""
+    lines = [
+        line for line in content.split("\n")
+        if not line.strip().startswith("System.CurrentDirectory")
+    ]
+    if dftu_type is not None and not any(
+        line.strip().startswith("scf.DFTU.Type") for line in lines
+    ):
+        insert_at = len(lines)
+        for i, line in enumerate(lines):
+            if line.strip().startswith("scf.Hubbard.U"):
+                insert_at = i + 1
+                break
+        else:
+            for i, line in enumerate(lines):
+                if line.strip().startswith("<Hubbard.U.values"):
+                    insert_at = i
+                    break
+        lines.insert(insert_at, f"scf.DFTU.Type        {dftu_type}")
+    return "\n".join(lines)
 
 
 def _add_shorthand_units(params: dict) -> None:
@@ -147,6 +175,80 @@ def write_dat(
     if not os.path.isdir(vps_dir):
         die_json(f"VPS directory not found at {vps_dir}", json_output=json_output)
 
+    # ── Phase-2 semantic fixes (Issue #26) ───────────────────────────────
+    # GGA=PS is PBEsol, which OpenMX has no scf.XcType for. Never silently
+    # substitute GGA-PBE: warn explicitly and use the template default.
+    xc_override = params.get("scf_xctype")
+    if xc_override is not None and str(xc_override).upper() not in {
+        v.upper() for v in VALID_OPENMX_XC
+    }:
+        base_xc = template["keywords"].get("scf_xctype", "GGA-PBE")
+        xc_norm = str(xc_override).strip().upper()
+        if "PBESOL" in xc_norm or xc_norm in ("PS", "GGA-PS"):
+            print(
+                "[WARN] XC_PBESOL_UNSUPPORTED: VASP GGA=PS (PBEsol) has no "
+                "OpenMX scf.XcType; using template default "
+                f"{base_xc!r} with explicit warning.",
+                file=sys.stderr,
+            )
+        else:
+            print(
+                f"[WARN] XC_UNSUPPORTED: scf.XcType={xc_override!r} is not "
+                f"supported by OpenMX; using template default {base_xc!r}.",
+                file=sys.stderr,
+            )
+        params["scf_xctype"] = base_xc
+
+    atom_symbols = list(atoms.get_chemical_symbols())
+
+    # MAGMOM: per-atom initial up/down electron counts in the coordinate block.
+    magmom_raw = params.pop("openmx_magmom", None)
+    if magmom_raw is not None:
+        moments = expand_magmom_for_atoms(magmom_raw, atom_symbols)
+        if moments is None:
+            print(
+                f"[WARN] MAGMOM_UNREPRESENTABLE: MAGMOM={magmom_raw!r} cannot be "
+                f"represented as collinear up/down counts for {len(atoms)} atoms.",
+                file=sys.stderr,
+            )
+        else:
+            atoms.set_initial_magnetic_moments(moments)
+            if str(params.get("scf_spinpolarization", "")).lower() != "nc":
+                params["scf_spinpolarization"] = "On"
+
+    # LDAU: Dudarev (LDAUTYPE=2) → scf.Hubbard.U on +
+    # scf.DFTU.Type 1 + <Hubbard.U.values> block.
+    ldau_spec = params.pop("openmx_ldau", None)
+    explicit_dftu_type = params.pop("scf_dftu_type", None)
+    dftu_type_to_insert = explicit_dftu_type
+    if isinstance(ldau_spec, dict):
+        if ldau_spec.get("enabled"):
+            ldautype = ldau_spec.get("ldautype", 2)
+            if ldautype != 2:
+                print(
+                    f"[WARN] LDAU_UNSUPPORTED: LDAUTYPE={ldautype} is not the "
+                    "Dudarev simplified form (LDAUTYPE=2 -> scf.DFTU.Type 1); "
+                    "Hubbard.U block omitted.",
+                    file=sys.stderr,
+                )
+            else:
+                species_order = list(dict.fromkeys(atom_symbols))
+                rows, _per_species, issues = build_hubbard_rows(
+                    species_order,
+                    ldau_spec.get("l_values"),
+                    ldau_spec.get("u_values"),
+                    ldau_spec.get("j_values"),
+                )
+                if rows is None or issues:
+                    print(
+                        "[WARN] LDAU_UNREPRESENTABLE: " + "; ".join(issues),
+                        file=sys.stderr,
+                    )
+                else:
+                    params["scf_hubbard_u"] = True
+                    params["hubbard_u_values"] = rows
+                    dftu_type_to_insert = 1
+
     # ASE shorthand keys for unit conversion
     _add_shorthand_units(params)
 
@@ -164,11 +266,7 @@ def write_dat(
             dat_path = os.path.join(tmpdir, f"{stem}.dat")
             with open(dat_path) as f:
                 content = f.read()
-        content = "\n".join(
-            l
-            for l in content.split("\n")
-            if not l.strip().startswith("System.CurrentDirectory")
-        )
+        content = _postprocess_dat_content(content, dftu_type_to_insert)
         sys.stdout.write(content)
         if verbose:
             print("(dry-run: printed to stdout)", file=sys.stderr)
@@ -184,13 +282,11 @@ def write_dat(
             import shutil
             shutil.move(written, out_path)
         with open(out_path) as f:
-            lines = f.readlines()
-        kept = [
-            l for l in lines if not l.strip().startswith("System.CurrentDirectory")
-        ]
-        if len(kept) != len(lines):
+            content = f.read()
+        processed = _postprocess_dat_content(content, dftu_type_to_insert)
+        if processed != content:
             with open(out_path, "w") as f:
-                f.writelines(kept)
+                f.write(processed)
         if verbose:
             print(f"Written: {out_path}", file=sys.stderr)
 

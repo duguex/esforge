@@ -16,7 +16,7 @@ from dft_utils.ir import (
     Provenance,
     SemanticIR,
     Smearing,
-    gga_to_xc,
+    _xc_from_gga,
     ibrion_to_motion,
     ismear_to_method,
     ispin_to_spin,
@@ -59,8 +59,11 @@ def encode_vasp(
     except (TypeError, ValueError):
         ibrion = None
 
+    gga_raw = src.get("GGA")
     physics = Physics(
-        xc=gga_to_xc(src.get("GGA")),
+        # Keep the neutral v0.4 token (GGA=PS → "pbesol") instead of the
+        # legacy gga_to_xc alias that collapses PS to PBE.
+        xc=_xc_from_gga(gga_raw) if gga_raw is not None else None,
         spin=ispin_to_spin(ispin_i),
         ispin=ispin_i,
         nupdown=float(src["NUPDOWN"]) if "NUPDOWN" in src else None,
@@ -99,10 +102,18 @@ def encode_vasp(
     # Also stash ICHARG if present
     if "ICHARG" in src:
         native_vasp.setdefault("ICHARG", src["ICHARG"])
+    # Tags without dedicated v0.3 Physics fields are restored verbatim by
+    # decode_vasp from code_native (same-code only; never compile overrides).
+    for tag in ("MAGMOM", "LDAU", "LDAUTYPE", "LDAUL", "LDAUU", "LDAUJ"):
+        if tag in src:
+            native_vasp.setdefault(tag, src[tag])
 
     notes: list[str] = []
     if "ALGO" in src:
         notes.append("ALGO stored exactly in electronics_algo.vasp_algo")
+    for warning in report.get("warnings") or []:
+        code = warning.get("code", "CONVERSION_WARNING")
+        notes.append(f"WARN {code}: {warning.get('message', '')}")
 
     ir = SemanticIR(
         calc_class=calc_class,  # type: ignore[arg-type]
