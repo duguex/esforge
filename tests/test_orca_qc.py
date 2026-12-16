@@ -218,16 +218,16 @@ def test_preflight_missing_simple_and_coordinates(tmp_path):
     assert any("coordinate block" in error for error in report["errors"])
 
 
-@pytest.mark.parametrize("replacement,error", [
-    ("nprocs 4", "nprocs 0"), ("nprocs 4", "nprocs nope"), ("2000", "100"),
-    ("2000", "70000"),
+@pytest.mark.parametrize("old,new", [
+    ("nprocs 4", "nprocs 0"), ("nprocs 4", "nprocs nope"),
+    ("\n  2000\n", "\n  100\n"), ("\n  2000\n", "\n  70000\n"),
 ])
-def test_preflight_resource_checks(tmp_path, replacement, error):
-    text = SAMPLE.replace(*replacement) if replacement[0] == "nprocs 4" else SAMPLE.replace(replacement[0], error)
-    write_input(tmp_path, text)
+def test_preflight_resource_checks(tmp_path, monkeypatch, old, new):
+    monkeypatch.setenv("ORCA_MAX_TOTAL_MB", "1000000")
+    write_input(tmp_path, SAMPLE.replace(old, new))
     report = preflight.run_preflight(tmp_path)
-    if error == "nprocs 0" or error == "nprocs nope":
-        assert not report["ok"]
+    if new.startswith("nprocs"):
+        assert not report["ok"], report
     else:
         assert report["ok"] and report["warnings"], report
 
@@ -239,6 +239,186 @@ def test_preflight_conflicting_simple_keywords(tmp_path, first, second):
     report = preflight.run_preflight(tmp_path)
     assert not report["ok"]
     assert any("conflicting" in error for error in report["errors"])
+
+
+@pytest.mark.parametrize("method,xc", [
+    ("B3LYP", "b3lyp"), ("wB97X-D3", "wb97x_d3"), ("wB97X-D4", "wb97x_d4"),
+    ("B2PLYP", "b2plyp"), ("PWPB95", "pwpb95"), ("DSD-PBEB95", "dsd_pbeb95"),
+    ("DLPNO-CCSD(T)", "dlpno_ccsd_t"), ("NEVPT2", "nevpt2"), ("CASSCF", "casscf"),
+    ("SC-NEVPT2", "nevpt2"), ("FIC-NEVPT2", "nevpt2"), ("DLPNO-NEVPT2", "nevpt2"),
+])
+def test_advanced_method_parse_compile_round_trip(tmp_path, method, xc):
+    write_input(tmp_path, f"! {method} def2-TZVP\n* xyz 0 1\nHe 0 0 0\n*\n")
+    original = parser.decompile(tmp_path)
+    assert original.physics.xc == xc
+    assert not original.overrides
+    assert original.code_native.orca_qc["basis"] == "def2-TZVP"
+    restored = CalcIR.from_envelope(original.to_envelope())
+    assert restored == original
+    compiler.compile(restored, tmp_path, structure=[("He", 0, 0, 0)])
+    again = parser.decompile(tmp_path)
+    assert again.physics.xc == xc
+    assert method in again.code_native.orca_qc["simple"]
+    assert again.code_native.orca_qc["simple"][0] == method
+
+
+@pytest.mark.parametrize("xc,keyword", [
+    ("wb97x_d3", "wB97X-D3"), ("wb97x_d4", "wB97X-D4"),
+    ("b2plyp", "B2PLYP"), ("pwpb95", "PWPB95"), ("dsd_pbeb95", "DSD-PBEB95"),
+    ("dlpno_ccsd_t", "DLPNO-CCSD(T)"), ("nevpt2", "NEVPT2"), ("casscf", "CASSCF"),
+])
+def test_compiler_advanced_method_keywords(tmp_path, xc, keyword):
+    ir = CalcIR(physics={"xc": xc})
+    path = compiler.compile(ir, tmp_path, structure=[("He", 0, 0, 0)])
+    assert path.read_text().splitlines()[0].split()[1] == keyword
+
+
+@pytest.mark.parametrize("keyword", [
+    "B3LYP", "wB97X-D3", "wB97X-D4", "B2PLYP", "PWPB95", "DSD-PBEB95",
+    "DLPNO-CCSD(T)", "NEVPT2", "CASSCF", "UKS", "UHF", "HFC", "ZFS",
+])
+def test_compiler_protects_advanced_method_keywords(tmp_path, keyword):
+    with pytest.raises(ValueError, match="protected"):
+        compiler.compile(CalcIR(overrides={"orca_simple": [keyword]}), tmp_path,
+                         structure=[("He", 0, 0, 0)])
+
+
+@pytest.mark.parametrize("block", ["eprnmr", "casscf", "mdci", "elprop", "rel", "tddft"])
+def test_parse_additional_native_blocks(tmp_path, block):
+    parsed = parser.parse_input_text(f"! PBE\n%{block}\n  value 1\nend\n* xyz 0 1\nHe 0 0 0\n*\n")
+    assert parsed.blocks[block] == [block, "value 1"]
+
+
+HFC_INPUT = """! UKS PBE0 def2-TZVP HFC
+%eprnmr
+  Nuclei = all O { aiso, adip, aorb }
+  Nuclei = 1 { D, DSOC, DTensor }
+end
+* xyz 0 3
+O 0 0 0
+*
+"""
+
+
+@pytest.mark.parametrize("spin_keyword", ["UKS", "UHF"])
+@pytest.mark.parametrize("task_keyword,task", [("HFC", "hyperfine"), ("ZFS", "zfs")])
+def test_open_shell_hfc_zfs_native_round_trip(tmp_path, spin_keyword, task_keyword, task):
+    write_input(tmp_path, HFC_INPUT.replace("UKS", spin_keyword).replace("HFC", task_keyword))
+    original = parser.decompile(tmp_path)
+    assert original.task == task
+    assert original.physics.spin.mode == "collinear"
+    assert original.physics.spin.nupdown == 1.0
+    assert original.code_native.orca_qc["blocks"]["eprnmr"][1] == "Nuclei = all O { aiso, adip, aorb }"
+    compiler.compile(CalcIR.from_envelope(original.to_envelope()), tmp_path,
+                     structure=[("O", 0, 0, 0)])
+    text = (tmp_path / "orca.inp").read_text()
+    assert f"! PBE0 def2-TZVP {task_keyword} {spin_keyword}" in text
+    assert "* xyz 0 3" in text
+    assert "%eprnmr" in text and "DTensor" in text and "aorb" in text
+    again = parser.decompile(tmp_path)
+    assert again.task == original.task and again.physics == original.physics
+    assert again.code_native.orca_qc["blocks"]["eprnmr"] == original.code_native.orca_qc["blocks"]["eprnmr"]
+    assert set(again.code_native.orca_qc["simple"]) == set(original.code_native.orca_qc["simple"])
+
+
+@pytest.mark.parametrize("method", ["B2PLYP", "PWPB95", "DSD-PBEB95", "DLPNO-CCSD(T)"])
+def test_preflight_correlated_methods_require_auxiliary_basis(tmp_path, method):
+    write_input(tmp_path, f"! {method} def2-TZVP\n* xyz 0 1\nHe 0 0 0\n*\n")
+    report = preflight.run_preflight(tmp_path)
+    assert not report["ok"]
+    assert any("auxiliary basis" in error for error in report["errors"])
+    assert report["suggestions"][0]["code"] == "ORCA_MISSING_AUX_BASIS"
+    assert "AutoAux" in report["suggestions"][0]["suggested_command"]
+
+
+@pytest.mark.parametrize("keyword,aux", [
+    ("RIJCOSX", "def2/J"), ("RIJK", "def2/JK"), ("RI-JK", "def2/J"),
+    ("RI-MP2", "def2-TZVP/C"), ("B2PLYP", "def2-TZVP/C"),
+    ("DLPNO-CCSD(T)", "cc-pVTZ/C"), ("PWPB95", "AutoAux"),
+    ("DSD-PBEB95", "AutoAux"),
+])
+def test_preflight_accepts_matching_auxiliary_basis(tmp_path, keyword, aux):
+    write_input(tmp_path, f"! {keyword} def2-TZVP {aux}\n* xyz 0 1\nHe 0 0 0\n*\n")
+    assert preflight.run_preflight(tmp_path)["ok"], preflight.run_preflight(tmp_path)
+
+
+@pytest.mark.parametrize("keyword", ["RIJCOSX", "RIJK", "RI-JK", "RI-MP2"])
+def test_preflight_ri_methods_require_auxiliary_basis(tmp_path, keyword):
+    write_input(tmp_path, f"! PBE {keyword} def2-SVP\n* xyz 0 1\nHe 0 0 0\n*\n")
+    report = preflight.run_preflight(tmp_path)
+    assert not report["ok"] and any("auxiliary basis" in error for error in report["errors"])
+
+
+def test_preflight_total_memory_budget(tmp_path, monkeypatch):
+    monkeypatch.setenv("ORCA_MAX_TOTAL_MB", "16000")
+    write_input(tmp_path, SAMPLE.replace("nprocs 4", "nprocs 4").replace("\n  2000\n", "\n  5000\n"))
+    report = preflight.run_preflight(tmp_path)
+    assert not report["ok"]
+    assert report["summary"]["requested_total_mb"] == 20000
+    assert any("20000 MB total" in error and "4000 MB per rank" in error for error in report["errors"])
+    write_input(tmp_path, SAMPLE.replace("\n  2000\n", "\n  4000\n"))
+    assert preflight.run_preflight(tmp_path)["ok"]
+
+
+@pytest.mark.parametrize("method", ["NEVPT2", "CASSCF", "SC-NEVPT2", "FIC-NEVPT2"])
+def test_preflight_casscf_requires_active_space(tmp_path, method):
+    write_input(tmp_path, f"! {method} def2-TZVP\n* xyz 0 1\nHe 0 0 0\n*\n")
+    report = preflight.run_preflight(tmp_path)
+    assert report["ok"] and any("%casscf active space" in warning for warning in report["warnings"])
+    assert report["suggestions"][0]["code"] == "ORCA_MISSING_ACTIVE_SPACE"
+    write_input(tmp_path, f"! {method} def2-TZVP\n%casscf\n  nel 2\n  norb 2\nend\n* xyz 0 1\nHe 0 0 0\n*\n")
+    assert not any("%casscf active space" in warning for warning in preflight.run_preflight(tmp_path)["warnings"])
+
+
+@pytest.mark.parametrize("keyword", ["HFC", "ZFS"])
+def test_preflight_hfc_zfs_guidance(tmp_path, keyword):
+    write_input(tmp_path, HFC_INPUT.replace("HFC", keyword))
+    report = preflight.run_preflight(tmp_path)
+    assert report["ok"]
+    assert any("core-property/relativistic basis" in warning for warning in report["warnings"])
+    write_input(tmp_path, HFC_INPUT.replace("HFC", keyword).replace("%eprnmr\n  Nuclei = all O { aiso, adip, aorb }\n  Nuclei = 1 { D, DSOC, DTensor }\nend\n", ""))
+    report = preflight.run_preflight(tmp_path)
+    assert report["ok"] and any("without %eprnmr" in warning for warning in report["warnings"])
+    assert any(item["code"] == "ORCA_MISSING_EPRNMR" for item in report["suggestions"])
+
+
+def test_preflight_open_shell_parity_and_closed_shell_uks(tmp_path):
+    write_input(tmp_path, HFC_INPUT.replace("* xyz 0 3", "* xyz 0 2"))
+    report = preflight.run_preflight(tmp_path)
+    assert not report["ok"] and any("parity mismatch" in error for error in report["errors"])
+    write_input(tmp_path, HFC_INPUT.replace("* xyz 0 3", "* xyz 0 1").replace("O 0 0 0", "He 0 0 0"))
+    report = preflight.run_preflight(tmp_path)
+    assert report["ok"] and any("closed-shell" in warning for warning in report["warnings"])
+
+
+def test_preflight_nevpt2_selected_in_casscf_block(tmp_path):
+    write_input(tmp_path, "! PBE def2-TZVP\n%casscf\n  nel 2\n  norb 2\n  PTMethod SC_NEVPT2\nend\n* xyz 0 1\nHe 0 0 0\n*\n")
+    report = preflight.run_preflight(tmp_path)
+    assert report["ok"]
+    write_input(tmp_path, "! PBE def2-TZVP\n%casscf\n  PTMethod SC_NEVPT2\nend\n* xyz 0 1\nHe 0 0 0\n*\n")
+    report = preflight.run_preflight(tmp_path)
+    assert any("NEVPT2 needs a %casscf active space" in warning for warning in report["warnings"])
+
+
+def test_casscf_active_space_native_round_trip(tmp_path):
+    text = "! CASSCF def2-TZVP\n%casscf\n  nel 2\n  norb 2\n  mult 1\n  nroots 1\nend\n* xyz 0 1\nHe 0 0 0\n*\n"
+    write_input(tmp_path, text)
+    ir = parser.decompile(tmp_path)
+    compiler.compile(ir, tmp_path, structure=[("He", 0, 0, 0)])
+    parsed = parser.parse_input(tmp_path / "orca.inp")
+    assert parsed.blocks["casscf"] == ir.code_native.orca_qc["blocks"]["casscf"]
+    assert preflight.run_preflight(tmp_path)["ok"], preflight.run_preflight(tmp_path)
+
+
+def test_compiler_rejects_malformed_native_restoration_snapshot(tmp_path):
+    ir = CalcIR(code_native={"orca_qc": {"simple": ["PBE"], "blocks": {
+        "eprnmr": ["eprnmr", "end", "* xyz 0 1"],
+    }}})
+    with pytest.raises(ValueError, match="section marker"):
+        compiler.compile(ir, tmp_path, structure=[("He", 0, 0, 0)])
+    ir = CalcIR(code_native={"orca_qc": {"basis": "def2-SVP * xyz 0 1"}})
+    with pytest.raises(ValueError, match="basis-set"):
+        compiler.compile(ir, tmp_path, structure=[("He", 0, 0, 0)])
 
 
 def test_markdown_chunks_by_heading_and_fence():

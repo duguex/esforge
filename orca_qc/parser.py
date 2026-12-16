@@ -1,8 +1,9 @@
 """Parse ORCA 7 simple-input files into the cross-code ``CalcIR``.
 
 This is a deterministic structural parser, not an ORCA execution frontend.
-Unknown keywords are retained in ``provenance.unmapped`` and native blocks
-are recorded only as a read-only provenance snapshot, never compile input.
+Unknown keywords are retained in ``provenance.unmapped``. Native blocks and
+ORCA-specific simple keywords are stored in ``code_native.orca_qc`` for
+explicit same-code restoration; they never become compile ``overrides``.
 """
 
 from __future__ import annotations
@@ -20,16 +21,24 @@ _XC_ALIASES = {
     "pbe": "pbe", "pbe0": "pbe0", "rpbe": "rpbe", "b-lyp": "blyp",
     "blyp": "blyp", "tpssh": "tpssh", "m06l": "m06l", "r2scan": "r2scan",
     "r2scan-3c": "r2scan_3c", "hse06": "hse06", "b3lyp": "b3lyp",
+    "wb97x-d3": "wb97x_d3", "wb97x-d4": "wb97x_d4", "b2plyp": "b2plyp",
+    "pwpb95": "pwpb95", "dsd-pbeb95": "dsd_pbeb95",
+    "dlpno-ccsd(t)": "dlpno_ccsd_t", "dlpno-ccsd(t1)": "dlpno_ccsd_t1",
+    "nevpt2": "nevpt2", "sc-nevpt2": "nevpt2", "fic-nevpt2": "nevpt2",
+    "dlpno-nevpt2": "nevpt2", "casscf": "casscf",
     "pbeh3c": "pbeh3c", "lda": "lda",
 }
 _TASK_ALIASES = {
     "opt": "relax_ions", "optts": "relax_ions", "freq": "freq",
     "numfreq": "freq", "tightopt": "relax_ions", "verytightopt": "relax_ions",
-    "sp": "static", "md": "md",
+    "sp": "static", "md": "md", "hfc": "hyperfine", "zfs": "zfs",
 }
 _VDW_ALIASES = {"d3": "d3", "d3bj": "d3bj", "d4": "d4"}
 _TIGHT_TOKENS = {"tightscf", "tightopt", "verytightscf", "verytightopt"}
-_NATIVE_BLOCK_NAMES = {"pal", "maxcore", "scf", "geom", "md", "freq", "basis", "cpcm"}
+_NATIVE_BLOCK_NAMES = {
+    "pal", "maxcore", "scf", "geom", "md", "freq", "basis", "cpcm",
+    "eprnmr", "casscf", "mdci", "elprop", "rel", "tddft",
+}
 
 
 @dataclass
@@ -175,15 +184,16 @@ def _tokens_match(token: str, candidates: set[str]) -> bool:
 def _is_basis_token(token: str) -> bool:
     low = token.lower()
     return bool(re.match(r"^(def2|cc-|aug-cc|lanl|sarc|ma-def|zora-def|pcseg|def-|sto|dunn|m02|m06|6-31|loose)", low)
-                or low in {"svp", "tzvp", "dz", "tz", "qz", "minis"})
+                or low in {"svp", "tzvp", "dz", "tz", "qz", "minis", "autoaux"})
 
 
 def decompile(calc_dir: Path, input_name: str = "orca.inp", **kwargs: Any) -> CalcIR:
     """Extract code-neutral calculation intent from ``orca.inp``.
 
     Extra keyword arguments are accepted for plugin API symmetry and ignored.
-    Native ``%`` blocks are snapshotted in provenance, never emitted as
-    compiler overrides. ``structure_ref`` points at the inline structure only
+    Native ``%`` blocks and ORCA-specific simple tokens are retained as a
+    read-only ``code_native.orca_qc`` restoration snapshot. They are never
+    compile overrides. ``structure_ref`` points at the inline structure only
     when the original file is available; coordinates remain in the source.
     """
     calc_dir = Path(calc_dir)
@@ -194,11 +204,13 @@ def decompile(calc_dir: Path, input_name: str = "orca.inp", **kwargs: Any) -> Ca
     task = "static"
     basis: str | None = None
     extras: list[str] = []
+    method_tokens: list[str] = []
     accuracy = "tight" if any(_tokens_match(t, _TIGHT_TOKENS) for t in parsed.simple) else "standard"
     for token in parsed.simple:
         low = token.lower()
         if low in _XC_ALIASES:
             xc = _XC_ALIASES[low]
+            method_tokens.append(token)
         elif low in _TASK_ALIASES:
             new_task = _TASK_ALIASES[low]
             if task != "static" and new_task != task:
@@ -215,16 +227,24 @@ def decompile(calc_dir: Path, input_name: str = "orca.inp", **kwargs: Any) -> Ca
             basis = token
         else:
             extras.append(token)
+    if len({token.lower() for token in method_tokens}) > 1:
+        raise ValueError("conflicting ORCA XC/method keywords: " + " ".join(method_tokens))
     mult = parsed.multiplicity if parsed.multiplicity is not None else 1
     spin_mode = "off" if mult == 1 else "collinear"
+    native: dict[str, Any] = {
+        "simple": list(parsed.simple),
+        "blocks": {name: list(lines) for name, lines in parsed.blocks.items()},
+    }
+    if basis:
+        native["basis"] = basis
     provenance_notes = []
     if extras:
         provenance_notes.append("unmapped ORCA simple-input tokens: " + " ".join(extras))
-    if parsed.blocks:
-        provenance_notes.append("ORCA native snapshot (provenance only): " +
-                                json.dumps(parsed.blocks, sort_keys=True, ensure_ascii=False))
     if basis:
         provenance_notes.append("ORCA basis set: " + basis)
+    if parsed.blocks:
+        provenance_notes.append("ORCA native same-code restoration snapshot: " +
+                                json.dumps(parsed.blocks, sort_keys=True, ensure_ascii=False))
     return CalcIR.model_validate({
         "schema": "dft_calc_ir", "version": "0.4.0", "system": path.stem,
         "task": task, "structure_ref": str(path) if parsed.atoms else parsed.xyz_file,
@@ -238,4 +258,5 @@ def decompile(calc_dir: Path, input_name: str = "orca.inp", **kwargs: Any) -> Ca
             "unmapped": extras,
             "notes": provenance_notes,
         },
+        "code_native": {"orca_qc": native},
     })

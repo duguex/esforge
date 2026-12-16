@@ -3,18 +3,34 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Sequence
 
 from dft_utils.ir import CalcIR
 
-from .parser import Atom, _is_basis_token, parse_input
+from .parser import Atom, _NATIVE_BLOCK_NAMES, _XC_ALIASES, _is_basis_token, parse_input
 
 _TASK_KEYWORDS = {
     "static": "", "relax_ions": "Opt", "relax_cell": "Opt",
-    "freq": "Freq", "md": "MD",
+    "freq": "Freq", "md": "MD", "hyperfine": "HFC", "zfs": "ZFS",
 }
-_XC_KEYWORDS = {"pbe": "PBE", "pbe0": "PBE0", "r2scan": "r2SCAN", "hse06": "HSE06"}
+_XC_KEYWORDS = {
+    "pbe": "PBE", "pbe0": "PBE0", "r2scan": "r2SCAN", "hse06": "HSE06",
+    "rpbe": "RPBE", "blyp": "BLYP", "tpssh": "TPSSH", "m06l": "M06L",
+    "r2scan_3c": "r2SCAN-3c", "b3lyp": "B3LYP", "pbeh3c": "PBEh-3c", "lda": "LDA",
+    "wb97x_d3": "wB97X-D3", "wb97x_d4": "wB97X-D4",
+    "b2plyp": "B2PLYP", "pwpb95": "PWPB95", "dsd_pbeb95": "DSD-PBEB95",
+    "dlpno_ccsd_t": "DLPNO-CCSD(T)", "dlpno_ccsd_t1": "DLPNO-CCSD(T1)",
+    "nevpt2": "NEVPT2", "casscf": "CASSCF",
+}
+# Native simple-input flags that may be restored losslessly alongside typed
+# intent. Core task/method/basis keywords are reconstructed from the IR instead.
+_RESTORABLE_SIMPLE = {
+    "uks", "uhf", "rks", "rhf", "rijcosx", "rijk", "ri-jk", "ri-mp2",
+    "ri-mp2rijk", "tddft", "eprnmr", "slowconv", "loosescf", "normalconv",
+    "veryslowconv", "verystrongscf", "strongscf", "smallscf", "normalscf",
+}
 _VDW_KEYWORDS = {"none": "", "d3": "D3", "d3bj": "D3BJ", "d4": "D4"}
 _PROTECTED_OVERRIDES = {
     "xc", "method", "basis", "task", "opt", "freq", "charge", "multiplicity",
@@ -23,7 +39,10 @@ _PROTECTED_OVERRIDES = {
 }
 _CORE_SIMPLE = (
     {"opt", "optts", "freq", "numfreq", "sp", "md", "tightopt", "verytightopt",
-     "pbe", "pbe0", "r2scan", "hse06", "d3", "d3bj", "d4"}
+     "pbe", "pbe0", "r2scan", "hse06", "d3", "d3bj", "d4",
+     "b3lyp", "wb97x-d3", "wb97x-d4", "b2plyp", "pwpb95", "dsd-pbeb95",
+     "dlpno-ccsd(t)", "dlpno-ccsd(t1)", "nevpt2", "sc-nevpt2", "fic-nevpt2",
+     "dlpno-nevpt2", "casscf", "uks", "uhf", "hfc", "zfs"}
     | _PROTECTED_OVERRIDES
 )
 
@@ -91,17 +110,83 @@ def _multiplicity(ir: CalcIR) -> int:
     return rounded
 
 
+def _native_snapshot(ir: CalcIR) -> dict[str, Any]:
+    """Return validated ORCA-owned restoration data, never overrides.
+
+    The nested snapshot is treated as untrusted input: only known scientific
+    block names and non-core simple tokens are accepted, and block terminators
+    or section markers cannot escape their block.
+    """
+    raw = ir.code_native.orca_qc
+    if not isinstance(raw, Mapping):
+        raise ValueError("code_native.orca_qc must be a mapping")
+    return raw
+
+
+def _native_simple_tokens(native: dict[str, Any], multiplicity: int, basis: str) -> list[str]:
+    source = native.get("simple", [])
+    if not isinstance(source, (list, tuple)):
+        raise ValueError("code_native.orca_qc.simple must be a list")
+    restored: list[str] = []
+    for value in source:
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("code_native.orca_qc.simple entries must be non-empty strings")
+        token = value.strip()
+        low = token.lower()
+        if low in _XC_ALIASES:
+            # Preserve method spellings such as SC-NEVPT2 vs FIC-NEVPT2.
+            restored.append(token)
+        elif low in _RESTORABLE_SIMPLE and low not in {"uks", "uhf"}:
+            restored.append(token)
+        elif low in {"uks", "uhf"} and multiplicity > 1:
+            restored.append(token)
+        elif _is_basis_token(token) and token != basis and not re.search(r"\s", token):
+            # Explicit /J, /C, /JK and AutoAux slots are method-level input.
+            restored.append(token)
+    return restored
+
+
+def _native_blocks(native: dict[str, Any]) -> list[str]:
+    raw = native.get("blocks", {})
+    if not isinstance(raw, Mapping):
+        raise ValueError("code_native.orca_qc.blocks must be a mapping")
+    lines: list[str] = []
+    for name, body in raw.items():
+        low = str(name).lower()
+        if low not in _NATIVE_BLOCK_NAMES or low in {"pal", "maxcore", "scf"}:
+            continue
+        if not isinstance(body, (list, tuple)) or any(not isinstance(line, str) for line in body):
+            raise ValueError(f"native ORCA block %{low} must contain text lines")
+        # The parser stores the original block header as the first line.
+        body = list(body)
+        if body and body[0].strip().lower() == low:
+            body.pop(0)
+        lines.extend(["", f"%{low}"])
+        for line in body:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.lower() == "end" or line.startswith(("!", "*", "%")):
+                raise ValueError(f"native ORCA block %{low} contains an invalid section marker")
+            lines.append("  " + line)
+        lines.append("end")
+    return lines
+
+
 def compile(ir: CalcIR, calc_dir: Path, *, input_name: str = "orca.inp",
             structure: Sequence[Atom] | None = None, nprocs: int | None = None,
             maxcore_mb: int | None = None) -> Path:
     """Compile typed intent into a deterministic ``orca.inp`` and return its path.
 
-    ``ir.code_native`` is intentionally never read. Raw native snapshots must
-    be restored through an explicit same-code workflow, not merged here.
+    Only ``code_native.orca_qc`` is read, and only for validated same-code
+    restoration. VASP/OpenMX snapshots and compile ``overrides`` remain
+    isolated from each other and are never merged.
     """
     calc_dir = Path(calc_dir)
     calc_dir.mkdir(parents=True, exist_ok=True)
     overrides = _validate_overrides(ir.overrides)
+    native = _native_snapshot(ir)
+    multiplicity = _multiplicity(ir)
     try:
         task_keyword = _TASK_KEYWORDS[ir.task]
         xc_keyword = _XC_KEYWORDS[str(ir.physics.xc).lower()]
@@ -112,9 +197,12 @@ def compile(ir: CalcIR, calc_dir: Path, *, input_name: str = "orca.inp",
     except KeyError as exc:
         raise ValueError(f"unsupported ORCA dispersion method: {ir.physics.vdw!r}") from exc
 
-    # Keep a basis set and native runtime/scf settings only from an explicit
-    # same-code input. They are read from the parsed file, never code_native.
-    basis = "def2-SVP"
+    # Keep a basis set and native runtime/scf settings from typed intent or an
+    # explicit same-code snapshot/source. They are never compile overrides.
+    basis = native.get("basis", "def2-SVP")
+    if (not isinstance(basis, str) or not _is_basis_token(basis)
+            or re.search(r"\s", basis)):
+        raise ValueError("code_native.orca_qc.basis must be an ORCA basis-set keyword")
     pal_nprocs = nprocs if nprocs is not None else overrides.get("nprocs")
     maxcore = maxcore_mb if maxcore_mb is not None else overrides.get("maxcore", 1000)
     max_iter = ir.physics.max_scf
@@ -153,11 +241,21 @@ def compile(ir: CalcIR, calc_dir: Path, *, input_name: str = "orca.inp",
         simple.append("TightSCF")
         if ir.task.startswith("relax"):
             simple.append("TightOpt")
+    restored = _native_simple_tokens(native, multiplicity, basis)
+    xc_name = str(ir.physics.xc).lower()
+    original_method = next(
+        (token for token in restored if _XC_ALIASES.get(token.lower()) == xc_name),
+        xc_keyword,
+    )
+    simple[0] = original_method
+    restored = [token for token in restored if _XC_ALIASES.get(token.lower()) != xc_name]
+    simple.extend(restored)
     simple.extend(overrides.get("orca_simple", []))
     lines = ["! " + " ".join(simple)]
     if pal_nprocs is not None:
         lines.extend(["", "%pal", f"  nprocs {int(pal_nprocs)}", "end"])
     lines.extend(["", "%maxcore", f"  {int(maxcore)}", "end"])
+    lines.extend(_native_blocks(native))
     if max_iter is not None:
         if int(max_iter) <= 0:
             raise ValueError("max_scf must be positive")
@@ -166,7 +264,7 @@ def compile(ir: CalcIR, calc_dir: Path, *, input_name: str = "orca.inp",
     charge = ir.physics.charge_q
     if float(charge).is_integer() is False:
         raise ValueError("ORCA charge_q must be an integer")
-    lines.extend(["", f"* xyz {int(charge)} {_multiplicity(ir)}"])
+    lines.extend(["", f"* xyz {int(charge)} {multiplicity}"])
     lines.extend(atom.as_xyz() for atom in atoms)
     lines.append("*")
     path = calc_dir / input_name

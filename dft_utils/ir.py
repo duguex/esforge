@@ -343,15 +343,18 @@ class CalcCodeNative(BaseModel):
 
     vasp: Mapping[str, Any] = Field(default_factory=dict)
     openmx: Mapping[str, Any] = Field(default_factory=dict)
+    # Same-code restoration data owned by the ORCA adapter. Other compilers
+    # must ignore this entry just as the ORCA compiler ignores vasp/openmx.
+    orca_qc: Mapping[str, Any] = Field(default_factory=dict)
 
-    @field_validator("vasp", "openmx")
+    @field_validator("vasp", "openmx", "orca_qc")
     @classmethod
     def freeze_snapshot(cls, value: Mapping[str, Any]) -> Mapping[str, Any]:
         # Copy first so later mutations of the caller's dict cannot alter the
         # snapshot, then prevent mutation through this model's public API.
         return MappingProxyType(dict(value))
 
-    @field_serializer("vasp", "openmx")
+    @field_serializer("vasp", "openmx", "orca_qc")
     def serialize_snapshot(self, value: Mapping[str, Any]) -> dict[str, Any]:
         return dict(value)
 
