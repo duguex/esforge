@@ -383,6 +383,37 @@ def run_preflight(
                     {"expected_charge": expected_charge, "expected_nelect": round(target_nelect, 4)},
                 )
 
+    # Rule 19: Minimum electronic steps cannot exceed the iteration budget.
+    nelmin = _as_int(tags.get("NELMIN"))
+    nelm = _as_int(tags.get("NELM"))
+    if nelmin is not None and nelm is not None and nelmin > nelm:
+        add_warning(
+            "NELMIN_EXCEEDS_NELM",
+            f"NELMIN={nelmin} 大于 NELM={nelm}，VASP 将无法达到最小电子步数要求即退出。",
+            {"NELMIN": nelmin, "NELM": nelm},
+        )
+
+    # Rule 20: Charge mixing magnitudes are inactive for non-spin-polarized cells.
+    mag_mixing = {
+        tag: _as_float(tags[tag])
+        for tag in ("AMIX_MAG", "BMIX_MAG")
+        if tag in tags and _as_float(tags[tag]) is not None
+    }
+    if ispin == 1 and mag_mixing:
+        add_warning(
+            "MAGNETIC_MIXING_NONSPIN",
+            f"ISPIN=1（非自旋极化）下磁混合参数 {mag_mixing} 不生效，可移除或改用自旋极化计算。",
+            {"ISPIN": ispin, **mag_mixing},
+        )
+
+    # Rule 11b: DFT+U printing is independent of enabling a Hubbard U term.
+    if "LDAUPRINT" in tags and ldau_flag is not True:
+        add_warning(
+            "LDAUPRINT_WITHOUT_LDAU",
+            f"设置了 LDAUPRINT={tags['LDAUPRINT']} 但 LDAU 未开启，该输出选项不会显示有效的 DFT+U 占据信息。",
+            {"LDAUPRINT": tags["LDAUPRINT"], "LDAU": tags.get("LDAU")},
+        )
+
     # Rule 12: LDMATRIX (ZFS D-tensor) coupled constraints
     ldmatrix = parse_fortran_bool(tags.get("LDMATRIX")) is True
     isym = _as_int(tags.get("ISYM"))

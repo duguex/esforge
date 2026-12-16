@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .kpoints_gen import generate_kpoints
-from .parsers import canonical_element, parse_kpoints, parse_poscar, parse_potcar
+from .parsers import canonical_element, parse_fortran_bool, parse_kpoints, parse_poscar, parse_potcar
 from .potcar_lib import build_potcar, resolve_pot_dir
 from .preflight import run_preflight
 from .tag_vocab import load_valid_incar_tags
@@ -41,8 +41,26 @@ PROTECTED_TAGS: frozenset[str] = frozenset(
         "IVDW",
         "LDMATRIX",
         "LHYPERFINE",
+        "NELMIN",
+        "AMIX",
+        "BMIX",
+        "AMIX_MAG",
+        "BMIX_MAG",
+        "LDAUPRINT",
+        "GGA_COMPAT",
     }
 )
+
+# First-class fields and their canonical INCAR spelling / owning CalcSpec axis.
+_PROMOTED_TAG_FIELDS = {
+    "NELMIN": ("tuning", "nelmin", int),
+    "AMIX": ("tuning", "amix", float),
+    "BMIX": ("tuning", "bmix", float),
+    "AMIX_MAG": ("tuning", "amix_mag", float),
+    "BMIX_MAG": ("tuning", "bmix_mag", float),
+    "LDAUPRINT": ("physics", "ldauprint", int),
+    "GGA_COMPAT": ("physics", "gga_compat", bool),
+}
 
 # Standard d-block / f-block default angular momentum l for DFT+U
 _F_BLOCK = {
@@ -68,6 +86,52 @@ def _default_l_for_element(el: str) -> int:
     return 1
 
 
+def _promoted_value(spec: dict[str, Any], axis: str, field: str, value_type: type) -> Any:
+    """Read a promoted field from flat CalcSpec or nested CalcIR projection."""
+    axis_cfg = spec.get(axis) or {}
+    candidates = [axis_cfg.get(field) if isinstance(axis_cfg, dict) else None, spec.get(field)]
+    raw = next((value for value in candidates if value is not None), None)
+    if raw is None:
+        return None
+    if value_type is int and (isinstance(raw, bool) or str(raw).strip().upper() in {".TRUE.", ".FALSE.", "T", "F"}):
+        return int(parse_fortran_bool(str(raw)))
+    if value_type is bool:
+        parsed = parse_fortran_bool(str(raw))
+        if parsed is None:
+            raise ValueError(f"{field} 必须是 Fortran 布尔值，得到 {raw!r}")
+        return parsed
+    return value_type(raw)
+
+
+def _migrate_legacy_promoted_overrides(spec: dict[str, Any]) -> dict[str, Any]:
+    """Accept old raw overrides without permitting them to shadow typed fields."""
+    promoted_overrides = {
+        str(key).strip().upper(): value
+        for key, value in (spec.get("overrides") or {}).items()
+        if str(key).strip().upper() in _PROMOTED_TAG_FIELDS
+    }
+    if not promoted_overrides:
+        return spec
+    migrated = dict(spec)
+    overrides = dict(spec.get("overrides") or {})
+    for tag, raw in promoted_overrides.items():
+        axis, field, value_type = _PROMOTED_TAG_FIELDS[tag]
+        value = _promoted_value({axis: {field: raw}}, axis, field, value_type)
+        if _promoted_value(spec, axis, field, value_type) is not None:
+            raise ValueError(f"overrides 禁止与一等字段 {field!r} 同时设置 {tag!r}")
+        axis_cfg = dict(migrated.get(axis) or {})
+        axis_cfg[field] = value
+        migrated[axis] = axis_cfg
+        for key in list(overrides):
+            if str(key).strip().upper() == tag:
+                del overrides[key]
+    if overrides:
+        migrated["overrides"] = overrides
+    else:
+        migrated.pop("overrides", None)
+    return migrated
+
+
 def compile_spec(
     calc_dir: Path,
     spec: dict[str, Any],
@@ -76,6 +140,7 @@ def compile_spec(
     verify_with_vasp_dryrun: bool = False,
 ) -> dict[str, Any]:
     """Compile an orthogonal CalcSpec + POSCAR into a consistent 4-file VASP directory (POSCAR/POTCAR/KPOINTS/INCAR)."""
+    spec = _migrate_legacy_promoted_overrides(spec)
     calc_dir = Path(calc_dir).expanduser().resolve()
     calc_dir.mkdir(parents=True, exist_ok=True)
     poscar_path = calc_dir / "POSCAR"
@@ -523,6 +588,17 @@ def compile_spec(
         tags["KPAR"] = str(int(runtime["kpar"]))
     if runtime.get("nsim") is not None:
         tags["NSIM"] = str(int(runtime["nsim"]))
+
+    # Promoted SCF / DFT+U / GGA controls remain typed and override-protected.
+    for tag, (axis, field, value_type) in _PROMOTED_TAG_FIELDS.items():
+        value = _promoted_value(spec, axis, field, value_type)
+        if value is not None:
+            if value_type is bool:
+                tags[tag] = ".TRUE." if value else ".FALSE."
+            elif value_type is int:
+                tags[tag] = str(value)
+            else:
+                tags[tag] = str(value)
 
     # Controlled overrides (already checked against PROTECTED_TAGS & VASP 6.6.0 truth universe)
     for k, v in overrides.items():

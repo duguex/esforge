@@ -276,6 +276,10 @@ class PhysicsSpec(BaseModel):
     ediff_eV: float | None = None
     max_scf: int | None = None
     smearing: SmearingSpec = Field(default_factory=SmearingSpec)
+    # DFT+U printing is independent of whether any U value is active.
+    ldauprint: int | None = None
+    # Preserve VASP's GGA compatibility mode independently of the XC choice.
+    gga_compat: bool | None = None
     force_crit_eV_A: float | None = None
     max_ionic_steps: int | None = None
 
@@ -319,6 +323,12 @@ class TuningSpec(BaseModel):
     dipole_axis: Literal["auto", 1, 2, 3, 4] | None = None
     symmetry: Literal["auto", "off", "kpoints_only"] = "auto"
     write_outputs: Literal["minimal", "charge", "wave_and_charge"] = "minimal"
+    # SCF mixing and minimum electronic-step controls (None = use VASP defaults).
+    nelmin: int | None = None
+    amix: float | None = None
+    bmix: float | None = None
+    amix_mag: float | None = None
+    bmix_mag: float | None = None
 
 
 class RuntimeSpec(BaseModel):
@@ -540,7 +550,8 @@ class CalcIR(BaseModel):
         data = dict(spec)
         physics = dict(data.pop("physics", None) or {})
         for key in ("xc", "vdw", "spin", "dft_u", "charge", "accuracy",
-                    "cutoff_eV", "ediff_eV", "max_scf", "smearing"):
+                    "cutoff_eV", "ediff_eV", "max_scf", "smearing",
+                    "ldauprint", "gga_compat"):
             if key in data:
                 physics[key] = data.pop(key)
         # GGA aliases are accepted for INCAR-derived / bridge callers.

@@ -266,6 +266,22 @@ def decompile_dir(
     isym = _as_int(tags.get("ISYM"))
     if isym == 0 and spin["mode"] not in ("soc", "noncollinear"):
         tuning["symmetry"] = "off"
+    for field in ("nelmin", "amix", "bmix", "amix_mag", "bmix_mag"):
+        tag = field.upper()
+        if tag in tags:
+            value = _as_int(tags[tag]) if field == "nelmin" else _as_float(tags[tag])
+            if value is not None:
+                tuning[field] = value
+
+    physics_controls: dict[str, Any] = {}
+    if "LDAUPRINT" in tags:
+        value = _as_int(tags["LDAUPRINT"])
+        if value is not None:
+            physics_controls["ldauprint"] = value
+    if "GGA_COMPAT" in tags:
+        value = parse_fortran_bool(tags["GGA_COMPAT"])
+        if value is not None:
+            physics_controls["gga_compat"] = value
 
     # 9. KPOINTS semantics
     kpoints_spec: dict[str, Any] = {}
@@ -334,6 +350,7 @@ def decompile_dir(
         "spin": spin,
         "dft_u": dft_u,
         "tuning": tuning,
+        **physics_controls,
     }
     if kpoints_spec.get("mode") == "kspacing" and kpoints_spec.get("kspacing") is not None:
         spec["kpoints"] = {"mode": "kspacing", "kspacing": kpoints_spec["kspacing"]}
@@ -401,6 +418,15 @@ def decompile_dir(
                 mismatches.append(
                     f"kpoints.mode: {(s1.get('kpoints') or {}).get('mode')} != {(s2.get('kpoints') or {}).get('mode')}"
                 )
+            for field in ("nelmin", "amix", "bmix", "amix_mag", "bmix_mag"):
+                before = s1["tuning"].get(field)
+                after = s2["tuning"].get(field)
+                if before != after:
+                    mismatches.append(f"tuning.{field}: {before!r} != {after!r}")
+            for field in ("ldauprint", "gga_compat"):
+                before, after = s1.get(field), s2.get(field)
+                if before != after:
+                    mismatches.append(f"{field}: {before!r} != {after!r}")
             pf_ok = bool(comp["preflight"] and comp["preflight"]["ok"])
             dr_ok = bool(comp["vasp_dryrun"] and comp["vasp_dryrun"]["ok"]) if verify_dryrun else None
             result["roundtrip"] = {

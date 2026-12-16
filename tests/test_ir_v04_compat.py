@@ -122,6 +122,11 @@ REPRESENTATIVE_CALC_SPECS = [
      "overrides": {"LWAVE": True}, "code_native": {"vasp": {"PREC": "Accurate"}}},
     {"task": "static", "nelect": 9, "charge": -1, "system": "Si8"},
     {"task": "static", "GGA": "PS", "ispin": 2, "ibrion": -1, "vasp_algo": "Fast"},
+    {"task": "static", "xc": "pbesol", "tuning": {
+        "nelmin": 6, "amix": 0.2, "bmix": 0.8, "amix_mag": 0.1, "bmix_mag": 0.9,
+    }, "ldauprint": 2, "gga_compat": False},
+    {"task": "static", "physics": {"ldauprint": True, "gga_compat": True},
+     "tuning": {"nelmin": 8, "amix": 0.4}},
 ]
 
 
@@ -132,6 +137,30 @@ def test_calc_spec_round_trip(spec):
     assert spec == original  # adapters must not mutate their caller's payload
     assert CalcIR.from_envelope(ir.to_envelope()) == ir
     restored = ir.to_calc_spec()
+    assert CalcIR.from_calc_spec(restored) == ir
+
+
+def test_promoted_controls_bridge_without_overrides_or_native_leaks():
+    spec = {
+        "task": "static",
+        "tuning": {"nelmin": 6, "amix": 0.2, "bmix": 0.8, "amix_mag": 0.1, "bmix_mag": 0.9},
+        "ldauprint": 2,
+        "gga_compat": False,
+    }
+    original = deepcopy(spec)
+    ir = CalcIR.from_calc_spec(spec)
+    assert spec == original
+    assert ir.overrides == {}
+    assert all(ir.tuning.model_dump(exclude_none=True)[field] == value for field, value in spec["tuning"].items())
+    assert ir.physics.ldauprint == 2
+    assert ir.physics.gga_compat is False
+    assert not any(tag in ir.code_native.vasp for tag in (
+        "NELMIN", "AMIX", "BMIX", "AMIX_MAG", "BMIX_MAG", "LDAUPRINT", "GGA_COMPAT",
+    ))
+    restored = ir.to_calc_spec()
+    assert all(restored["tuning"][field] == value for field, value in spec["tuning"].items())
+    assert restored["physics"]["ldauprint"] == 2
+    assert restored["physics"]["gga_compat"] is False
     assert CalcIR.from_calc_spec(restored) == ir
 
 
