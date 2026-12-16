@@ -1,158 +1,43 @@
-# Future Work — dft-tools Roadmap
+# Future Work — esforge Roadmap
 
-Current: `dft-tools v0.3.x` — VASP + OpenMX plugins; semantic IR; **input advice**;
-optional **engine verification** scripts (containers).
+Current: **`esforge v0.4.0`** (formerly `dft-tools` / `vasp_wiki` + `vasp_guard`) — unified ADR-0012 pure-Agent CLI (`esforge`, with `dft` and `vasp-guard` compatibility aliases) for **VASP**, **OpenMX**, and **ORCA 7 (`orca_qc`)** built on Pydantic v2 `CalcIR v0.4.0`.
 
-**Product goals:** know · generate · convert · **advise existing inputs** · self-consistent VASP⇄semantic⇄OpenMX maps.  
-GT: pymatgen / vaspkit checklist / pydefect boundary (not reimplemented here).
-
-Status refreshed: **2026-07-14**. Items 1–4 + semantic Phases 1–4 + lint/advise +
-cross physics gates (P0/P1) are **done**.
+Status refreshed: **2026-12-16**.
 
 ---
 
-## Done (recent)
+## Done (v0.4.0 Convergence)
 
-- CLI symmetry, `vasp-gen` suite (KPOINTS/POTCAR), OpenMX example corpus  
-- Semantic Phases 1–4 (round-trip, IR, cross-grade, GT probes)  
-- **`dft semantic lint` / `advise` / `gen-advise`** — rules + knowledge + optional safe fix  
-- Si8 E2E + OpenMX Si Ecoh demo; official OpenMX `-runtest` + VASP container suite harness  
-- **True cross-engine** (`cross_engine_examples.py`) + **ΔE Ecoh Si/C** + **gates** (`run_cross_gates.py`)  
-- **`dft semantic judge`** — System One judge for converted pairs: normalized states,
-  calibrated bands, structural fail-closed; single `clef-27b` model (Q4_K_M, 10K
-  context), 9B hot path retired 2026-11-27
-  (`docs/adr/0001-judge-authority-boundary.md`)  
-
-**Next stage:** wire the judge into the RSI verifier loop (propose → convert → judge →
-slow gates), and fix the four audited converter silent bugs
-(GGA=PS→PBE warning, LDAU/MAGMOM/SIGMA preservation) using the judge as evidence — tracked as #26.
-
----
-
-## Done
-
-### Item 1: Rebuild VASP data — done
-
-Data files under `vasp_query/data/` use `_version: 0.3.0` envelopes (including `aliases.json`).
-
-### Item 2: Fix `_search_fts5` row_factory — done
-
-`omx_tools/database.py` sets `sqlite3.Row`; hybrid debug shows `FTS5: N hits`. Covered by `tests/test_regressions.py`.
-
-### Item 3: Unify semantic search backend — done
-
-`dft_utils/embedding.py` with Ollama primary + sentence-transformers fallback. Both VASP hybrid search and OpenMX semantic/RAG use `embed()` / `embed_numpy()`.
-
-### Item 4: End-to-end workflow examples — done
-
-`docs/WORKFLOWS.md` + README links. Framework docs: `docs/ADDING_A_CODE.md`, `dft_utils/templates/code_skeleton/`.
-
-### Framework (PLAN Phase 0–5) — done
-
-Shared `dft_utils` (search, embedding, protocol, CLI, convert, error, version), plugins for `vasp`/`omx`, unified `dft` CLI, converter registry, agent docs.
+- **Unified IR & Contracts (`01751af`, `1eaa5ff`, `262cb6e`)**:
+  - Pydantic v2 `CalcIR v0.4.0` with hard isolation between read-only `code_native` snapshots and `PROTECTED_TAGS`-gated `overrides`, plus `charge_q ↔ NELECT` and `GGA=PS` semantic fixes.
+  - Pure-machine ADR-0012 CLI (`agent_tools.envelope/v2`, `capabilities/v1`, `--schema`, `--unsafe-override`, output budget flags, `-H/--human` removed).
+- **VASP Guard Integration (`0f25078`)**:
+  - Merged deterministic 4-file `compiler`, `decompiler`, 18-rule `preflight`, `veteran_audit`, and license-isolated `verify` (`700/700` round-trip semantic idempotence, `699/700` preflight).
+  - Refreshed VASP Wiki corpus to **1,307 pages / 1,968 FTS5 docs** (`6d82ea5`).
+- **OpenMX (`78366b6`)**:
+  - Fixed all 4 audited silent converter bugs (`GGA=PS`, `LDAU`, `MAGMOM`, `SIGMA`), added `omx_tools/compiler.py` and `omx_tools/preflight.py`, passing `run_cross_gates.py`.
+- **ORCA 7 (`orca_qc`, `f566be0`)**:
+  - Added `orca_qc` plugin skeleton, parser, compiler, preflight, and FTS5 KB; parsed the 1,834-page ORCA 7.0.0 manual via `mineru_wrapper` into `orca_qc/data/orca_qc_7.db` (3,375 chunks, gitignored).
+- **NVIDIA NIM Retrieval (`8af19ce`)**:
+  - Switched primary embedding backend to `nvidia/nemotron-3.5-embed-8b` (4096-dim) with optional `nvidia/nemotron-3.5-rerank-8b` reranking; rebuilt VASP Wiki (`1968 x 4096`) and OpenMX (`281 x 4096`) vector indices (`pytest tests/`: 466 passed, 0 failed).
 
 ---
 
+## Active & Near-Term
 
-## Item 4b: Expand input advice (lint) — ongoing
+### 1. ORCA 7 (`orca_qc`) Vector Index & Production Depth
+- Add 4096-dim NVIDIA NIM chunk embeddings (`chunk_embeddings` table) + hybrid/rerank search to `orca_qc/search.py` and rebuild `orca_qc/data/orca_qc_7.db`.
+- Expand `orca_qc` keyword vocabulary, cross-parameter `preflight` rules (basis/aux-basis matching, `%pal`/`%maxcore` memory & core checks), and `CalcIR v0.4` mappings for routine workflows (double-hybrids, DLPNO-CCSD(T), NEVPT2, open-shell HFC/ZFS).
 
-**Goal:** Broader, higher-signal suggestions on **user-provided** INCAR / `.dat` without auto-mutating files by default.
+### 2. VASP `CalcSpec` Native Coverage Expansion
+- Promote highest-frequency unmanaged tags from the 700-dir corpus audit into first-class `CalcSpec` fields (`NELMIN`, `AMIX`/`BMIX`, `AMIX_MAG`/`BMIX_MAG`, `LDAUPRINT`, `GGA_COMPAT`) to raise 100%-override-free directory coverage beyond 31.3%.
 
-| Direction | Notes |
-|-----------|--------|
-| More VASP rules | Element-aware ENCUT vs ENMAX, k-mesh density vs metal/insulator, hybrid/DFT+U consistency |
-| Knowledge coupling | Attach `vasp-query` / `omx-db` snippets into lint `suggestion` payloads |
-| Optional `--fix` | Emit patched INCAR only on request |
-| OpenMX rules | Expand beyond cutoff / mixing / opt maxIter |
-
-**Acceptance:** lint report always JSON with `severity/code/message/suggestion/tags`; exit ≠ 0 on errors only.
-
-## Item 5: Add third DFT code + harden onboarding (～3-5 days)
-
-### Goal
-
-Add **Quantum ESPRESSO** or **CASTEP** as the third plugin to validate extensibility.
-
-### Standardization deliverables
-
-| Artifact | What to add |
-|----------|-------------|
-| `docs/ADDING_A_CODE.md` | Gotchas from third integration |
-| `dft_utils/templates/code_skeleton/` | Fill gaps found in practice |
-| `dft_utils/protocol.py` | Any missing `CodePlugin` fields |
-| `dft_utils/cli.py` | New subcommand patterns if needed |
-| `pyproject.toml` | Third package include |
-| `AGENTS.md` | Extension lessons |
-
-### Suggested first target: Quantum ESPRESSO
-
-**Minimal:** PWscf variable table → FTS5; `dft qe search "ecutwfc"`; register plugin.  
-**Full:** parser/writer, ASE-mediated convert, `qe-gen`.
-
-### Acceptance
-
-```bash
-dft --list-codes | grep qe
-dft qe search "ecutwfc"
-# optional full:
-dft convert qe:vasp pw.in -o INCAR
-```
+### 3. Production `esforge verify` → `crisp` Integration
+- Wire `esforge compile` / `preflight` / `verify` into active research pipelines (`zfs_and_force`, `qh9`) and add real supercell regression coverage for `omx_tools`.
 
 ---
 
-## Item 6: Post-processing (～1 week)
+## Mid-Term Backlog
 
-### Goal
-
-Output analysis: energy, forces, stress, SCF traces.
-
-```
-dft_utils/extract/   # or top-level extract/
-  vasp.py            # OUTCAR, OSZICAR, vasprun.xml
-  openmx.py          # .EV, .md, .ene
-```
-
-### CLI sketch
-
-```bash
-dft extract vasp:outcar OUTCAR --json
-dft extract omx:ev Si8.EV --json
-```
-
-Reuse ideas from `legacy_scripts/` INCAR/OUTCAR parsers. Can proceed in parallel with Item 5.
-
----
-
-## Optional polish
-
-| Item | Notes |
-|------|--------|
-| Root `schemas/` move | PLAN Phase 4 leftover; converters already registered |
-| Hybrid ranking | Broad terms still rank Index high |
-| GitHub rename | Remote still `vasp_incar`; local dir `vasp_wiki` |
-
----
-
-## Summary
-
-| # | Item | Status |
-|---|------|--------|
-| 1 | Rebuild VASP data | **done** |
-| 2 | FTS5 row_factory | **done** |
-| 3 | Ollama embedding unify | **done** |
-| 4 | Workflow examples | **done** |
-| 4b | Expand input advice | **ongoing** (loop exists; more rules optional) |
-| 5 | Third DFT code | **open** (backlog) |
-| 6 | Post-processing extract | **open** (backlog) |
-| — | Cross physics gates P0/P1 | **done** |
-
-## Cross physics gates (done 2026-07)
-
-- **P0** `scripts/run_cross_gates.py`: hard `|Ecoh_V−Ecoh_O| ≤ 0.15 eV` (Si, C) + cross_engine cases `Ndia2` / `Graphite4`
-- **P1** C diamond Ecoh alongside Si (`scripts/cross_delta_ecoh.py --element Si|C`)
-- Check-only (no SCF): `python3 scripts/run_cross_gates.py --check-only --elements Si C`
-- **KS eigenvalues Si/C**: `scripts/cross_band.py`
-- **a_eq + crystal force gates**: `cross_aeq.py`, force Δ on Ndia2/Graphite4
-- Artifacts: `docs/benchmarks/cross_gates/`, `cross_delta_ecoh_{si,c}/`, `cross_engine/`
-- Mapping note: ENCUT ↔ `scf.energycutoff` is **÷2 / ×2 heuristic**, not physical eV↔Ry
-
+- **Fourth Code Plugin**: Onboard **Quantum ESPRESSO** or **CP2K / PySCF** following `docs/ADDING_A_CODE.md` to validate cross-code `CalcIR v0.4` alignment (e.g., periodic defect VASP/OpenMX ↔ molecular cluster ORCA 7).
+- **Post-Processing Extractors**: Unified output/observable extraction schemas across VASP, OpenMX, and ORCA 7.
