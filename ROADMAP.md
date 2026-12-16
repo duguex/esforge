@@ -2,7 +2,7 @@
 
 Current: **`esforge v0.4.0`** (formerly `dft-tools` / `vasp_wiki` + `vasp_guard`) — unified ADR-0012 pure-Agent CLI (`esforge`, with `dft` and `vasp-guard` compatibility aliases) for **VASP**, **OpenMX**, and **ORCA 7 (`orca_qc`)** built on Pydantic v2 `CalcIR v0.4.0`.
 
-Status refreshed: **2026-12-16**.
+Status refreshed: **2026-12-17**.
 
 ---
 
@@ -23,21 +23,25 @@ Status refreshed: **2026-12-16**.
 
 ---
 
-## Active & Near-Term
+## Completed Phase 5 (2026-12-17)
 
-### 1. ORCA 7 (`orca_qc`) Vector Index & Production Depth
-- Add 4096-dim NVIDIA NIM chunk embeddings (`chunk_embeddings` table) + hybrid/rerank search to `orca_qc/search.py` and rebuild `orca_qc/data/orca_qc_7.db`.
-- Expand `orca_qc` keyword vocabulary, cross-parameter `preflight` rules (basis/aux-basis matching, `%pal`/`%maxcore` memory & core checks), and `CalcIR v0.4` mappings for routine workflows (double-hybrids, DLPNO-CCSD(T), NEVPT2, open-shell HFC/ZFS).
+### 5.1 ORCA 7 Vector Index & Production Depth — completed
+- Added 4096-dim NVIDIA NIM chunk embeddings, hybrid retrieval, and optional reranking (`1802585`).
+- Expanded advanced-method parsing/compilation and cross-parameter preflight, including open-shell HFC/ZFS native round-trips (`bc15b6a`).
 
-### 2. VASP `CalcSpec` Native Coverage Expansion
-- Promote highest-frequency unmanaged tags from the 700-dir corpus audit into first-class `CalcSpec` fields (`NELMIN`, `AMIX`/`BMIX`, `AMIX_MAG`/`BMIX_MAG`, `LDAUPRINT`, `GGA_COMPAT`) to raise 100%-override-free directory coverage beyond 31.3%.
+### 5.2 VASP `CalcSpec` Native Coverage Expansion — completed
+- Promoted seven high-frequency tags (`NELMIN`, `AMIX`/`BMIX`, `AMIX_MAG`/`BMIX_MAG`, `LDAUPRINT`, `GGA_COMPAT`) to first-class `CalcSpec` fields with protected-axis and legacy-override handling (`db9248d`).
+- Corpus-wide coverage percentage remains a measurement follow-up; this milestone completed the typed-field migration rather than claiming an unmeasured coverage gain.
 
-### 3. Production `esforge verify` → `crisp` Integration
-- Wire `esforge compile` / `preflight` / `verify` into active research pipelines (`zfs_and_force`, `qh9`) and add real supercell regression coverage for `omx_tools`.
+### 5.3 Production `esforge verify` → `crisp` Integration — completed
+- Added `esforge verify` with `null`/`crisp` runners, mandatory `free` scheduling tags, paid 101/113 partition rejection, idempotency receipts, one-shot `--job-id` observation, and ADR-0012 M7 async delivery metadata.
+- Added lazy `crisp_api` failure handling (`CRISP_API_UNAVAILABLE`) and terminal VASP OUTCAR / OpenMX preflight analysis.
+- Validated copied read-only real samples: 215-atom VASP C/N defect supercell preflight + decompile/compile round-trip passed; 216-atom OpenMX C/N defect supercell source preflight + compiler/preflight passed; TCNE anion doublet ORCA compile/preflight/CalcIR round-trip passed (65 electrons, one unpaired).
+- Added `tests/test_verify_crisp_e2e.py` covering the CLI, mocked CRISP async loop, missing facade, paid-partition guard, OpenMX supercell, and ORCA open-shell round-trip.
 
 ---
 
-## Mid-Term Backlog
+## Next / Mid-Term Backlog
 
 - **Fourth Code Plugin**: Onboard **Quantum ESPRESSO** or **CP2K / PySCF** following `docs/ADDING_A_CODE.md` to validate cross-code `CalcIR v0.4` alignment (e.g., periodic defect VASP/OpenMX ↔ molecular cluster ORCA 7).
 - **Post-Processing Extractors**: Unified output/observable extraction schemas across VASP, OpenMX, and ORCA 7.

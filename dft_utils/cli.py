@@ -48,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
     for name, plugin in sorted(list_all().items()):
         p = sub.add_parser(name, help=plugin.description)
         p.add_argument("args", nargs=argparse.REMAINDER)
-    for name in ("convert", "semantic", "capabilities", *GUARD_COMMANDS):
+    for name in ("convert", "semantic", "capabilities", "verify", *GUARD_COMMANDS):
         p = sub.add_parser(name, suggested_command=f"esforge {name} --schema")
         p.add_argument("args", nargs=argparse.REMAINDER)
     return parser
@@ -92,6 +92,8 @@ def capabilities(compact: bool = False) -> dict[str, Any]:
         cmd("decompile", "Extract a CalcSpec from an existing VASP calculation"),
         cmd("preflight", "Check cross-file physical and syntax invariants"),
         cmd("verify-outcar", "Verify OUTCAR against inputs and physical invariants"),
+        cmd("verify", "Submit VASP/OpenMX verification to a null dry run or asynchronous CRISP queue",
+            write=True, network=True, example="verify --calc-dir ./calc --runner null"),
         cmd("probe", "Run a guarded local VASP dry-run or short SCF probe", network=True),
         cmd("preset", "Generate INCAR from a preset and preflight it", write=True),
         cmd("veteran-audit", "Audit legacy INCAR choices against best practices"),
@@ -166,6 +168,17 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
         try:
             with contextlib.redirect_stdout(io.StringIO()) as capture:
                 code = guard_cli.main(argv)
+            return int(code), capture.getvalue()
+        finally:
+            sys.argv = old
+    if command == "verify":
+        from dft_utils.verify.cli import main as verify_main
+
+        old = sys.argv[:]
+        sys.argv = ["esforge verify", *rest]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as capture:
+                code = verify_main(rest)
             return int(code), capture.getvalue()
         finally:
             sys.argv = old

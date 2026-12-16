@@ -126,6 +126,8 @@ class CrispRunner:
             **job.resources.to_dict(),
             "extra": dict(job.metadata),
         }
+        if "idempotency_key" in job.metadata:
+            spec["idempotency_key"] = job.metadata["idempotency_key"]
         try:
             raw = self._entry("submit")(spec)
         except RunnerUnavailable:
@@ -177,8 +179,13 @@ class CrispRunner:
         update_manifest(handle.workdir, state=state.value)
         return status
 
-    def collect(self, handle: JobHandle) -> Artifacts:
-        state = self.poll(handle).state
+    def collect(self, handle: JobHandle, *, status: JobStatus | None = None) -> Artifacts:
+        """Gather output paths, reusing a status observation when supplied.
+
+        The CLI observes a job once with :meth:`poll`; accepting that status
+        here avoids a second facade status call on the terminal collection path.
+        """
+        state = status.state if status is not None else self.poll(handle).state
         root = Path(handle.workdir)
         files: dict[str, Path] = {}
         message = ""
