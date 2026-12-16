@@ -271,7 +271,7 @@ Use Opt with D3BJ for dispersion.
 Freq performs a harmonic analysis.
 """, encoding="utf-8")
     db = tmp_path / "kb.db"
-    stats = search.build_kb_from_markdown(md, db)
+    stats = search.build_kb_from_markdown(md, db, with_embeddings=False)
     assert stats["chunks"] == 3 and stats["documents"] == 1
     results = search.search_kb("transition metals", db)
     assert results and "SCF convergence" in results[0]["title"]
@@ -279,10 +279,133 @@ Freq performs a harmonic analysis.
     assert results[0]["heading_path"] == "ORCA 7 Manual > SCF convergence"
     assert len(search.search_kb("Optimization ORCA", db, limit=1)) == 1
     assert search.search_kb('" OR * -', db) == []
-    search.build_kb_from_markdown(md, db)
+    search.build_kb_from_markdown(md, db, with_embeddings=False)
     with sqlite3.connect(db) as connection:
         assert connection.execute("SELECT count(*) FROM chunks").fetchone()[0] == 3
         assert connection.execute("SELECT count(*) FROM chunks_fts").fetchone()[0] == 3
+
+
+def _mock_embeddings(monkeypatch):
+    """Configure a deterministic local stand-in for the NVIDIA embedding API."""
+    from dft_utils import embedding
+
+    monkeypatch.setenv("ESFORGE_EMBED_BACKEND", "nvidia_nim")
+    monkeypatch.setattr(embedding, "_EMBED_BACKEND", "nvidia_nim")
+    monkeypatch.setattr(embedding, "NVIDIA_EMBED_MODEL", "mock-nim")
+
+    def embed_batch(texts, *, input_type="passage", batch_size=16):
+        assert input_type == "passage"
+        return [[1.0, 0.0] if "SCF" in text else [0.0, 1.0] for text in texts]
+
+    def embed(text, *, input_type="query"):
+        assert input_type == "query"
+        return [0.0, 1.0]
+
+    monkeypatch.setattr(embedding, "embed_batch", embed_batch)
+    monkeypatch.setattr(embedding, "embed", embed)
+    return embedding
+
+
+def test_vector_kb_build_stores_float32_blobs_and_metadata(tmp_path, monkeypatch):
+    _mock_embeddings(monkeypatch)
+    md = tmp_path / "manual.md"
+    md.write_text("# ORCA\n## SCF\nConvergence.\n## Geometry\nOptimization.\n", encoding="utf-8")
+    db = tmp_path / "vectors.db"
+    stats = search.build_kb_from_markdown(md, db)
+    assert stats["chunks"] == 2
+    with sqlite3.connect(db) as connection:
+        rows = connection.execute(
+            "SELECT embedding, dim FROM chunk_embeddings ORDER BY chunk_id"
+        ).fetchall()
+        meta = dict(connection.execute("SELECT key, value FROM meta"))
+    assert len(rows) == 2 and all(len(blob) == 8 for blob, _ in rows)
+    assert {dim for _, dim in rows} == {2}
+    assert meta == {
+        "embedding_backend": "nvidia_nim", "embedding_model": "mock-nim", "embedding_dim": "2",
+    }
+
+
+def test_hybrid_search_fuses_vector_only_and_lexical_hits(tmp_path, monkeypatch):
+    _mock_embeddings(monkeypatch)
+    md = tmp_path / "manual.md"
+    md.write_text("# ORCA\n## SCF\nConvergence.\n## Geometry\nOptimization.\n", encoding="utf-8")
+    db = tmp_path / "vectors.db"
+    search.build_kb_from_markdown(md, db)
+    # No lexical hit: semantic vector retrieval still finds Geometry.
+    semantic = search.hybrid_search_kb("electronic structure", db)
+    assert semantic[0]["title"] == "Geometry"
+    assert set(semantic[0]) == {
+        "chunk_id", "title", "heading_path", "heading_level", "snippet", "content", "source", "score",
+    }
+    fused = search.search_kb("SCF", db, limit=2)
+    assert {item["title"] for item in fused} == {"SCF", "Geometry"}
+    assert fused[0]["score"] == pytest.approx(1 / 61 + 1 / 62)
+
+
+def test_hybrid_search_reranks_when_environment_enabled(tmp_path, monkeypatch):
+    embedding = _mock_embeddings(monkeypatch)
+    md = tmp_path / "manual.md"
+    md.write_text("# ORCA\n## SCF\nConvergence.\n## Geometry\nOptimization.\n", encoding="utf-8")
+    db = tmp_path / "vectors.db"
+    search.build_kb_from_markdown(md, db)
+    calls = []
+
+    def rerank(query, documents, *, top_k=None):
+        calls.append((query, documents, top_k))
+        return [{"index": 1, "logit": 2.0}, {"index": 0, "logit": 1.0}]
+
+    monkeypatch.setattr(embedding, "rerank", rerank)
+    monkeypatch.setenv("ESFORGE_RERANK", "1")
+    results = search.search_kb("SCF", db, limit=2)
+    assert [item["title"] for item in results] == ["Geometry", "SCF"]
+    assert calls and calls[0][2] == 2
+    monkeypatch.delenv("ESFORGE_RERANK")
+    assert search.search_kb("SCF", db, limit=2)[0]["title"] == "SCF"
+    assert search.search_kb("SCF", db, limit=2, rerank=True)[0]["title"] == "Geometry"
+
+
+def test_rerank_unavailable_preserves_hybrid_results(tmp_path, monkeypatch):
+    embedding = _mock_embeddings(monkeypatch)
+    md = tmp_path / "manual.md"
+    md.write_text("# ORCA\n## SCF\nConvergence.\n", encoding="utf-8")
+    db = tmp_path / "vectors.db"
+    search.build_kb_from_markdown(md, db)
+    monkeypatch.setattr(embedding, "rerank", lambda *args, **kwargs: None)
+    assert search.search_kb("SCF", db, rerank=True)[0]["title"] == "SCF"
+
+
+@pytest.mark.parametrize("mismatch", [False, True])
+def test_search_falls_back_to_fts_without_usable_vectors(tmp_path, monkeypatch, mismatch):
+    embedding = _mock_embeddings(monkeypatch)
+    md = tmp_path / "manual.md"
+    md.write_text("# ORCA\n## SCF\nConvergence.\n", encoding="utf-8")
+    db = tmp_path / "vectors.db"
+    search.build_kb_from_markdown(md, db, with_embeddings=not mismatch)
+    if mismatch:
+        with sqlite3.connect(db) as connection:
+            connection.execute("UPDATE meta SET value='3' WHERE key='embedding_dim'")
+
+    def unexpected_embed(*args, **kwargs):
+        raise AssertionError("vector backend should not be queried for unusable index")
+
+    monkeypatch.setattr(embedding, "embed", unexpected_embed)
+    results = search.search_kb("SCF", db)
+    assert len(results) == 1 and results[0]["title"] == "SCF"
+    assert results[0]["score"] < 0  # original BM25 score is preserved on fallback
+
+
+def test_search_falls_back_when_embedding_backend_is_offline(tmp_path, monkeypatch):
+    embedding = _mock_embeddings(monkeypatch)
+    md = tmp_path / "manual.md"
+    md.write_text("# ORCA\n## SCF\nConvergence.\n", encoding="utf-8")
+    db = tmp_path / "vectors.db"
+    search.build_kb_from_markdown(md, db)
+
+    def offline(*args, **kwargs):
+        raise RuntimeError("offline")
+
+    monkeypatch.setattr(embedding, "embed", offline)
+    assert search.search_kb("SCF", db)[0]["title"] == "SCF"
 
 
 def test_kb_missing_db_has_actionable_error(tmp_path):
@@ -294,7 +417,7 @@ def test_search_main_emits_envelope(tmp_path, capsys):
     md = tmp_path / "manual.md"
     md.write_text("# ORCA 7\n## RIJCOSX\nRIJCOSX accelerates integrals.\n", encoding="utf-8")
     db = tmp_path / "kb.db"
-    search.build_kb_from_markdown(md, db)
+    search.build_kb_from_markdown(md, db, with_embeddings=False)
     code = search.main(["search", "integrals", "--db", str(db)])
     payload = json.loads(capsys.readouterr().out)
     assert code == 0
@@ -307,7 +430,7 @@ def test_search_main_build_and_error_envelopes(tmp_path, capsys):
     md = tmp_path / "manual.md"
     md.write_text("# ORCA\nSCF text\n", encoding="utf-8")
     db = tmp_path / "kb.db"
-    assert search.main(["build-kb", str(md), "--db", str(db)]) == 0
+    assert search.main(["build-kb", str(md), "--db", str(db), "--skip-embeddings"]) == 0
     assert json.loads(capsys.readouterr().out)["status"] == "ok"
     assert search.main(["search", "SCF", "--db", str(tmp_path / "missing.db")]) == 2
     payload = json.loads(capsys.readouterr().out)

@@ -153,15 +153,14 @@ def _load_input_json(raw: str) -> tuple[Path, list[str]]:
 
 def _invoke(argv: list[str]) -> tuple[int, str]:
     """Run a delegated entry point while capturing its pure-JSON output."""
-    from vasp_guard import cli as guard_cli
-    from dft_utils.convert import convert
-
     if not argv:
         return 0, "esforge capabilities"
     command, rest = argv[0], argv[1:]
     if rest and rest[0] == "--":
         rest = rest[1:]
     if command in GUARD_COMMANDS:
+        from vasp_guard import cli as guard_cli
+
         old = sys.argv[:]
         sys.argv = ["vasp-guard", *rest]
         try:
@@ -171,6 +170,7 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
         finally:
             sys.argv = old
     if command == "convert":
+        from dft_utils.convert import convert
         import importlib
         for plugin in list_all().values():
             for module in plugin.converter_modules:

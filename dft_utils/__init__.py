@@ -66,4 +66,18 @@ from dft_utils.search import match_keyword, score_keyword, make_fts5_query, rrf_
 from dft_utils.error import make_error, make_suggestion_response, print_error  # noqa: E402, F401
 
 from dft_utils.protocol import CodePlugin, register, get, list_all, discover  # noqa: E402, F401
-from dft_utils.convert import convert, register as register_conv, list_converters  # noqa: E402, F401
+
+
+def __getattr__(name: str):
+    """Load converter helpers only when requested, keeping CLI startup light."""
+    if name in {"convert", "register_conv", "list_converters"}:
+        from dft_utils.convert import convert as convert_fn
+        from dft_utils.convert import register as register_fn
+        from dft_utils.convert import list_converters as list_converters_fn
+
+        return {
+            "convert": convert_fn,
+            "register_conv": register_fn,
+            "list_converters": list_converters_fn,
+        }[name]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

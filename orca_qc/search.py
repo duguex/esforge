@@ -46,6 +46,15 @@ def _create_schema(db: sqlite3.Connection) -> None:
             content TEXT NOT NULL,
             UNIQUE(document_id, ordinal)
         );
+        CREATE TABLE IF NOT EXISTS chunk_embeddings (
+            chunk_id INTEGER PRIMARY KEY REFERENCES chunks(id) ON DELETE CASCADE,
+            embedding BLOB NOT NULL,
+            dim INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS meta (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        );
         CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
             title, heading_path, content,
             content='chunks', content_rowid='id', tokenize='unicode61'
@@ -105,12 +114,35 @@ def _markdown_chunks(text: str) -> list[dict[str, Any]]:
     return chunks
 
 
-def build_kb_from_markdown(md_path: str | Path, db_path: str | Path = DEFAULT_DB_PATH) -> dict[str, Any]:
+def _embedding_model(backend: str) -> str:
+    from dft_utils import embedding
+
+    return {
+        "nvidia_nim": embedding.NVIDIA_EMBED_MODEL,
+        "ollama": embedding.OLLAMA_MODEL,
+        "sentence_transformers": "BAAI/bge-small-en-v1.5",
+    }.get(backend, backend)
+
+
+def _embedding_identity() -> tuple[str, str]:
+    """Return the currently configured backend/model without making a request."""
+    from dft_utils import embedding
+
+    backend = embedding._select_backend()
+    return backend, _embedding_model(backend)
+
+
+def build_kb_from_markdown(
+    md_path: str | Path, db_path: str | Path = DEFAULT_DB_PATH,
+    *, with_embeddings: bool = True,
+) -> dict[str, Any]:
     """Build/replace the ORCA KB from a Markdown file, returning build stats.
 
     Building uses a temporary database and atomic replacement so a failed
     parse cannot destroy a previously usable knowledge base. Repeated builds
-    are deterministic and do not accumulate duplicate chunks.
+    are deterministic and do not accumulate duplicate chunks. Embeddings are
+    generated lazily in bounded batches; pass ``with_embeddings=False`` for a
+    fast offline FTS5-only build.
     """
     md_path, db_path = Path(md_path), Path(db_path)
     text = md_path.read_text(encoding="utf-8")
@@ -129,12 +161,42 @@ def build_kb_from_markdown(md_path: str | Path, db_path: str | Path = DEFAULT_DB
                 (str(md_path.resolve()), digest, title, text),
             )
             document_id = cursor.lastrowid
-            db.executemany(
-                "INSERT INTO chunks(document_id, ordinal, heading_path, heading_level, title, content) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-                [(document_id, ordinal, chunk["heading_path"], chunk["heading_level"],
-                  chunk["title"], chunk["content"]) for ordinal, chunk in enumerate(chunks)],
-            )
+            chunk_ids = []
+            for ordinal, chunk in enumerate(chunks):
+                cursor = db.execute(
+                    "INSERT INTO chunks(document_id, ordinal, heading_path, heading_level, title, content) "
+                    "VALUES (?, ?, ?, ?, ?, ?)",
+                    (document_id, ordinal, chunk["heading_path"], chunk["heading_level"],
+                     chunk["title"], chunk["content"]),
+                )
+                chunk_ids.append(cursor.lastrowid)
+            if with_embeddings and chunks:
+                import numpy as np
+                from dft_utils import embedding
+
+                for start in range(0, len(chunks), 32):
+                    batch = chunks[start:start + 32]
+                    texts = [
+                        f"{chunk['title']}\n{chunk['heading_path']}\n{chunk['content'][:2000]}"
+                        for chunk in batch
+                    ]
+                    vectors = np.asarray(
+                        embedding.embed_batch(texts, input_type="passage"), dtype=np.float32,
+                    )
+                    if vectors.ndim != 2 or vectors.shape[0] != len(batch):
+                        raise ValueError("embedding backend returned an unexpected batch shape")
+                    db.executemany(
+                        "INSERT INTO chunk_embeddings(chunk_id, embedding, dim) VALUES (?, ?, ?)",
+                        [(chunk_ids[start + offset], vectors[offset].tobytes(), int(vectors.shape[1]))
+                         for offset in range(len(batch))],
+                    )
+                backend = embedding.available_backend()
+                db.executemany(
+                    "INSERT INTO meta(key, value) VALUES (?, ?)",
+                    [("embedding_backend", backend),
+                     ("embedding_model", _embedding_model(backend)),
+                     ("embedding_dim", str(int(vectors.shape[1])))],
+                )
         count = db.execute("SELECT count(*) FROM chunks").fetchone()[0]
     except Exception:
         db.close()
@@ -152,8 +214,123 @@ def _fts_query(query: str) -> str:
     return " OR ".join(f'"{token}"' for token in re.findall(r"[^\W_]+", query, re.UNICODE))
 
 
-def search_kb(query: str, db_path: str | Path = DEFAULT_DB_PATH, limit: int = 10) -> list[dict[str, Any]]:
-    """Search the ORCA KB with BM25-ranked FTS5 results."""
+def _row_result(row: sqlite3.Row, *, score: float | None = None) -> dict[str, Any]:
+    return {
+        "chunk_id": row["id"], "title": row["title"],
+        "heading_path": row["heading_path"], "heading_level": row["heading_level"],
+        "snippet": row["snippet"], "content": row["content"], "source": row["source"],
+        "score": row["rank"] if score is None and "rank" in row.keys() else score,
+    }
+
+
+def _fts_results(db: sqlite3.Connection, fts_query: str, limit: int) -> list[dict[str, Any]]:
+    rows = db.execute("""
+        SELECT c.id, c.heading_path, c.heading_level, c.title, c.content,
+               d.path AS source, bm25(chunks_fts) AS rank,
+               snippet(chunks_fts, 2, '', '', ' … ', 32) AS snippet
+        FROM chunks_fts
+        JOIN chunks c ON c.id = chunks_fts.rowid
+        JOIN documents d ON d.id = c.document_id
+        WHERE chunks_fts MATCH ?
+        ORDER BY rank, c.id
+        LIMIT ?
+    """, (fts_query, int(limit))).fetchall()
+    return [_row_result(row) for row in rows]
+
+
+def _vector_results(
+    db: sqlite3.Connection, query: str, candidate_limit: int,
+) -> list[dict[str, Any]] | None:
+    """Return cosine-ranked candidates, or ``None`` when vectors are unusable."""
+    try:
+        tables = {row[0] for row in db.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'"
+        )}
+        if not {"chunk_embeddings", "meta"} <= tables:
+            return None
+        meta = dict(db.execute("SELECT key, value FROM meta"))
+        backend, model = _embedding_identity()
+        if (meta.get("embedding_backend") != backend
+                or meta.get("embedding_model") != model):
+            return None
+        indexed_dim = int(meta.get("embedding_dim", "0"))
+        rows = db.execute("""
+            SELECT c.id, c.heading_path, c.heading_level, c.title, c.content,
+                   d.path AS source, e.embedding, e.dim, '' AS snippet
+            FROM chunk_embeddings e
+            JOIN chunks c ON c.id = e.chunk_id
+            JOIN documents d ON d.id = c.document_id
+            WHERE e.dim = ?
+        """, (indexed_dim,)).fetchall()
+        if not rows:
+            return None
+        from dft_utils import embedding
+
+        query_vector = embedding.embed(query, input_type="query")
+        if len(query_vector) != indexed_dim:
+            return None
+        import numpy as np
+
+        vectors = np.vstack([
+            np.frombuffer(row["embedding"], dtype=np.float32) for row in rows
+        ])
+        scores = embedding.cosine_row_scores(query_vector, vectors)
+        order = np.argsort(-scores, kind="stable")[:candidate_limit]
+        return [_row_result(rows[int(index)], score=float(scores[index]))
+                for index in order]
+    except Exception:
+        # Missing credentials, unavailable local backends, malformed legacy
+        # BLOBs and dimension changes all degrade to the lexical index.
+        return None
+
+
+def _fuse_rrf(
+    lexical: list[dict[str, Any]], vector: list[dict[str, Any]], k: int = 60,
+) -> list[dict[str, Any]]:
+    fused: dict[int, dict[str, Any]] = {}
+    for ranked in (lexical, vector):
+        for rank, item in enumerate(ranked, start=1):
+            chunk_id = item["chunk_id"]
+            if chunk_id not in fused:
+                fused[chunk_id] = {**item, "score": 0.0}
+            fused[chunk_id]["score"] += 1.0 / (k + rank)
+    return sorted(fused.values(), key=lambda item: (-item["score"], item["chunk_id"]))
+
+
+def _rerank_results(
+    query: str, results: list[dict[str, Any]], limit: int,
+) -> list[dict[str, Any]]:
+    if not results:
+        return results
+    try:
+        from dft_utils.embedding import rerank
+
+        rankings = rerank(
+            query, [f"{item['heading_path']}\n{item['content']}" for item in results],
+            top_k=limit,
+        )
+        if not rankings:
+            return results
+        reranked = []
+        for ranking in rankings:
+            item = dict(results[ranking["index"]])
+            item["score"] = ranking["logit"]
+            reranked.append(item)
+        return reranked
+    except Exception:
+        return results
+
+
+def hybrid_search_kb(
+    query: str, db_path: str | Path = DEFAULT_DB_PATH, limit: int = 10,
+    *, rerank: bool | None = None,
+) -> list[dict[str, Any]]:
+    """Fuse FTS5 BM25 and vector cosine rankings with reciprocal-rank fusion.
+
+    Reranking is enabled by ``rerank=True`` or ``ESFORGE_RERANK=1``. Any
+    unavailable embedding/reranking backend transparently returns the best
+    available lexical results instead of failing the search.
+    """
     if limit < 1:
         raise ValueError("limit must be at least 1")
     fts_query = _fts_query(query)
@@ -166,40 +343,39 @@ def search_kb(query: str, db_path: str | Path = DEFAULT_DB_PATH, limit: int = 10
         )
     db = _connect(db_path)
     try:
-        rows = db.execute("""
-            SELECT c.id, c.heading_path, c.heading_level, c.title, c.content,
-                   d.path AS source, bm25(chunks_fts) AS rank,
-                   snippet(chunks_fts, 2, '', '', ' … ', 32) AS snippet
-            FROM chunks_fts
-            JOIN chunks c ON c.id = chunks_fts.rowid
-            JOIN documents d ON d.id = c.document_id
-            WHERE chunks_fts MATCH ?
-            ORDER BY rank, c.id
-            LIMIT ?
-        """, (fts_query, int(limit))).fetchall()
-        return [{
-            "chunk_id": row["id"], "title": row["title"],
-            "heading_path": row["heading_path"], "heading_level": row["heading_level"],
-            "snippet": row["snippet"], "content": row["content"], "source": row["source"],
-            "score": row["rank"],
-        } for row in rows]
+        candidate_limit = max(limit * 10, 50)
+        lexical = _fts_results(db, fts_query, candidate_limit)
+        vector = _vector_results(db, query, candidate_limit)
+        results = _fuse_rrf(lexical, vector)[:candidate_limit] if vector is not None else lexical[:limit]
+        should_rerank = rerank if rerank is not None else os.environ.get("ESFORGE_RERANK") == "1"
+        if should_rerank and results:
+            results = _rerank_results(query, results[:max(limit * 4, 20)], limit)
+        return results[:limit]
     except sqlite3.OperationalError as exc:
         raise ValueError(f"ORCA knowledge base is unavailable or invalid: {exc}") from exc
     finally:
         db.close()
 
 
+def search_kb(
+    query: str, db_path: str | Path = DEFAULT_DB_PATH, limit: int = 10,
+    *, rerank: bool | None = None,
+) -> list[dict[str, Any]]:
+    """Search the ORCA KB, automatically using hybrid retrieval when available."""
+    return hybrid_search_kb(query, db_path, limit, rerank=rerank)
+
+
 def _schema() -> dict[str, Any]:
     return {
         "schema": "agent_tools.cli_schema/v1", "tool": "orca_qc",
         "usage": (
-            "dft orca_qc {search QUERY [--db PATH] [--limit N],"
-            "build-kb MD [--db PATH],preflight --dir DIR [--input NAME],"
+            "dft orca_qc {search QUERY [--db PATH] [--limit N] [--rerank],"
+            "build-kb MD [--db PATH] [--skip-embeddings],preflight --dir DIR [--input NAME],"
             "compile --dir DIR [--spec JSON] [--input NAME]}"
         ),
         "envelope_schema": "agent_tools.envelope/v2", "human_mode": False,
-        "accepted_flags": ["--db", "--limit", "--dir", "--spec", "--input", "--schema"],
-        "notes": "Search uses SQLite FTS5; compile consumes CalcIR/CalcSpec JSON and never executes ORCA.",
+        "accepted_flags": ["--db", "--limit", "--rerank", "--skip-embeddings", "--dir", "--spec", "--input", "--schema"],
+        "notes": "Search uses FTS5 with optional 4096-dim vector RRF fusion and reranking; compile consumes CalcIR/CalcSpec JSON and never executes ORCA.",
     }
 
 
@@ -223,9 +399,11 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument("query", nargs="+", help="Search terms")
     search.add_argument("--db", type=Path, default=DEFAULT_DB_PATH)
     search.add_argument("--limit", type=int, default=10)
+    search.add_argument("--rerank", action="store_true", help="Rerank hybrid candidates with NVIDIA NIM")
     build = sub.add_parser("build-kb", suggested_command="dft orca_qc build-kb --help")
     build.add_argument("markdown", type=Path)
     build.add_argument("--db", type=Path, default=DEFAULT_DB_PATH)
+    build.add_argument("--skip-embeddings", action="store_true", help="Build only the offline FTS5 index")
     preflight = sub.add_parser("preflight", suggested_command="dft orca_qc preflight --dir DIR")
     preflight.add_argument("--dir", type=Path, required=True, help="Calculation directory")
     preflight.add_argument("--input", default="orca.inp", help="ORCA input filename")
@@ -237,14 +415,14 @@ def main(argv: list[str] | None = None) -> int:
     command = args.command
     try:
         if args.command == "search":
-            results = search_kb(" ".join(args.query), args.db, args.limit)
+            results = search_kb(" ".join(args.query), args.db, args.limit, rerank=args.rerank)
             payload = make_envelope(
                 "ok", f"Found {len(results)} ORCA manual sections",
                 artifacts={"query": " ".join(args.query), "count": len(results),
                            "results": results, "db_path": str(args.db)},
             )
         elif args.command == "build-kb":
-            stats = build_kb_from_markdown(args.markdown, args.db)
+            stats = build_kb_from_markdown(args.markdown, args.db, with_embeddings=not args.skip_embeddings)
             payload = make_envelope("ok", f"Built ORCA knowledge base with {stats['chunks']} chunks",
                                     artifacts=stats)
         elif args.command == "preflight":
