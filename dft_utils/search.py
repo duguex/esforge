@@ -431,3 +431,12 @@ class SQLiteEmbeddingBackend:
                 )
             )
         return out
+
+
+def clip_snippet(text: Any, max_chars: int = 400) -> str:
+    """Collapse excessive whitespace and truncate a snippet to ``max_chars``."""
+    collapsed = " ".join(str(text or "").split())
+    budget = max(0, int(max_chars))
+    if budget == 0 or len(collapsed) <= budget:
+        return collapsed
+    return collapsed[: max(0, budget - 1)].rstrip() + "…"

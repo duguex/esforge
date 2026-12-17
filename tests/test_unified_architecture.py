@@ -36,3 +36,14 @@ def test_codes_namespace_exposes_all_three_adapters():
     assert openmx.PLUGIN.name == "omx"
     assert orca_qc.PLUGIN.name == "orca_qc"
     assert callable(codes.kb_search)
+
+
+def test_kb_search_returns_bounded_snippets():
+    import codes
+
+    for code, query in (("vasp", "ENCUT"), ("omx", "Hubbard U"), ("orca_qc", "B2PLYP")):
+        hits = codes.kb_search(code, query, limit=2, max_chars=220)
+        assert hits, f"no hits for {code}:{query}"
+        for hit in hits:
+            assert "snippet" in hit and hit["snippet"]
+            assert len(hit["snippet"]) <= 220

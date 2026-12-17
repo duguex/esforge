@@ -186,7 +186,7 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
     if command == "kb":
         if not rest or rest[0] in ("-h", "--help", "help"):
             return 0, json.dumps({
-                "usage": "esforge kb search --code <vasp|omx|orca_qc> <query> [--limit N]",
+                "usage": "esforge kb search --code <vasp|omx|orca_qc> <query> [--limit N] [--max-chars M]",
                 "codes": ["vasp", "omx", "orca_qc"],
             }, ensure_ascii=False)
         action = rest[0]
@@ -198,10 +198,12 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
             )
         code_name, sub_rest = _extract(rest[1:], "--code", "")
         limit_raw, sub_rest = _extract(sub_rest, "--limit", "5")
+        max_chars_raw, sub_rest = _extract(sub_rest, "--max-chars", "400")
         try:
             limit = max(1, min(50, int(limit_raw)))
+            max_chars = max(0, min(4000, int(max_chars_raw)))
         except ValueError as exc:
-            raise ContractError("INVALID_CLI_ARGS", f"--limit must be an integer: {limit_raw!r}", "esforge kb search --code omx SCF --limit 5") from exc
+            raise ContractError("INVALID_CLI_ARGS", f"--limit/--max-chars must be integers", "esforge kb search --code omx SCF --limit 5 --max-chars 400") from exc
         query = " ".join(sub_rest).strip()
         code_key = str(code_name or "").strip().lower()
         if code_key not in ("vasp", "omx", "openmx", "orca_qc"):
@@ -215,7 +217,7 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
         if code_key == "openmx":
             code_key = "omx"
         from codes import kb_search
-        hits = kb_search(code_key, query, limit=limit)
+        hits = kb_search(code_key, query, limit=limit, max_chars=max_chars)
         return 0, json.dumps({
             "code": code_key,
             "query": query,
