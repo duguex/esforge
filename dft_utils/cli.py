@@ -48,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
     for name, plugin in sorted(list_all().items()):
         p = sub.add_parser(name, help=plugin.description)
         p.add_argument("args", nargs=argparse.REMAINDER)
-    for name in ("kb", "convert", "semantic", "capabilities", "verify", *GUARD_COMMANDS):
+    for name in ("kb", "template", "convert", "semantic", "capabilities", "verify", *GUARD_COMMANDS):
         p = sub.add_parser(name, suggested_command=f"esforge {name} --schema")
         p.add_argument("args", nargs=argparse.REMAINDER)
     return parser
@@ -82,7 +82,8 @@ def capabilities(compact: bool = False) -> dict[str, Any]:
 
     commands = [
         cmd("capabilities", "List machine-readable capabilities and four-axis risk annotations"),
-        cmd("kb", "Unified knowledge-base search across all registered codes (vasp, omx, orca_qc)", detail=True, example="kb search --code orca_qc B2PLYP --limit 5"),
+        cmd("kb", "Unified knowledge-base search with bounded snippets across all codes (vasp, omx, orca_qc)", detail=True, example="kb search --code omx Hubbard U --limit 3"),
+        cmd("template", "Emit a preflight-valid starter input for any registered code (vasp, omx, orca_qc)", example="template --code orca_qc --kind double_hybrid"),
         cmd("vasp", "Query VASP tags, configurations and wiki", network=True, detail=True,
             example="vasp search ENCUT --limit 5"),
         cmd("omx", "Search the OpenMX manual database", network=True, detail=True,
@@ -161,6 +162,32 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
     command, rest = argv[0], argv[1:]
     if rest and rest[0] == "--":
         rest = rest[1:]
+    if command == "preflight" and "--code" in " ".join(rest):
+        code_name, sub_rest = _extract(rest, "--code", "")
+        calc_dir_raw, sub_rest = _extract(sub_rest, "--dir", ".")
+        code_key = str(code_name or "").strip().lower()
+        if code_key == "openmx":
+            code_key = "omx"
+        target_dir = Path(calc_dir_raw or ".")
+        if code_key == "omx":
+            from omx_tools import preflight as omx_pf
+            return 0 if (rep := omx_pf.run_preflight(target_dir)).get("ok") else 1, json.dumps(rep, ensure_ascii=False, default=str)
+        if code_key == "orca_qc":
+            from orca_qc import preflight as orca_pf
+            return 0 if (rep := orca_pf.run_preflight(target_dir)).get("ok") else 1, json.dumps(rep, ensure_ascii=False, default=str)
+        if code_key != "vasp":
+            raise ContractError("INVALID_CLI_ARGS", f"Unsupported --code {code_name!r}; choose vasp, omx, or orca_qc", "esforge preflight --code orca_qc --dir .")
+        rest = sub_rest
+    if command == "template":
+        if rest and rest[0] in ("-h", "--help", "help"):
+            from dft_utils.templates_ir import TEMPLATE_KINDS
+            return 0, json.dumps({"usage": "esforge template --code <vasp|omx|orca_qc> [--kind <kind>]", "kinds": list(TEMPLATE_KINDS)}, ensure_ascii=False)
+        code_name, sub_rest = _extract(rest, "--code", "")
+        kind_name, _ = _extract(sub_rest, "--kind", "static")
+        if not code_name:
+            raise ContractError("INVALID_CLI_ARGS", "template requires --code <vasp|omx|orca_qc>", "esforge template --code omx --kind dftu_collinear")
+        from dft_utils.templates_ir import render_template
+        return 0, json.dumps(render_template(str(code_name), str(kind_name or "static")), ensure_ascii=False)
     if command in GUARD_COMMANDS:
         from vasp_guard import cli as guard_cli
 

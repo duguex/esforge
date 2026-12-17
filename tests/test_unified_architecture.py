@@ -47,3 +47,22 @@ def test_kb_search_returns_bounded_snippets():
         for hit in hits:
             assert "snippet" in hit and hit["snippet"]
             assert len(hit["snippet"]) <= 220
+
+
+def test_templates_pass_their_own_preflight(tmp_path: Path):
+    from dft_utils.templates_ir import render_template
+    from omx_tools import preflight as omx_pf
+    from orca_qc import preflight as orca_pf
+
+    for code, kind, pf_fn in (
+        ("omx", "molecule_pbe", omx_pf.run_preflight),
+        ("omx", "dftu_collinear", omx_pf.run_preflight),
+        ("orca_qc", "double_hybrid", orca_pf.run_preflight),
+        ("orca_qc", "nevpt2", orca_pf.run_preflight),
+        ("orca_qc", "uks_hfc", orca_pf.run_preflight),
+    ):
+        tpl = render_template(code, kind)
+        d = tmp_path / f"{code}_{kind}"
+        d.mkdir()
+        (d / tpl["filename"]).write_text(tpl["content"], encoding="utf-8")
+        assert pf_fn(d)["ok"], f"{code}/{kind} failed preflight"
