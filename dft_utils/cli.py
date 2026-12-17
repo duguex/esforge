@@ -48,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
     for name, plugin in sorted(list_all().items()):
         p = sub.add_parser(name, help=plugin.description)
         p.add_argument("args", nargs=argparse.REMAINDER)
-    for name in ("convert", "semantic", "capabilities", "verify", *GUARD_COMMANDS):
+    for name in ("kb", "convert", "semantic", "capabilities", "verify", *GUARD_COMMANDS):
         p = sub.add_parser(name, suggested_command=f"esforge {name} --schema")
         p.add_argument("args", nargs=argparse.REMAINDER)
     return parser
@@ -82,6 +82,7 @@ def capabilities(compact: bool = False) -> dict[str, Any]:
 
     commands = [
         cmd("capabilities", "List machine-readable capabilities and four-axis risk annotations"),
+        cmd("kb", "Unified knowledge-base search across all registered codes (vasp, omx, orca_qc)", detail=True, example="kb search --code orca_qc B2PLYP --limit 5"),
         cmd("vasp", "Query VASP tags, configurations and wiki", network=True, detail=True,
             example="vasp search ENCUT --limit 5"),
         cmd("omx", "Search the OpenMX manual database", network=True, detail=True,
@@ -182,6 +183,45 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
             return int(code), capture.getvalue()
         finally:
             sys.argv = old
+    if command == "kb":
+        if not rest or rest[0] in ("-h", "--help", "help"):
+            return 0, json.dumps({
+                "usage": "esforge kb search --code <vasp|omx|orca_qc> <query> [--limit N]",
+                "codes": ["vasp", "omx", "orca_qc"],
+            }, ensure_ascii=False)
+        action = rest[0]
+        if action != "search":
+            raise ContractError(
+                "INVALID_CLI_ARGS",
+                f"Unknown kb action: {action!r}; expected 'search'",
+                "esforge kb search --code orca_qc SCF --limit 5",
+            )
+        code_name, sub_rest = _extract(rest[1:], "--code", "")
+        limit_raw, sub_rest = _extract(sub_rest, "--limit", "5")
+        try:
+            limit = max(1, min(50, int(limit_raw)))
+        except ValueError as exc:
+            raise ContractError("INVALID_CLI_ARGS", f"--limit must be an integer: {limit_raw!r}", "esforge kb search --code omx SCF --limit 5") from exc
+        query = " ".join(sub_rest).strip()
+        code_key = str(code_name or "").strip().lower()
+        if code_key not in ("vasp", "omx", "openmx", "orca_qc"):
+            raise ContractError(
+                "INVALID_CLI_ARGS",
+                f"Unsupported --code {code_name!r}; choose from vasp, omx, orca_qc",
+                "esforge kb search --code orca_qc SCF --limit 5",
+            )
+        if not query:
+            raise ContractError("INVALID_CLI_ARGS", "kb search requires a query string", f"esforge kb search --code {code_key} SCF --limit 5")
+        if code_key == "openmx":
+            code_key = "omx"
+        from codes import kb_search
+        hits = kb_search(code_key, query, limit=limit)
+        return 0, json.dumps({
+            "code": code_key,
+            "query": query,
+            "count": len(hits),
+            "results": hits,
+        }, ensure_ascii=False, default=str)
     if command == "convert":
         from dft_utils.convert import convert
         import importlib

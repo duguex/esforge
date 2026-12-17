@@ -255,3 +255,179 @@ def hybrid_search(
             )
         )
     return results
+
+
+# ── Shared SQLite KB primitives (used by all code adapters) ───────────
+
+
+def fts5_quote_query(query: str) -> str:
+    """Quote every Unicode token so user text is never parsed as FTS5 syntax."""
+    return " OR ".join(
+        f'"{token}"' for token in re.findall(r"[^\W_]+", query, re.UNICODE)
+    )
+
+
+def embedding_model_name(backend: str) -> str:
+    """Return the canonical model identifier for a configured embedding backend."""
+    from dft_utils import embedding
+
+    return {
+        "nvidia_nim": embedding.NVIDIA_EMBED_MODEL,
+        "ollama": embedding.OLLAMA_MODEL,
+        "sentence_transformers": "BAAI/bge-small-en-v1.5",
+    }.get(backend, backend)
+
+
+def embedding_identity() -> tuple[str, str]:
+    """Return ``(backend, model_name)`` without issuing a network request."""
+    from dft_utils import embedding
+
+    backend = embedding._select_backend()
+    return backend, embedding_model_name(backend)
+
+
+class SQLiteFts5Backend:
+    """Reusable FTS5 :class:`SearchBackend` for any code's SQLite manual DB."""
+
+    name = "fts5"
+
+    def __init__(
+        self,
+        db_path: str | Any,
+        *,
+        fts_table: str,
+        id_col: str,
+        title_col: str,
+        extra_cols: Sequence[str] = (),
+        query_fn: Callable[[str], str] = make_fts5_query,
+        limit: int = 30,
+    ) -> None:
+        self.db_path = str(db_path)
+        self.fts_table = fts_table
+        self.id_col = id_col
+        self.title_col = title_col
+        self.extra_cols = tuple(extra_cols)
+        self.query_fn = query_fn
+        self.limit = int(limit)
+
+    def search_rows(self, query: str, limit: int | None = None) -> list[dict[str, Any]]:
+        import os
+        import sqlite3
+
+        if not os.path.exists(self.db_path):
+            return []
+        fts_query = self.query_fn(query)
+        if not fts_query:
+            return []
+        cols = [self.id_col, self.title_col, *self.extra_cols]
+        sql = (
+            f"SELECT {', '.join(cols)}, rank FROM {self.fts_table} "
+            f"WHERE {self.fts_table} MATCH ? ORDER BY rank LIMIT ?"
+        )
+        db = None
+        try:
+            db = sqlite3.connect(self.db_path)
+            db.row_factory = sqlite3.Row
+            rows = db.execute(sql, (fts_query, int(limit or self.limit))).fetchall()
+            return [dict(row) for row in rows]
+        except Exception:
+            return []
+        finally:
+            if db is not None:
+                db.close()
+
+    def search(self, query: str, top_k: int) -> list[SearchHit]:
+        rows = self.search_rows(query, limit=max(self.limit, top_k * 3))
+        out: list[SearchHit] = []
+        for row in rows[: top_k * 3]:
+            key = f"{row.get(self.id_col) or ''}:{row.get(self.title_col) or ''}"
+            extra = {col: row.get(col) or "" for col in self.extra_cols}
+            if self.id_col not in extra:
+                extra[self.id_col] = row.get(self.id_col) or ""
+            out.append(
+                SearchHit(
+                    id=key,
+                    title=str(row.get(self.title_col) or ""),
+                    score=0.0,
+                    source=self.name,
+                    extra=extra,
+                )
+            )
+        return out
+
+
+class SQLiteEmbeddingBackend:
+    """Reusable cosine-similarity :class:`SearchBackend` over SQLite BLOB vectors."""
+
+    name = "semantic"
+
+    def __init__(
+        self,
+        db_path: str | Any,
+        *,
+        table: str,
+        id_col: str,
+        title_col: str,
+        emb_col: str = "embedding",
+        extra_cols: Sequence[str] = (),
+    ) -> None:
+        self.db_path = str(db_path)
+        self.table = table
+        self.id_col = id_col
+        self.title_col = title_col
+        self.emb_col = emb_col
+        self.extra_cols = tuple(extra_cols)
+
+    def search(self, query: str, top_k: int) -> list[SearchHit]:
+        import os
+        import sqlite3
+        import numpy as np
+        from dft_utils.embedding import EmbeddingDimError, cosine_row_scores, embed
+
+        if not os.path.exists(self.db_path):
+            return []
+        try:
+            q = np.asarray(embed(query), dtype=np.float32)
+        except EmbeddingDimError:
+            raise
+        except Exception:
+            return []
+
+        cols = [self.id_col, self.title_col, *self.extra_cols, self.emb_col]
+        db = None
+        try:
+            db = sqlite3.connect(self.db_path)
+            db.row_factory = sqlite3.Row
+            rows = db.execute(f"SELECT {', '.join(cols)} FROM {self.table}").fetchall()
+        except Exception:
+            return []
+        finally:
+            if db is not None:
+                db.close()
+        if not rows:
+            return []
+
+        embs = np.stack([np.frombuffer(r[self.emb_col], dtype=np.float32) for r in rows])
+        try:
+            scores = cosine_row_scores(q, embs)
+        except EmbeddingDimError:
+            return []
+        order = np.argsort(-scores)
+        out: list[SearchHit] = []
+        for idx in order[: top_k * 3]:
+            i = int(idx)
+            row = rows[i]
+            key = f"{row[self.id_col] or ''}:{row[self.title_col] or ''}"
+            extra = {col: row[col] or "" for col in self.extra_cols}
+            if self.id_col not in extra:
+                extra[self.id_col] = row[self.id_col] or ""
+            out.append(
+                SearchHit(
+                    id=key,
+                    title=str(row[self.title_col] or ""),
+                    score=float(scores[i]),
+                    source=self.name,
+                    extra=extra,
+                )
+            )
+        return out

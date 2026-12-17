@@ -45,7 +45,7 @@ omx = "omx_tools.plugin:plugin"
 orca_qc = "orca_qc.plugin:plugin"
 
 [tool.setuptools.packages.find]
-include = ["vasp_query*", "vasp_guard*", "omx_tools*", "dft_utils*", "orca_qc*"]
+include = ["vasp_query*", "vasp_guard*", "omx_tools*", "dft_utils*", "orca_qc*", "codes*"]
 
 [tool.setuptools.package-data]
 vasp_query = ["data/**/*", "schemas/*.json"]

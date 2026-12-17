@@ -13,6 +13,11 @@ from typing import Any
 
 from dft_utils.agent_contract import SelfCorrectingArgumentParser, emit_envelope, make_envelope
 from dft_utils.ir import CALC_IR_SCHEMA, CalcIR
+from dft_utils.search import (
+    embedding_identity as _embedding_identity,
+    embedding_model_name as _embedding_model,
+    fts5_quote_query as _fts_query,
+)
 
 from . import compiler as orca_compiler
 from . import parser as orca_parser
@@ -114,22 +119,6 @@ def _markdown_chunks(text: str) -> list[dict[str, Any]]:
     return chunks
 
 
-def _embedding_model(backend: str) -> str:
-    from dft_utils import embedding
-
-    return {
-        "nvidia_nim": embedding.NVIDIA_EMBED_MODEL,
-        "ollama": embedding.OLLAMA_MODEL,
-        "sentence_transformers": "BAAI/bge-small-en-v1.5",
-    }.get(backend, backend)
-
-
-def _embedding_identity() -> tuple[str, str]:
-    """Return the currently configured backend/model without making a request."""
-    from dft_utils import embedding
-
-    backend = embedding._select_backend()
-    return backend, _embedding_model(backend)
 
 
 def build_kb_from_markdown(
@@ -209,9 +198,6 @@ def build_kb_from_markdown(
             "documents": 1, "chunks": count, "title": title}
 
 
-def _fts_query(query: str) -> str:
-    # Quote every token: user text is never interpreted as FTS5 operators.
-    return " OR ".join(f'"{token}"' for token in re.findall(r"[^\W_]+", query, re.UNICODE))
 
 
 def _row_result(row: sqlite3.Row, *, score: float | None = None) -> dict[str, Any]:
