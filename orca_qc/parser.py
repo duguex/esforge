@@ -120,6 +120,9 @@ def parse_input_text(text: str, *, source: str | Path | None = None,
                 raise ValueError(f"line {i}: malformed '%' block")
             if name not in _NATIVE_BLOCK_NAMES:
                 raise ValueError(f"line {i}: unsupported ORCA block '%{name}'")
+            if name == "maxcore" and len(parts) > 1:
+                result.blocks.setdefault(name, []).append(stripped[1:])
+                continue
             body: list[str] = []
             while i < len(lines):
                 line = lines[i].strip()

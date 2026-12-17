@@ -146,7 +146,7 @@ def _native_simple_tokens(native: dict[str, Any], multiplicity: int, basis: str)
     return restored
 
 
-def _native_blocks(native: dict[str, Any]) -> list[str]:
+def _native_blocks(native: dict[str, Any], *, post_coords: bool = False) -> list[str]:
     raw = native.get("blocks", {})
     if not isinstance(raw, Mapping):
         raise ValueError("code_native.orca_qc.blocks must be a mapping")
@@ -154,6 +154,8 @@ def _native_blocks(native: dict[str, Any]) -> list[str]:
     for name, body in raw.items():
         low = str(name).lower()
         if low not in _NATIVE_BLOCK_NAMES or low in {"pal", "maxcore", "scf"}:
+            continue
+        if (low == "eprnmr") != post_coords:
             continue
         if not isinstance(body, (list, tuple)) or any(not isinstance(line, str) for line in body):
             raise ValueError(f"native ORCA block %{low} must contain text lines")
@@ -204,7 +206,22 @@ def compile(ir: CalcIR, calc_dir: Path, *, input_name: str = "orca.inp",
             or re.search(r"\s", basis)):
         raise ValueError("code_native.orca_qc.basis must be an ORCA basis-set keyword")
     pal_nprocs = nprocs if nprocs is not None else overrides.get("nprocs")
-    maxcore = maxcore_mb if maxcore_mb is not None else overrides.get("maxcore", 1000)
+    maxcore = maxcore_mb if maxcore_mb is not None else overrides.get("maxcore")
+    if maxcore is None:
+        raw_mc = native.get("blocks", {}).get("maxcore", [])
+        if isinstance(raw_mc, (list, tuple)):
+            for line in reversed(raw_mc):
+                tokens = str(line).split()
+                if tokens and tokens[0].lower() == "maxcore":
+                    tokens = tokens[1:]
+                if tokens:
+                    try:
+                        maxcore = int(tokens[0])
+                        break
+                    except ValueError:
+                        pass
+    if maxcore is None:
+        maxcore = 1000
     max_iter = ir.physics.max_scf
     source_path = calc_dir / input_name
     if source_path.is_file():
@@ -221,10 +238,16 @@ def compile(ir: CalcIR, calc_dir: Path, *, input_name: str = "orca.inp",
                 if match and pal_nprocs is None:
                     pal_nprocs = int(match.group(1))
         if previous.blocks.get("maxcore") and maxcore_mb is None and "maxcore" not in overrides:
-            try:
-                maxcore = int(previous.blocks["maxcore"][-1].split()[0])
-            except (ValueError, IndexError):
-                pass
+            for line in reversed(previous.blocks["maxcore"]):
+                tokens = line.split()
+                if tokens and tokens[0].lower() == "maxcore":
+                    tokens = tokens[1:]
+                if tokens:
+                    try:
+                        maxcore = int(tokens[0])
+                        break
+                    except ValueError:
+                        pass
         if previous.blocks.get("scf") and max_iter is None:
             for line in previous.blocks["scf"]:
                 match = re.search(r"\bMaxIter\s+(\d+)", line, re.I)
@@ -254,8 +277,8 @@ def compile(ir: CalcIR, calc_dir: Path, *, input_name: str = "orca.inp",
     lines = ["! " + " ".join(simple)]
     if pal_nprocs is not None:
         lines.extend(["", "%pal", f"  nprocs {int(pal_nprocs)}", "end"])
-    lines.extend(["", "%maxcore", f"  {int(maxcore)}", "end"])
-    lines.extend(_native_blocks(native))
+    lines.extend(["", f"%maxcore {int(maxcore)}"])
+    lines.extend(_native_blocks(native, post_coords=False))
     if max_iter is not None:
         if int(max_iter) <= 0:
             raise ValueError("max_scf must be positive")
@@ -267,6 +290,7 @@ def compile(ir: CalcIR, calc_dir: Path, *, input_name: str = "orca.inp",
     lines.extend(["", f"* xyz {int(charge)} {multiplicity}"])
     lines.extend(atom.as_xyz() for atom in atoms)
     lines.append("*")
+    lines.extend(_native_blocks(native, post_coords=True))
     path = calc_dir / input_name
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path

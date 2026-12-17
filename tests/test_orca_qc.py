@@ -290,13 +290,13 @@ def test_parse_additional_native_blocks(tmp_path, block):
 
 
 HFC_INPUT = """! UKS PBE0 def2-TZVP HFC
+* xyz 0 3
+O 0 0 0
+*
 %eprnmr
   Nuclei = all O { aiso, adip, aorb }
   Nuclei = 1 { D, DSOC, DTensor }
 end
-* xyz 0 3
-O 0 0 0
-*
 """
 
 
@@ -674,3 +674,42 @@ def test_unified_dft_capabilities_include_orca_qc():
     assert result.returncode == 0, result.stdout + result.stderr
     names = {command["name"] for command in json.loads(result.stdout)["commands"]}
     assert "orca_qc" in names
+
+
+def test_single_line_maxcore_parse_compile_and_preflight(tmp_path):
+    src = tmp_path / "seed"
+    src.mkdir()
+    (src / "orca.inp").write_text(
+        "! PBE def2-SVP\n%maxcore 1500\n* xyz 0 1\nH 0 0 0\nH 0 0 0.74\n*\n",
+        encoding="utf-8",
+    )
+    parsed = parser.parse_input(src / "orca.inp")
+    assert parsed.blocks["maxcore"] == ["maxcore 1500"]
+    ir = parser.decompile(src)
+    dst = tmp_path / "out"
+    text = compiler.compile(ir, dst, structure=parsed.atoms).read_text(encoding="utf-8")
+    assert "%maxcore 1500" in text
+    assert "%maxcore\n" not in text
+    report = preflight.run_preflight(dst)
+    assert report["ok"] and report["summary"]["maxcore_mb"] == 1500
+
+
+def test_eprnmr_emitted_after_coords_and_preflight_catches_ordering(tmp_path):
+    bad = tmp_path / "bad"
+    bad.mkdir()
+    (bad / "orca.inp").write_text(
+        "! B3LYP def2-SVP UKS def2/J RIJCOSX\n%maxcore 1000\n"
+        "%eprnmr\n  Nuclei = all H {aiso, adip}\nend\n"
+        "* xyz 0 2\nO 0 0 0\nH 0 0 0.97\n*\n",
+        encoding="utf-8",
+    )
+    bad_report = preflight.run_preflight(bad)
+    assert not bad_report["ok"]
+    assert any("after" in e and "eprnmr" in e.lower() for e in bad_report["errors"])
+
+    ir = parser.decompile(bad)
+    atoms = parser.parse_input(bad / "orca.inp").atoms
+    good = tmp_path / "good"
+    text = compiler.compile(ir, good, structure=atoms).read_text(encoding="utf-8")
+    assert text.index("* xyz") < text.index("%eprnmr")
+    assert preflight.run_preflight(good)["ok"]

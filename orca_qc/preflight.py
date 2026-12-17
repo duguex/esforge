@@ -67,11 +67,16 @@ def _runtime_settings(parsed: OrcaInput, errors: list[str], warnings: list[str],
                 except ValueError:
                     errors.append("%pal nprocs must be a positive integer")
     for line in parsed.blocks.get("maxcore", []):
-        if line.strip().lower() == "maxcore":
+        tokens = line.split()
+        if not tokens:
+            continue
+        if tokens[0].lower() == "maxcore":
+            tokens = tokens[1:]
+        if not tokens:
             continue
         try:
-            maxcore = int(line.split()[0])
-        except (ValueError, IndexError):
+            maxcore = int(tokens[0])
+        except ValueError:
             errors.append("%maxcore requires an integer memory value in MB")
     if nprocs is not None:
         summary["nprocs"] = nprocs
@@ -222,15 +227,29 @@ def run_preflight(calc_dir: Path, input_name: str = "orca.inp", **kwargs: Any) -
     warnings: list[str] = []
     suggestions: list[dict[str, str]] = []
     summary: dict[str, Any] = {}
+    raw_text = ""
     try:
-        parsed = parse_input_text((calc_dir / input_name).read_text(encoding="utf-8"),
-                                  source=calc_dir / input_name, xyz_root=calc_dir)
+        raw_text = (calc_dir / input_name).read_text(encoding="utf-8")
+        parsed = parse_input_text(raw_text, source=calc_dir / input_name, xyz_root=calc_dir)
     except (OSError, ValueError) as exc:
         errors.append(str(exc))
         parsed = None
     if parsed is not None:
         if not parsed.atoms:
             errors.append("missing '* xyz' or '* xyzfile' coordinate block")
+        if parsed.blocks.get("eprnmr"):
+            eprnmr_body = "\n".join(parsed.blocks["eprnmr"]).lower()
+            if "nuclei" in eprnmr_body:
+                epr_pos = re.search(r"^\s*%eprnmr\b", raw_text, re.I | re.M)
+                xyz_pos = re.search(r"^\s*\*\s*(?:xyz|xyzfile)\b", raw_text, re.I | re.M)
+                if epr_pos and xyz_pos and epr_pos.start() < xyz_pos.start():
+                    errors.append(
+                        "%eprnmr block with Nuclei must appear after '* xyz'/'* xyzfile' coordinates in ORCA 7"
+                    )
+                    suggestions.append({
+                        "code": "ORCA_EPRNMR_BEFORE_COORDS",
+                        "fix_hint": "Move the %eprnmr block below the '* xyz ... *' coordinate block.",
+                    })
         if parsed.charge is None:
             errors.append("missing integer charge in coordinate block")
         else:
