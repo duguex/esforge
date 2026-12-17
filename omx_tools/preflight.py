@@ -644,6 +644,13 @@ def validate_dat_text(
     # ── MAGMOM / spin columns ────────────────────────────────────────────
     spinpol_raw = dat.get("scf_spinpolarization")
     spinpol = str(spinpol_raw or "").strip().lower()
+    if spinpol and spinpol not in ("off", "on", "nc"):
+        add_error(
+            "SPIN_POLARIZATION_INVALID",
+            f"scf.SpinPolarization={spinpol_raw!r} is invalid; expected one of: off, on, nc",
+            f"grep -n -i 'scf.SpinPolarization' {dat_label}",
+            {"value": spinpol_raw},
+        )
     spin_on = spinpol.startswith("on") or spinpol in ("true", "1")
     req_magmom = requested.get("init_magmom")
     missing_spin_rows = [

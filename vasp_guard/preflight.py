@@ -280,6 +280,13 @@ def run_preflight(
 
     # Rule 8: ISMEAR = -5 with Gamma-only or < 4 k-points
     ismear = _as_int(tags.get("ISMEAR"))
+    nsw_val = _as_int(tags.get("NSW")) or 0
+    if ismear == -5 and nsw_val > 0:
+        add_warning(
+            "ISMEAR_TETRAHEDRON_WITH_RELAX",
+            f"ISMEAR=-5（四面体法）配合 NSW={nsw_val} 进行离子弛豫可能给出不准确的力/应力；建议弛豫阶段改用 ISMEAR=0/1。",
+            {"ISMEAR": ismear, "NSW": nsw_val},
+        )
     if ismear == -5 and kpoints:
         n_k = kpoints.get("n_kpoints_est")
         if kpoints["is_gamma_only"] or (n_k is not None and n_k < 4):
