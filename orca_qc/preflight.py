@@ -266,6 +266,17 @@ def run_preflight(calc_dir: Path, input_name: str = "orca.inp", **kwargs: Any) -
         flags = _simple_flags(parsed)
         summary["method"] = next((token for token in parsed.simple if token.lower() in _METHODS), None)
         _auxiliary_basis_checks(parsed, flags, errors, suggestions)
+        # Catch NewECP statements missing their closing `end` (fatal ORCA 7 parser error).
+        for line in parsed.blocks.get("basis", []):
+            stripped = line.split("#", 1)[0].strip()
+            if re.match(r"^newecp\b", stripped, re.IGNORECASE) and not re.search(r"\bend\s*$", stripped, re.IGNORECASE):
+                errors.append(
+                    f"unclosed NewECP statement in %basis: {stripped!r}"
+                )
+                suggestions.append({
+                    "code": "ORCA_UNCLOSED_NEWECP",
+                    "fix_hint": "Close each NewECP statement inside %basis with 'end', e.g. `NewECP Pt \"def2-ECP\" end` (or omit NewECP since def2-* auto-assigns ECPs).",
+                })
         _active_space_and_spin_checks(parsed, flags, warnings, suggestions)
         # A basis is optional in ORCA, but conflicting repeated basis tokens
         # should be visible rather than silently resolved by the executable.

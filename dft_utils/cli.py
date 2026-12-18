@@ -175,9 +175,10 @@ def _invoke(argv: list[str]) -> tuple[int, str]:
         if code_key == "orca_qc":
             from orca_qc import preflight as orca_pf
             return 0 if (rep := orca_pf.run_preflight(target_dir)).get("ok") else 1, json.dumps(rep, ensure_ascii=False, default=str)
-        if code_key != "vasp":
-            raise ContractError("INVALID_CLI_ARGS", f"Unsupported --code {code_name!r}; choose vasp, omx, or orca_qc", "esforge preflight --code orca_qc --dir .")
-        rest = sub_rest
+        if code_key == "vasp":
+            from vasp_guard import preflight as vasp_pf
+            return 0 if (rep := vasp_pf.run_preflight(target_dir)).get("ok") else 1, json.dumps(rep, ensure_ascii=False, default=str)
+        raise ContractError("INVALID_CLI_ARGS", f"Unsupported --code {code_name!r}; choose vasp, omx, or orca_qc", "esforge preflight --code orca_qc --dir .")
     if command == "template":
         if rest and rest[0] in ("-h", "--help", "help"):
             from dft_utils.templates_ir import TEMPLATE_KINDS

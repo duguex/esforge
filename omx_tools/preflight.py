@@ -641,6 +641,13 @@ def validate_dat_text(
             f"grep -n 'scf.ElectronicTemperature' {dat_label}",
         )
 
+    if re.search(r"(?im)^\s*scf\.so\.switch\b", dat_text):
+        add_error(
+            "OPENMX_INVALID_SOC_KEYWORD",
+            "scf.SO.Switch is not a valid OpenMX 4.0 keyword; use 'scf.SpinOrbit.Coupling on'",
+            f"sed -i 's/scf.SO.Switch/scf.SpinOrbit.Coupling/I' {dat_label}",
+        )
+
     # ── MAGMOM / spin columns ────────────────────────────────────────────
     spinpol_raw = dat.get("scf_spinpolarization")
     spinpol = str(spinpol_raw or "").strip().lower()
