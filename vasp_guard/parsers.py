@@ -8,6 +8,26 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+# Precompiled OUTCAR field patterns. parse_outcar scans many thousands of
+# lines; avoiding re's per-call pattern-cache lookup keeps the hot loop lean
+# without changing what any pattern matches.
+_OUTCAR_NUM = r"([-+]?[0-9]*\.?[0-9]+(?:[Ee][-+]?[0-9]+)?)"
+_RE_NELECT = re.compile(r"NELECT\s*=\s*" + _OUTCAR_NUM)
+_RE_ENCUT = re.compile(r"ENCUT\s*=\s*" + _OUTCAR_NUM)
+_RE_ISPIN = re.compile(r"ISPIN\s*=\s*(\d+)")
+_RE_LSORBIT = re.compile(r"LSORBIT\s*=\s*([TFtf])")
+_RE_LNONCOLLINEAR = re.compile(r"LNONCOLLINEAR\s*=\s*([TFtf])")
+_RE_LDAU = re.compile(r"LDAU\s*=\s*([TFtf])")
+_RE_ISYM = re.compile(r"ISYM\s*=\s*(-?\d+)")
+_RE_LHFCALC = re.compile(r"LHFCALC\s*=\s*([TFtf])")
+_RE_NSW = re.compile(r"NSW\s*=\s*(\d+)")
+_RE_IBRION = re.compile(r"IBRION\s*=\s*(-?\d+)")
+_RE_NELM = re.compile(r"NELM\s*=\s*(\d+)")
+_RE_NIONS = re.compile(r"NIONS\s*=\s*(\d+)")
+_RE_NKPTS = re.compile(r"NKPTS\s*=\s*(\d+)")
+_RE_TOTEN = re.compile(r"TOTEN\s*=\s*" + _OUTCAR_NUM)
+_RE_E0 = re.compile(r"energy\(sigma->0\)\s*=\s*" + _OUTCAR_NUM)
+
 
 def _strip_comment(line: str) -> str:
     for sep in ("#", "!"):
@@ -572,64 +592,64 @@ def parse_outcar(path: Path) -> dict[str, Any]:
         elif s.startswith("TITEL") and "=" in s:
             titel_echo.append(s.split("=", 1)[1].strip())
         elif nelect is None and "NELECT =" in s:
-            m = re.search(r"NELECT\s*=\s*([-+]?[0-9]*\.?[0-9]+(?:[Ee][-+]?[0-9]+)?)", s)
+            m = _RE_NELECT.search(s)
             if m:
                 nelect = float(m.group(1))
         elif encut is None and "ENCUT  =" in s:
-            m = re.search(r"ENCUT\s*=\s*([-+]?[0-9]*\.?[0-9]+(?:[Ee][-+]?[0-9]+)?)", s)
+            m = _RE_ENCUT.search(s)
             if m:
                 encut = float(m.group(1))
         elif ispin is None and "ISPIN  =" in s:
-            m = re.search(r"ISPIN\s*=\s*(\d+)", s)
+            m = _RE_ISPIN.search(s)
             if m:
                 ispin = int(m.group(1))
         elif lsorbit is None and "LSORBIT =" in s:
-            m = re.search(r"LSORBIT\s*=\s*([TFtf])", s)
+            m = _RE_LSORBIT.search(s)
             if m:
                 lsorbit = m.group(1).upper() == "T"
         elif lnoncollinear is None and "LNONCOLLINEAR =" in s:
-            m = re.search(r"LNONCOLLINEAR\s*=\s*([TFtf])", s)
+            m = _RE_LNONCOLLINEAR.search(s)
             if m:
                 lnoncollinear = m.group(1).upper() == "T"
         elif ldau is None and "LDAU   =" in s:
-            m = re.search(r"LDAU\s*=\s*([TFtf])", s)
+            m = _RE_LDAU.search(s)
             if m:
                 ldau = m.group(1).upper() == "T"
         elif isym is None and "ISYM   =" in s:
-            m = re.search(r"ISYM\s*=\s*(-?\d+)", s)
+            m = _RE_ISYM.search(s)
             if m:
                 isym = int(m.group(1))
         elif lhfcalc is None and "LHFCALC =" in s:
-            m = re.search(r"LHFCALC\s*=\s*([TFtf])", s)
+            m = _RE_LHFCALC.search(s)
             if m:
                 lhfcalc = m.group(1).upper() == "T"
         elif nsw is None and "NSW    =" in s:
-            m = re.search(r"NSW\s*=\s*(\d+)", s)
+            m = _RE_NSW.search(s)
             if m:
                 nsw = int(m.group(1))
         elif ibrion is None and "IBRION =" in s:
-            m = re.search(r"IBRION\s*=\s*(-?\d+)", s)
+            m = _RE_IBRION.search(s)
             if m:
                 ibrion = int(m.group(1))
         elif nelm is None and "NELM   =" in s:
-            m = re.search(r"NELM\s*=\s*(\d+)", s)
+            m = _RE_NELM.search(s)
             if m:
                 nelm = int(m.group(1))
         elif nions is None and "NIONS =" in s:
-            m = re.search(r"NIONS\s*=\s*(\d+)", s)
+            m = _RE_NIONS.search(s)
             if m:
                 nions = int(m.group(1))
         elif nkpts is None and "NKPTS =" in s:
-            m = re.search(r"NKPTS\s*=\s*(\d+)", s)
+            m = _RE_NKPTS.search(s)
             if m:
                 nkpts = int(m.group(1))
 
         if "free  energy   TOTEN  =" in ln:
-            m = re.search(r"TOTEN\s*=\s*([-+]?[0-9]*\.?[0-9]+(?:[Ee][-+]?[0-9]+)?)", ln)
+            m = _RE_TOTEN.search(ln)
             if m:
                 totens.append(float(m.group(1)))
         elif "energy(sigma->0) =" in ln:
-            m = re.search(r"energy\(sigma->0\)\s*=\s*([-+]?[0-9]*\.?[0-9]+(?:[Ee][-+]?[0-9]+)?)", ln)
+            m = _RE_E0.search(ln)
             if m:
                 e0s.append(float(m.group(1)))
         elif "reached required accuracy" in ln:
