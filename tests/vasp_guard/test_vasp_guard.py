@@ -252,3 +252,34 @@ def test_compiler_split_site_dft_u_and_protected_override(tmp_path: Path) -> Non
     # Protected tags must be rejected in overrides
     with pytest.raises(ValueError, match="受物理轴托管"):
         compile_spec(d, {"task": "static", "spin": {"mode": "soc"}, "overrides": {"ISPIN": 2}})
+
+
+def test_preflight_blocks_unknown_or_misspelled_incar_tags(tmp_path: Path) -> None:
+    d_bad = _setup_dir(
+        tmp_path / "bad",
+        "ENCUT = 520\nISPIN = 2\nNUPDOWN = 2\nIBRION = -1\nNSW = 0\nLDENSOR = .TRUE.\n",
+    )
+    res_bad = run_preflight(d_bad)
+    assert res_bad["ok"] is False
+    err = next(e for e in res_bad["errors"] if e["code"] == "UNKNOWN_INCAR_TAG")
+    assert "LDENSOR" in err["message"]
+    assert "LDMATRIX" in err["message"]
+    assert err["evidence"]["unknown_tags"][0]["tag"] == "LDENSOR"
+    assert "LDMATRIX" in err["evidence"]["unknown_tags"][0]["suggestions"]
+
+    d_typo = _setup_dir(
+        tmp_path / "typo",
+        "ENCUT = 520\nISPIN = 2\nNUPDOWN = 2\nIBRION = -1\nNSW = 0\nLDMATRX = .TRUE.\n",
+    )
+    res_typo = run_preflight(d_typo)
+    assert res_typo["ok"] is False
+    err_typo = next(e for e in res_typo["errors"] if e["code"] == "UNKNOWN_INCAR_TAG")
+    assert "LDMATRIX" in err_typo["evidence"]["unknown_tags"][0]["suggestions"]
+
+    d_good = _setup_dir(
+        tmp_path / "good",
+        "ENCUT = 520\nISPIN = 2\nNUPDOWN = 2\nIBRION = -1\nNSW = 0\nLDMATRIX = .TRUE.\n",
+    )
+    res_good = run_preflight(d_good)
+    assert all(e["code"] != "UNKNOWN_INCAR_TAG" for e in res_good["errors"])
+    assert res_good["ok"] is True
