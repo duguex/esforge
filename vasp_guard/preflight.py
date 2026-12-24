@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import difflib
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +15,20 @@ from .parsers import (
     parse_poscar,
     parse_potcar,
 )
+from .tag_vocab import load_valid_incar_tags, tag_vocab_source
+
+_COMMON_TYPO_HINTS: dict[str, str] = {
+    "LDENSOR": "LDMATRIX",
+    "LDTENSOR": "LDMATRIX",
+    "LZFS": "LDMATRIX",
+    "ENUCT": "ENCUT",
+}
+
+
+@lru_cache(maxsize=2)
+def _cached_valid_tags(_source: str) -> tuple[frozenset[str], tuple[str, ...]]:
+    valid = frozenset(load_valid_incar_tags())
+    return valid, tuple(sorted(valid))
 
 
 def _as_float(val: str | None) -> float | None:
@@ -154,6 +170,37 @@ def run_preflight(
             f"INCAR 存在重复定义的冲突标签（VASP 采用最后出现的值）: {[d['tag'] for d in incar['duplicates']]}",
             {"duplicates": incar["duplicates"]},
         )
+
+    # Rule 1b: Unknown / misspelled INCAR tags (VASP silently ignores unknown tags!)
+    if tags:
+        vocab_src = tag_vocab_source()
+        valid_tags, sorted_valid_tags = _cached_valid_tags(vocab_src)
+        unknown_details: list[dict[str, Any]] = []
+        for raw_tag in tags:
+            upper_tag = raw_tag.strip().upper()
+            if not upper_tag or upper_tag in valid_tags:
+                continue
+            suggestions: list[str] = []
+            hint = _COMMON_TYPO_HINTS.get(upper_tag)
+            if hint and hint in valid_tags:
+                suggestions.append(hint)
+            for cand in difflib.get_close_matches(upper_tag, sorted_valid_tags, n=3, cutoff=0.72):
+                if cand not in suggestions:
+                    suggestions.append(cand)
+            unknown_details.append({"tag": upper_tag, "suggestions": suggestions})
+        if unknown_details:
+            formatted = ", ".join(
+                f"{item['tag']} (did you mean {'/'.join(item['suggestions'])}?)"
+                if item["suggestions"]
+                else item["tag"]
+                for item in unknown_details
+            )
+            add_error(
+                "UNKNOWN_INCAR_TAG",
+                f"INCAR 含未知或拼错的标签（VASP 会静默忽略，导致目标物理量未计算）: {formatted}",
+                f"grep -nE '^[[:space:]]*({'|'.join(item['tag'] for item in unknown_details)})' {incar_path}",
+                {"unknown_tags": unknown_details, "vocab_source": vocab_src},
+            )
 
     # Rule 2: POTCAR header corruption (TITEL=-prefixed split bug / truncated dataset)
     if potcar:
