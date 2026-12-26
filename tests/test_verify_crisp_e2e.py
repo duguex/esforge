@@ -91,7 +91,7 @@ def test_verify_null_real_entrypoint_smoke(tmp_path):
     assert result.returncode == 0, result.stdout + result.stderr
     payload = json.loads(result.stdout)
     assert payload["schema"] == ENVELOPE
-    assert payload["artifacts"]["tags"] == ["free"]
+    assert payload["artifacts"]["tags"] == ["!paid"]
 
 
 class FakeCrispApi:
@@ -119,7 +119,7 @@ def test_verify_crisp_mock_is_async_and_m7_delivery(tmp_path, capsys, monkeypatc
     monkeypatch.setitem(sys.modules, "crisp_api", fake)
     argv = [
         "verify", "--calc-dir", str(calc_dir), "--runner", "crisp",
-        "--work-dir", str(tmp_path / "work"), "--tag", "cpu",
+        "--work-dir", str(tmp_path / "work"), "--tag", "gpu",
         "--idempotency-key", "crisp-case-1", "--nprocs", "2",
     ]
     code, payload = _run_inprocess(argv, capsys)
@@ -129,8 +129,8 @@ def test_verify_crisp_mock_is_async_and_m7_delivery(tmp_path, capsys, monkeypatc
         "mode": "async_queue", "terminal_for_caller": True, "poll_recommended": False,
     }
     assert artifacts["status"]["state"] == "submitted"
-    assert artifacts["tags"] == ["free", "cpu"]
-    assert fake.specs[0]["extra"]["tags"] == ["free", "cpu"]
+    assert artifacts["tags"] == ["!paid", "gpu"]
+    assert fake.specs[0]["extra"]["tags"] == ["!paid", "gpu"]
     assert fake.specs[0]["extra"]["idempotency_key"] == "crisp-case-1"
     assert fake.specs[0]["idempotency_key"] == "crisp-case-1"
     assert fake.specs[0]["nprocs"] == 2
@@ -218,7 +218,7 @@ def test_verify_job_id_observes_once_without_waiting(tmp_path, capsys, monkeypat
 def test_verify_help_schema_and_capabilities_are_machine_readable(capsys):
     code, help_payload = _run_inprocess(["verify", "--help"], capsys)
     assert code == 0 and help_payload["schema"] == ENVELOPE
-    assert help_payload["artifacts"]["tag_default"] == ["free"]
+    assert help_payload["artifacts"]["tag_default"] == ["!paid"]
     code, schema = _run_inprocess(["verify", "--schema"], capsys)
     assert code == 0 and schema["command"] == "verify"
     code, capabilities = _run_inprocess(["capabilities", "--compact"], capsys)

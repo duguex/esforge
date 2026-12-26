@@ -35,11 +35,14 @@ ASYNC_DELIVERY_META: dict[str, Any] = {
 }
 
 # ADR-0003: these identifiers always denote paid 101/113 resources.  The
-# ``free`` tag is mandatory and is added even when callers supply extra tags.
+# ``!paid`` negation is mandatory and is added even when callers supply extra
+# tags.  Positives and negations use the crisp_light#220 five-tag taxonomy.
 _FORBIDDEN_TAGS = frozenset({
     "paid", "101", "113", "duguex_101", "duguex_113",
     "gpu-v100", "gpu_v100", "gpu-8a100", "gpu_8a100", "cpu-large", "cpu_large",
 })
+_VALID_TAGS = frozenset({"gpu", "paid", "test", "prime", "fat"})
+_LEGACY_TAG_ALIASES = {"free": "!paid"}
 _VASP_INPUTS = ("INCAR", "POSCAR", "POTCAR", "KPOINTS")
 _OPENMX_INPUTS = ("input.dat", "openmx.dat")
 _USAGE = "esforge verify --calc-dir <dir> [--runner null|crisp] [options]"
@@ -60,7 +63,8 @@ def _parser() -> SelfCorrectingArgumentParser:
                         help="Engine (default: infer from calculation inputs)")
     parser.add_argument("--label", help="Filesystem-safe job label (default: calculation directory name)")
     parser.add_argument("--tag", action="append", default=[], metavar="TAG",
-                        help="Additional CRISP scheduling tag; free is always enforced")
+                        help="Additional CRISP scheduling tag (taxonomy: gpu/paid/test/prime/fat; "
+                             "negation as !tag; !paid is always enforced)")
     parser.add_argument("--idempotency-key", help="Stable receipt key; repeated identical requests reuse the job id")
     parser.add_argument("--job-id", help="Observe an existing job once instead of submitting")
     parser.add_argument("--input", action="append", default=[], metavar="NAME=PATH",
@@ -83,26 +87,51 @@ def _help_envelope() -> dict[str, Any]:
     return make_envelope(
         "ok",
         "esforge verify submits asynchronously to CRISP or performs an input-only null run; --job-id observes once without waiting.",
-        artifacts={"usage": _USAGE, "options": options, "runner_default": "null", "tag_default": ["free"]},
+        artifacts={"usage": _USAGE, "options": options, "runner_default": "null", "tag_default": ["!paid"]},
     )
 
 
 def _safe_tags(raw: list[str]) -> list[str]:
     tags: list[str] = []
-    for item in ["free", *raw]:
+    for item in ["!paid", *raw]:
         tag = str(item).strip()
         if not tag:
             raise ContractError("INVALID_CLI_ARGS", "--tag values must not be empty", _USAGE)
-        normalized = re.sub(r"[^a-z0-9]+", "-", tag.lower()).strip("-")
-        if normalized in _FORBIDDEN_TAGS or re.search(r"(?:^|-)(?:paid|101|113)(?:$|-)", normalized):
-            raise ContractError(
-                "PAID_PARTITION_FORBIDDEN",
-                f"Tag {tag!r} selects a paid 101/113 partition; ADR-0003 permanently forbids paid partitions.",
-                "esforge verify --calc-dir <dir> --runner crisp --tag free",
-                artifacts={"rejected_tag": tag, "required_tag": "free"},
-            )
-        if tag not in tags:
-            tags.append(tag)
+        lowered = tag.lower()
+        negated = lowered.startswith("!")
+        body = lowered[1:] if negated else lowered
+        normalized = re.sub(r"[^a-z0-9]+", "-", body).strip("-")
+        if negated:
+            normalized = f"!{normalized}"
+        if not normalized or normalized == "!":
+            raise ContractError("INVALID_CLI_ARGS", "--tag values must contain a tag name", _USAGE)
+        normalized = _LEGACY_TAG_ALIASES.get(normalized, normalized)
+        taxonomy = ", ".join(sorted(_VALID_TAGS))
+        if normalized.startswith("!"):
+            if normalized[1:] not in _VALID_TAGS:
+                raise ContractError(
+                    "INVALID_CLI_ARGS",
+                    f"Tag {tag!r} is not a valid CRISP tag; use {taxonomy} or negation syntax "
+                    "like !paid, !gpu, !test",
+                    _USAGE,
+                )
+        else:
+            if normalized in _FORBIDDEN_TAGS or re.search(r"(?:^|-)(?:paid|101|113)(?:$|-)", normalized):
+                raise ContractError(
+                    "PAID_PARTITION_FORBIDDEN",
+                    f"Tag {tag!r} selects a paid 101/113 partition; ADR-0003 permanently forbids paid partitions.",
+                    "esforge verify --calc-dir <dir> --runner crisp --tag !paid",
+                    artifacts={"rejected_tag": tag, "required_tag": "!paid"},
+                )
+            if normalized not in _VALID_TAGS:
+                raise ContractError(
+                    "INVALID_CLI_ARGS",
+                    f"Tag {tag!r} is not a valid CRISP tag; use {taxonomy} or negation syntax "
+                    "like !paid, !gpu, !test",
+                    _USAGE,
+                )
+        if normalized not in tags:
+            tags.append(normalized)
     return tags
 
 
