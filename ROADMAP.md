@@ -34,7 +34,7 @@ Status refreshed: **2026-12-17**.
 - Corpus-wide coverage percentage remains a measurement follow-up; this milestone completed the typed-field migration rather than claiming an unmeasured coverage gain.
 
 ### 5.3 Production `esforge verify` → `crisp` Integration — completed
-- Added `esforge verify` with `null`/`crisp` runners, mandatory `free` scheduling tags, paid 101/113 partition rejection, idempotency receipts, one-shot `--job-id` observation, and ADR-0012 M7 async delivery metadata.
+- Added `esforge verify` with `null`/`crisp` runners, mandatory `!paid` scheduling tag, paid 101/113 partition rejection, idempotency receipts, one-shot `--job-id` observation, and ADR-0012 M7 async delivery metadata.
 - Added lazy `crisp_api` failure handling (`CRISP_API_UNAVAILABLE`) and terminal VASP OUTCAR / OpenMX preflight analysis.
 - Validated copied read-only real samples: 215-atom VASP C/N defect supercell preflight + decompile/compile round-trip passed; 216-atom OpenMX C/N defect supercell source preflight + compiler/preflight passed; TCNE anion doublet ORCA compile/preflight/CalcIR round-trip passed (65 electrons, one unpaired).
 - Added `tests/test_verify_crisp_e2e.py` covering the CLI, mocked CRISP async loop, missing facade, paid-partition guard, OpenMX supercell, and ORCA open-shell round-trip.
