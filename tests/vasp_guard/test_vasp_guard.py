@@ -283,3 +283,25 @@ def test_preflight_blocks_unknown_or_misspelled_incar_tags(tmp_path: Path) -> No
     res_good = run_preflight(d_good)
     assert all(e["code"] != "UNKNOWN_INCAR_TAG" for e in res_good["errors"])
     assert res_good["ok"] is True
+
+
+def test_parse_incar_supports_bare_and_semicolon_forms(tmp_path: Path) -> None:
+    from vasp_guard.parsers import parse_incar
+
+    incar = tmp_path / "INCAR"
+    incar.write_text(
+        "SYSTEM = test # comment\n"
+        "NSW 50 ! inline\n"
+        "! full comment line\n"
+        "\n"
+        "ISPIN = 2; LDAU = .TRUE.\n"
+        "NELM\n",
+        encoding="utf-8",
+    )
+    parsed = parse_incar(incar)
+    assert parsed["tags"] == {
+        "SYSTEM": "test",
+        "NSW": "50",
+        "ISPIN": "2",
+        "LDAU": ".TRUE.",
+    }
