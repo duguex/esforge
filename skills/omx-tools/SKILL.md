@@ -16,11 +16,10 @@ description: |
 
 ## 项目位置
 
-- **仓库/项目目录:** `~/vasp_wiki/`
-- **源 SKILL.md:** `~/vasp_wiki/skills/omx-tools/SKILL.md`
-- **注册到 Hermes 的方式:** 软链接 `~/.hermes/skills/research/omx-tools/SKILL.md → ~/vasp_wiki/skills/omx-tools/SKILL.md`（项目文件更新后自动同步）
-- **CLI 工具代码:** `~/vasp_wiki/omx_tools/`
-- **SQLite 数据库:** `~/vasp_wiki/openmx.db`
+- **仓库/项目目录:** `~/agent_tools/esforge/`
+- **源 SKILL.md:** `~/agent_tools/esforge/skills/omx-tools/SKILL.md`
+- **CLI 工具代码:** `~/agent_tools/esforge/omx_tools/`
+- **SQLite 数据库:** `~/agent_tools/esforge/openmx.db`
 - **HPC 作业提交:** 通过 `crisp` skill 提交生成的 `.dat` 文件到集群。crisp 负责 auto-detect → sbatch → running → fetch。详见 `skill_view(name='crisp')`。
 
 This skill provides two CLI tools that output **JSON** when called with `--json`.

@@ -384,8 +384,8 @@ def main() -> int:
                   -o nv_calc/ --spin collinear --charge -1 --template scf_band
 
             Requires:
-              pip install -e "~/vasp_wiki[all]"   # vasp-wiki
-              pip install -e "~/vasp_cache"        # vasp-cache (optional)
+              pip install -e "~/agent_tools/esforge[all]"   # esforge
+              # optional: install the vasp_cache module to enable cache lookup
         """),
     )
 
