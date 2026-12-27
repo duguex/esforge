@@ -41,7 +41,7 @@ omx-db example Kerker --json
 omx-db example --intent geom_opt --json
 omx-db cooccur scf.Mixing.Type scf.Kerker.factor --json
 omx-db stats --examples --json
-# rebuild: python3 scripts/index_omx_examples.py --root ~/openmx_container/openmx4.0/work --out data/omx_examples
+# rebuild: python3 scripts/index_omx_examples.py --root ~/defect_research/repos/openmx_container/openmx4.0/work --out data/omx_examples
 ```
 
 ### 1.1 FTS5 search

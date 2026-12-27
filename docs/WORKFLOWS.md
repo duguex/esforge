@@ -366,7 +366,7 @@ mpirun -np 8 openmx -runtest          # → runtest.result
 
 ### VASP (container-matched 6.5.1)
 
-Default is **not** host `~/hack_vasp` (easy to mix versions). Use the SIF tree
+Default is **not** host `~/defect_research/repos/hack_vasp` (easy to mix versions). Use the SIF tree
 where `bin` and `testsuite` are the same release:
 
 ```bash
@@ -378,7 +378,7 @@ python3 scripts/run_official_engine_tests.py --np 4 --skip-engine --with-vasp \
 Reference (this workstation): **DFT_OatomPBE PASS** (`vasp.6.5.1` in
 `/mnt/shared/vasp_latest.sif`; energy/force/stress match ref).
 
-Host `~/hack_vasp` only if its `bin` and `testsuite` are known-matching.
+Host `~/defect_research/repos/hack_vasp` only if its `bin` and `testsuite` are known-matching.
 
 ### Reference results
 

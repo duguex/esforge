@@ -7,7 +7,7 @@ Layers
    compares Utot/Force to bundled ``*.out`` references — installation truth).
 2. **VASP engine** (optional): VASP 6.5.1 ``testsuite`` + ``vasp_std`` from the
    **same container** (``vasp_latest.sif`` / ``/opt/vasp.6.5.1``). Do not mix with
-   host ``~/hack_vasp`` unless versions match.
+   host ``~/defect_research/repos/hack_vasp`` unless versions match.
 3. **Tooling cross** (no/cheap SCF): parse + lint/advise official OpenMX ``.dat``
    (and VASP INCAR fixtures when present) through dft-tools APIs.
 
@@ -48,9 +48,9 @@ DEFAULT_VASP_PREFIX = os.environ.get("VASP_PREFIX", "/opt/vasp.6.5.1")
 DEFAULT_VASP_SUITE_HOST = Path(
     os.environ.get(
         "VASP_TESTSUITE_ROOT",
-        str(Path.home() / "hack_vasp" / "testsuite"),
+        str(Path.home() / "defect_research" / "repos" / "hack_vasp" / "testsuite"),
     )
-)
+).expanduser()
 
 # Official OpenMX criterion: |ΔUtot|, |ΔForce| within ~1e-7 (7th decimal)
 OMX_DIFF_TOL = 1e-6
@@ -326,7 +326,7 @@ unset VASP_TESTSUITE_RUN_FAST
         "np": np,
         "note": (
             "Uses matching /opt/vasp.6.5.1 bin+testsuite inside the SIF. "
-            "Host ~/hack_vasp is intentionally not the default."
+            "Host ~/defect_research/repos/hack_vasp is intentionally not the default."
         ),
         "console_tail": out[-2500:],
     }

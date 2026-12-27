@@ -1,8 +1,8 @@
 # Plan: OpenMX Official Example Corpus (stats / cooccur / example)
 
-**Date:** 2026-07-14  
-**Status:** Planned (not implemented)  
-**Depends on:** local OpenMX tree with `work/**/*.dat` (default `~/openmx_container/openmx4.0/work`)  
+**Date:** 2026-07-14
+**Status:** Planned (not implemented)
+**Depends on:** local OpenMX tree with `work/**/*.dat` (default `~/defect_research/repos/openmx_container/openmx4.0/work`)
 **Spec intent:** CLI symmetry follow-up — OpenMX side “real config corpus” analogue of VASP `incar`/`stats`/`cooccur`.
 
 ---
@@ -25,7 +25,7 @@ Index **official OpenMX `.dat` examples** into a queryable corpus so agents can:
 
 | Priority | Source | Notes |
 |----------|--------|-------|
-| **P0** | `~/openmx_container/openmx4.0/work/**/*.dat` | Already on disk: **~511 files / ~323 unique basenames**; includes `input_example/`, `geoopt_example/`, `negf_example/`, `large_*`, `ml_example`, … |
+| **P0** | `~/defect_research/repos/openmx_container/openmx4.0/work/**/*.dat` | Already on disk: **~511 files / ~323 unique basenames**; includes `input_example/`, `geoopt_example/`, `negf_example/`, `large_*`, `ml_example`, … |
 | **P1** | Manual §78 “Included input examples” cross-links | Optional enrichment (title ↔ file) |
 | **P2** | OpenMX website / workshop tarballs | Incremental; do **not** block P0 |
 
@@ -134,7 +134,7 @@ When examples index missing → error + suggestion to run indexer.
 
 ```bash
 python3 scripts/index_omx_examples.py \
-  --root ~/openmx_container/openmx4.0/work \
+  --root ~/defect_research/repos/openmx_container/openmx4.0/work \
   --out data/omx_examples \
   --verbose
 ```
@@ -158,7 +158,7 @@ Config env (optional): `OPENMX_EXAMPLES_ROOT`.
 | A3 | `cmd_example` + wire CLI | `omx_tools/database.py` | 1 h |
 | A4 | `cmd_cooccur` for examples | same | 1–2 h |
 | A5 | `stats --examples` | same | 1 h |
-| A6 | Tests with **fixture mini-corpus** (3–5 tiny `.dat` under `tests/fixtures/omx_examples/`) — do not depend on `~/openmx_container` in CI | `tests/test_omx_examples.py` | 1–2 h |
+| A6 | Tests with **fixture mini-corpus** (3–5 tiny `.dat` under `tests/fixtures/omx_examples/`) — do not depend on `~/defect_research/repos/openmx_container` in CI | `tests/test_omx_examples.py` | 1–2 h |
 | A7 | Docs: README, skills, WORKFLOWS, CHANGELOG; note corpus = official examples | docs | 0.5 h |
 
 **Total:** ~1 day focused work.
@@ -184,22 +184,22 @@ Config env (optional): `OPENMX_EXAMPLES_ROOT`.
 
 ## 8. Success criteria
 
-- [ ] `index_omx_examples.py` builds index from default work/ root  
-- [ ] `omx-db example` returns ≥1 hit for a known keyword present in fixtures  
-- [ ] `omx-db cooccur` returns structured counts  
-- [ ] `omx-db stats --examples` shows top keywords  
-- [ ] Docs state corpus provenance (official work/ examples)  
+- [ ] `index_omx_examples.py` builds index from default work/ root
+- [ ] `omx-db example` returns ≥1 hit for a known keyword present in fixtures
+- [ ] `omx-db cooccur` returns structured counts
+- [ ] `omx-db stats --examples` shows top keywords
+- [ ] Docs state corpus provenance (official work/ examples)
 - [ ] Default tests green without `openmx_container`
 
 ---
 
 ## 9. Suggested execution order
 
-1. A6 fixtures first (TDD)  
-2. A1 indexer against fixtures  
-3. A2–A5 CLI  
-4. Run indexer once on full `work/` for local agent use  
-5. A7 docs  
+1. A6 fixtures first (TDD)
+2. A1 indexer against fixtures
+3. A2–A5 CLI
+4. Run indexer once on full `work/` for local agent use
+5. A7 docs
 
 ---
 
@@ -216,5 +216,5 @@ Config env (optional): `OPENMX_EXAMPLES_ROOT`.
 
 ## 11. Relation to completed work
 
-- **B done:** `vasp-gen` KPOINTS/POTCAR/POSCAR (`b3ee54b`)  
-- **A next:** this plan — implement when user says go  
+- **B done:** `vasp-gen` KPOINTS/POTCAR/POSCAR (`b3ee54b`)
+- **A next:** this plan — implement when user says go
