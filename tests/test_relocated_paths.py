@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -46,3 +49,14 @@ def test_vasp_testsuite_root_honors_env_override(monkeypatch, tmp_path):
     engine = _load("scripts/run_official_engine_tests.py")
     assert cross.default_vasp_suite_root() == tmp_path
     assert engine.DEFAULT_VASP_SUITE_HOST == tmp_path
+
+
+def test_cache_bootstrap_help_uses_shell_expandable_install_path(monkeypatch, capsys):
+    mod = _load("scripts/cache_bootstrap_openmx.py")
+    monkeypatch.setattr(sys, "argv", ["cache_bootstrap_openmx.py", "--help"])
+    with pytest.raises(SystemExit) as excinfo:
+        mod.main()
+    assert excinfo.value.code == 0
+    help_text = capsys.readouterr().out
+    assert 'pip install -e "$HOME/agent_tools/esforge[all]"' in help_text
+    assert 'pip install -e "~/agent_tools/esforge[all]"' not in help_text
