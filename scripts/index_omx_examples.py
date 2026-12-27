@@ -3,7 +3,7 @@
 
 Example:
   python3 scripts/index_omx_examples.py \\
-      --root ~/openmx_container/openmx4.0/work \\
+      --root ~/defect_research/repos/openmx_container/openmx4.0/work \\
       --out data/omx_examples
 """
 
@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,6 +25,13 @@ from omx_tools.examples_corpus import (  # noqa: E402
     extract_openmx_scalars,
     infer_intent,
 )
+
+
+def default_root() -> Path:
+    override = os.environ.get("OPENMX_CONTAINER_WORK")
+    if override:
+        return Path(override).expanduser()
+    return Path.home() / "defect_research" / "repos" / "openmx_container" / "openmx4.0" / "work"
 
 
 def _sha256(path: Path) -> str:
@@ -102,8 +110,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument(
         "--root",
         type=Path,
-        default=Path.home() / "openmx_container" / "openmx4.0" / "work",
-        help="Root directory to scan for .dat files",
+        default=default_root(),
+        help="Root directory to scan for .dat files (env: OPENMX_CONTAINER_WORK)",
     )
     p.add_argument(
         "--out",

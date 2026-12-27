@@ -440,9 +440,16 @@ ISPIN = 1
     return rec
 
 
+def default_vasp_suite_root() -> Path:
+    override = os.environ.get("VASP_TESTSUITE_ROOT")
+    if override:
+        return Path(override).expanduser()
+    return Path.home() / "defect_research" / "repos" / "hack_vasp" / "testsuite"
+
+
 def fetch_vasp_suite_case(name: str, dest: Path) -> Path:
     dest.mkdir(parents=True, exist_ok=True)
-    src_host = Path.home() / "hack_vasp" / "testsuite" / "tests" / name
+    src_host = default_vasp_suite_root() / "tests" / name
     if src_host.is_dir() and (src_host / "POSCAR").is_file():
         for f in src_host.iterdir():
             if f.is_file():

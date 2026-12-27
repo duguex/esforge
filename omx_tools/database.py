@@ -416,7 +416,7 @@ def cmd_stats(args, json_output=False):
                 "error": str(e),
                 "suggestion": (
                     "python3 scripts/index_omx_examples.py "
-                    "--root ~/openmx_container/openmx4.0/work "
+                    "--root ~/defect_research/repos/openmx_container/openmx4.0/work "
                     "--out data/omx_examples"
                 ),
             }
@@ -493,7 +493,7 @@ def _corpus_error(exc: Exception, json_output: bool) -> None:
         "error": str(exc),
         "suggestion": (
             "python3 scripts/index_omx_examples.py "
-            "--root ~/openmx_container/openmx4.0/work --out data/omx_examples"
+            "--root ~/defect_research/repos/openmx_container/openmx4.0/work --out data/omx_examples"
         ),
     }
     if json_output:
