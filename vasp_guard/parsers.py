@@ -78,9 +78,13 @@ def parse_incar(path: Path) -> dict[str, Any]:
         # INCAR supports ';' as inline statement separator
         for stmt in clean.split(";"):
             stmt = stmt.strip()
-            if "=" not in stmt:
-                continue
-            key, val = stmt.split("=", 1)
+            if "=" in stmt:
+                key, val = stmt.split("=", 1)
+            else:
+                parts = stmt.split(None, 1)
+                if len(parts) != 2:
+                    continue
+                key, val = parts
             key = key.strip().upper()
             val = val.strip()
             if not key:
